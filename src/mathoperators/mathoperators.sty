@@ -470,7 +470,9 @@
 \DeclareMathOperator{\cone}  {cone}  % conical hull
 \DeclareMathOperator{\proj}  {proj}  % projection operator
 % functions of matrices
-\DeclareMathOperator{\diag}  {diag}  % diagonal of matrix or vector
+\NewDocumentCommand{\diag}{s}{\operatorname{diag}\IfBooleanT{#1}{^*\!}}
+% \DeclareMathOperator{\diag}  {diag}  % diagonal of matrix or vector
+% \DeclareMathOperator{\diag}  {diag}  % diagonal of a matrix
 \DeclareMathOperator{\spec}  {spec}  % spectrum
 \DeclareMathOperator{\tr}    {tr}    % trace
 \DeclareMathOperator{\trace} {trace} % trace
