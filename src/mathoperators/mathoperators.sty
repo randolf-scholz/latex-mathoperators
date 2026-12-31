@@ -30,7 +30,6 @@
 
 % region requirements ------------------------------------------------------------------
 \RequirePackage{mathtools}
-\RequirePackage{dsfont}% \mathds
 \RequirePackage{xcolor}
 
 % Check for the physics package
@@ -311,13 +310,16 @@
 
 
 % region special functions -------------------------------------------------------------
-\DeclareMathOperator{\erf}  {erf}         % error function
-\DeclareMathOperator{\erfc} {erfc}        % complementary error function
-\DeclareMathOperator{\id}   {id}          % identity function
-\DeclareMathOperator{\one}  {\mathds{1}}  % indicator function
-\DeclareMathOperator{\rect} {rect}        % rect function (also known as boxcar)
-\DeclareMathOperator{\sign} {sign}        % signum
-\DeclareMathOperator{\sinc} {sinc}        % sinus cardinalis function
+\DeclareMathOperator{\erfcx} {erfcx} % scaled complementary error function
+\DeclareMathOperator{\erfc}  {erfc}  % complementary error function
+\DeclareMathOperator{\erfi}  {erfi}  % imaginary error function
+\DeclareMathOperator{\erf}   {erf}   % error function
+\DeclareMathOperator{\id}    {id}    % identity function
+\DeclareMathOperator{\rect}  {rect}  % rect function (also known as boxcar)
+\DeclareMathOperator{\round} {round} % rounding to nearest integer
+\DeclareMathOperator{\sign}  {sign}  % signum
+\DeclareMathOperator{\sinc}  {sinc}  % sinus cardinalis function sin(πx)/πx
+\DeclareMathOperator{\trunc} {trunc} % truncation towards zero
 % endregion special functions ----------------------------------------------------------
 
 

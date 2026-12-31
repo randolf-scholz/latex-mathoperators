@@ -177,10 +177,14 @@
         // --- special functions ---
         erf: [Macro, "\\operatorname{erf}"],  // error function
         erfc: [Macro, "\\operatorname{erfc}"],  // complementary error function
+        erfcx: [Macro, "\\operatorname{erfcx}"],  // scaled complementary error function
+        erfi: [Macro, "\\operatorname{erfi}"],  // imaginary error function
         id: [Macro, "\\operatorname{id}"],  // identity function
         rect: [Macro, "\\operatorname{rect}"],  // rect function (also known as boxcar)
+        round: [Macro, "\\operatorname{round}"],  // rounding to nearest integer
         sign: [Macro, "\\operatorname{sign}"],  // signum
-        sinc: [Macro, "\\operatorname{sinc}"],  // sinus cardinalis function
+        sinc: [Macro, "\\operatorname{sinc}"],  // sinus cardinalis function sin(πx)/πx
+        trunc: [Macro, "\\operatorname{trunc}"],  // truncation towards zero
 
         // --- probability and measure ---
         Corr: [Macro, "\\operatorname{Corr}"],  // correlation
