@@ -64,17 +64,23 @@
         tuple: [Macro, "\\left( #1 \\right)", 1],  // (x)
 
         // --- constants ---
-        FALSE: [Macro, "\\mathord{\\mathtt{FALSE}}"],
-        NA: [Macro, "\\mathord{\\mathtt{NA}}"],  // not available / missing value
-        NEGINF: [Macro, "\\mathord{\\mathtt{-INF}}"],  // negative infinity
-        NULL: [Macro, "\\mathord{\\mathtt{NULL}}"],  // null pointer
+        EOF: [Macro, "\\mathord{\\mathtt{EOF}}"],  // end of file
+        Eps: [Macro, "\\mathord{\\mathtt{Eps}}"],  // machine epsilon
+        False: [Macro, "\\mathord{\\mathtt{False}}"],
+        Inf: [Macro, "\\mathord{\\mathtt{Inf}}"],  // infinity
+        NA: [Macro, "\\mathord{\\mathtt{NA}}"],  // not available
         NaN: [Macro, "\\mathord{\\mathtt{NaN}}"],  // not a number
-        POSINF: [Macro, "\\mathord{\\mathtt{INF}}"],  // positive infinity
-        TRUE: [Macro, "\\mathord{\\mathtt{TRUE}}"],
+        NaT: [Macro, "\\mathord{\\mathtt{NaT}}"],  // not a time
+        Null: [Macro, "\\mathord{\\mathtt{Null}}"],  // null value / pointer
+        OOM: [Macro, "\\mathord{\\mathtt{OOM}}"],  // out of memory
+        RNG: [Macro, "\\mathord{\\mathtt{RNG}}"],  // random number generator
+        True: [Macro, "\\mathord{\\mathtt{True}}"],
         ULP: [Macro, "\\mathord{\\mathtt{ULP}}"],  // unit in the last place
-        false: [Macro, "\\mathord{\\mathtt{false}}"],
-        nan: [Macro, "\\mathord{\\mathtt{NaN}}"],  // alias of \\NaN
-        true: [Macro, "\\mathord{\\mathtt{true}}"],
+        // aliases
+        false: [Macro, "\\False"],
+        nan: [Macro, "\\NaN"],
+        nat: [Macro, "\\NaT"],
+        true: [Macro, "\\True"],
 
         // --- linear algebra ---
         Span: [Macro, "\\operatorname{span}"],  // linear span; \\span is a TeX primitive

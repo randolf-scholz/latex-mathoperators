@@ -162,19 +162,17 @@
 
 \NewDocumentCommand{\True}{}{\mathop@autott{True}}
 \NewDocumentCommand{\False}{}{\mathop@autott{False}}
-\NewDocumentCommand{\null}{}{\mathop@autott{Null}}% null value / pointer
+\NewDocumentCommand{\Null}{}{\mathop@autott{Null}}% null value / pointer
 \NewDocumentCommand{\NA}{}{\mathop@autott{NA}}% Not Available
 \NewDocumentCommand{\NaN}{}{\mathop@autott{NaN}}% Not a Number
 \NewDocumentCommand{\NaT}{}{\mathop@autott{NaT}}% Not a Time
 \NewDocumentCommand{\Inf}{}{\mathop@autott{Inf}}% Infinity
 \NewDocumentCommand{\Eps}{}{\mathop@autott{Eps}}% Machine Epsilon
 
-\NewCommandCopy{\nan}{\NaN}  % alias
-\NewCommandCopy{\nat}{\NaT}  % alias
-\NewCommandCopy{\false}{\False}  % alias
-\NewCommandCopy{\true}{\True}  % alias
-\NewCommandCopy{\TRUE}{\True}% alias
-\NewCommandCopy{\FALSE}{\False} % alias
+\NewCommandCopy{\nan}{\NaN}% alias
+\NewCommandCopy{\nat}{\NaT}% alias
+\NewCommandCopy{\false}{\False}% alias
+\NewCommandCopy{\true}{\True}% alias
 % endregion constants ------------------------------------------------------------------
 
 
@@ -186,7 +184,6 @@
 \DeclareMathOperator{\orth}  {orth}   % orthogonal projection / QR decomposition
 \DeclareMathOperator{\sym}   {sym}    % symmetric part
 \DeclareMathOperator{\Ker}   {Ker}    % kernel of matrix
-\DeclareMathOperator{\Null}  {Null}   % null space (synonym for kernel)
 \DeclareMathOperator{\im}    {im}     % image
 \DeclareMathOperator{\proj}  {proj}   % projection operator
 \DeclareMathOperator{\rank}  {rank}   % rank
