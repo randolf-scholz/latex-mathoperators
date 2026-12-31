@@ -24,6 +24,8 @@
 % - \ND (normalized deviation)
 % - \NA (not available / missing value)
 % - \KL (Kullback-Leibler divergence)
+% - \JS (Jensen–Shannon divergence)
+% - \TV (total variation distance)
 % - \QL (quantile loss)
 
 % region requirements ------------------------------------------------------------------
@@ -274,8 +276,11 @@
 \DeclareMathOperator*{\maximize} {maximize}
 \DeclareMathOperator*{\argmin}   {arg\,min}  % argumentum minimi
 \DeclareMathOperator*{\argmax}   {arg\,max}  % argumentum maximi
-\DeclareMathOperator*{\esssup}   {ess\,sup}  % essential supremum
-\DeclareMathOperator*{\essinf}   {ess\,inf}  % essential infimum
+% operators
+\DeclareMathOperator{\clip} {clip}  % clipping operator
+\DeclareMathOperator{\prox} {prox}  % proximal operator
+\DeclareMathOperator{\soft} {soft}  % soft thresholding operator
+\DeclareMathOperator{\hard} {hard}  % hard thresholding operator
 % endregion optimization ---------------------------------------------------------------
 
 
@@ -313,21 +318,26 @@
 % endregion special functions ----------------------------------------------------------
 
 
-% region probability theory ------------------------------------------------------------
-\DeclareMathOperator{\E}      {\@mathoperators@expectation}  % expectation value (custom)
-\DeclareMathOperator{\Cov}    {\@mathoperators@covariance}   % Covariance (custom)
-\DeclareMathOperator{\Var}    {\@mathoperators@variance}     % Variance (custom)
+% region probability and measure -------------------------------------------------------
 \DeclareMathOperator*{\KL}    {D_\textsc{kl}}                % Kullback-Leibler divergence
-\DeclareMathOperator{\cov}    {cov}                          % covariance (lowercase)
-\DeclareMathOperator{\var}    {var}                          % variance (lowercase)
-\DeclareMathOperator{\corr}   {corr}                         % correlation
-\DeclareMathOperator{\Bias}   {Bias}                         % Bias
-\DeclareMathOperator{\median} {median}                       % Median
-\DeclareMathOperator{\avg}    {avg}                          % Average
-\DeclareMathOperator{\mean}   {mean}                         % Mean
-\DeclareMathOperator{\std}    {std}                          % Standard deviation
-\DeclareMathOperator{\Mode}   {mode}                         % Mode
+\DeclareMathOperator{\Cov}    {\@mathoperators@covariance}   % Covariance (custom)
+\DeclareMathOperator{\E}      {\@mathoperators@expectation}  % expectation value (custom)
+\DeclareMathOperator{\IQR}    {IQR}                          % interquartile range
+\DeclareMathOperator{\JS}     {D_\textsc{js}}                % Jensen–Shannon divergence
 \DeclareMathOperator{\Law}    {Law}                          % Law (distribution)
+\DeclareMathOperator{\MAD}    {MAD}                          % median absolute deviation
+\DeclareMathOperator{\TV}     {d_\textsc{tv}}                % total variation distance
+\DeclareMathOperator{\Var}    {\@mathoperators@variance}     % Variance (custom)
+\DeclareMathOperator{\avg}    {avg}                          % Average
+\DeclareMathOperator{\bias}   {bias}                         % bias
+\DeclareMathOperator{\corr}   {corr}                         % correlation
+\DeclareMathOperator{\cov}    {cov}                          % covariance (lowercase)
+\DeclareMathOperator{\mean}   {mean}                         % Mean
+\DeclareMathOperator{\median} {median}                       % Median
+\DeclareMathOperator{\std}    {std}                          % Standard deviation
+\DeclareMathOperator{\var}    {var}                          % variance (lowercase)
+\DeclareMathOperator*{\esssup}{ess\,sup}                     % essential supremum
+\DeclareMathOperator*{\essinf}{ess\,inf}                     % essential infimum
 
 % relations
 \NewCommandCopy{\given}{\mid}% probability conditional
@@ -336,24 +346,27 @@
 \NewDocumentCommand{\indep}{}{\mathrel{\perp\!\!\!\perp}}% chktex 21
 
 % distributions
-\DeclareMathOperator{\Ber}  {Ber}            % Bernoulli distribution
-\DeclareMathOperator{\Cat}  {Cat}            % Categorical distribution
-\DeclareMathOperator{\Dir}  {Dir}            % Dirichlet distribution
-\DeclareMathOperator{\Exp}  {Exp}            % Exponential distribution
-\DeclareMathOperator{\Gam}  {\Gamma}         % Gamma distribution
-\DeclareMathOperator{\Lap}  {Lap}            % Laplace distribution
-\DeclareMathOperator{\Mul}  {Mul}            % Multinomial distribution
-\DeclareMathOperator{\Poi}  {Poi}            % Poisson distribution
-\DeclareMathOperator{\Unif} {\mathbf{Unif}}  % Uniform distribution
-% endregion probability theory ---------------------------------------------------------
+\DeclareMathOperator{\Ber}        {Ber}        % Bernoulli distribution
+\DeclareMathOperator{\BetaDist}   {Beta}       % Beta distribution
+\DeclareMathOperator{\Bin}        {Bin}        % Binomial distribution
+\DeclareMathOperator{\Cat}        {Cat}        % Categorical distribution
+\DeclareMathOperator{\Cauchy}     {Cauchy}     % Cauchy distribution
+\DeclareMathOperator{\Dir}        {Dir}        % Dirichlet distribution
+\DeclareMathOperator{\Exp}        {Exp}        % Exponential distribution
+\DeclareMathOperator{\Gam}        {Gamma}      % Gamma distribution
+\DeclareMathOperator{\Geom}       {Geom}       % Geometric distribution
+\DeclareMathOperator{\Lap}        {Lap}        % Laplace distribution
+\DeclareMathOperator{\LogNormal}  {LogNormal}  % Log-normal distribution
+\DeclareMathOperator{\Mult}       {Mult}       % Multinomial distribution
+\DeclareMathOperator{\Normal}     {Normal}     % Normal distribution
+\DeclareMathOperator{\Pois}       {Pois}       % Poisson distribution
+\DeclareMathOperator{\Unif}       {Unif}       % Uniform distribution
+\DeclareMathOperator{\Weibull}    {Weibull}    % Weibull distribution
+\DeclareMathOperator{\Wishart}    {Wishart}    % Wishart distribution
+% endregion probability and measure ----------------------------------------------------
 
 
 % region machine learning --------------------------------------------------------------
-% operators
-\DeclareMathOperator{\clip} {clip}  % clipping operator
-\DeclareMathOperator{\prox} {prox}  % proximal operator
-\DeclareMathOperator{\soft} {soft}  % soft thresholding operator
-\DeclareMathOperator{\hard} {hard}  % hard thresholding operator
 % activation functions
 \DeclareMathOperator{\relu}      {ReLU}
 \DeclareMathOperator{\leakyrelu} {\textsc{L}eaky\textsc{R}e\textsc{lu}}

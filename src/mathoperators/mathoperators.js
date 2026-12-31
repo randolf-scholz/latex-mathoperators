@@ -148,10 +148,10 @@
         // --- optimization ---
         argmax: [Macro, "\\operatorname*{arg\\,max}"],
         argmin: [Macro, "\\operatorname*{arg\\,min}"],
-        essinf: [Macro, "\\operatorname*{ess\\,inf}"],  // essential infimum
-        esssup: [Macro, "\\operatorname*{ess\\,sup}"],  // essential supremum
+        clip: [Macro, "\\operatorname{clip}"],  // clipping operator
         maximize: [Macro, "\\operatorname*{maximize}"],
         minimize: [Macro, "\\operatorname*{minimize}"],
+        prox: [Macro, "\\operatorname{prox}"],  // proximal operator
 
         // --- trigonometry ---
         // NOTE: MathJax already defines \\sin, \\cos, \\tan, \\csc, \\sec, \\cot,
@@ -182,18 +182,42 @@
         sign: [Macro, "\\operatorname{sign}"],  // signum
         sinc: [Macro, "\\operatorname{sinc}"],  // sinus cardinalis function
 
-        // --- probability theory ---
+        // --- probability and measure ---
         Cov: [Macro, "\\operatorname{Cov}"],  // covariance
         E: [Macro, "\\operatorname{\\mathbf{E}}"],  // expected value
+        IQR: [Macro, "\\operatorname{IQR}"],  // interquartile range
+        JS: [Macro, "\\operatorname{D_{\\mathrm{JS}}}"],  // Jensen–Shannon divergence
         KL: [Macro, "\\operatorname*{D_{\\mathrm{KL}}}"],  // kullback-leibler divergence
         Law: [Macro, "\\operatorname{Law}"],  // distribution of a random variable
+        MAD: [Macro, "\\operatorname{MAD}"],  // median absolute deviation
+        TV: [Macro, "\\operatorname{d_{\\mathrm{TV}}}"],  // total variation distance
         Var: [Macro, "\\operatorname{Var}"],  // variance
         corr: [Macro, "\\operatorname{corr}"],  // correlation
+        essinf: [Macro, "\\operatorname*{ess\\,inf}"],  // essential infimum
+        esssup: [Macro, "\\operatorname*{ess\\,sup}"],  // essential supremum
         given: [Macro, "\\mid"],  // conditional probability
         iidsim: [Macro, "\\mathrel{\\overset{\\mathclap{\\scriptscriptstyle\\mathsf{iid}}}{\\sim}}"],  // independent and identically distributed
         indep: [Macro, "\\mathrel{\\perp\\!\\!\\!\\perp}"],  // independence
         median: [Macro, "\\operatorname{median}"],
         std: [Macro, "\\operatorname{std}"],  // standard deviation
+        // distributions
+        Ber: [Macro, "\\operatorname{Ber}"],  // Bernoulli distribution
+        BetaDist: [Macro, "\\operatorname{Beta}"],  // beta distribution
+        Bin: [Macro, "\\operatorname{Bin}"],  // binomial distribution
+        Cat: [Macro, "\\operatorname{Cat}"],  // categorical distribution
+        Cauchy: [Macro, "\\operatorname{Cauchy}"],  // Cauchy distribution
+        Dir: [Macro, "\\operatorname{Dir}"],  // Dirichlet distribution
+        Exp: [Macro, "\\operatorname{Exp}"],  // exponential distribution
+        Gam: [Macro, "\\operatorname{Gamma}"],  // gamma distribution
+        Geom: [Macro, "\\operatorname{Geom}"],  // geometric distribution
+        Lap: [Macro, "\\operatorname{Lap}"],  // Laplace distribution
+        LogNormal: [Macro, "\\operatorname{LogNormal}"],  // log-normal distribution
+        Mult: [Macro, "\\operatorname{Mult}"],  // multinomial distribution
+        Normal: [Macro, "\\operatorname{Normal}"],  // normal distribution
+        Pois: [Macro, "\\operatorname{Pois}"],  // Poisson distribution
+        Unif: [Macro, "\\operatorname{Unif}"],  // uniform distribution
+        Weibull: [Macro, "\\operatorname{Weibull}"],  // Weibull distribution
+        Wishart: [Macro, "\\operatorname{Wishart}"],  // Wishart distribution
 
         // --- machine learning ---
         CRPS: [Macro, "\\operatorname*{CRPS}"],  // continuous ranked probability score
@@ -203,10 +227,8 @@
         NLL: [Macro, "\\operatorname*{NLL}"],  // negative log-likelihood
         NRMSE: [Macro, "\\operatorname*{NRMSE}"],  // normalized root mean squared error
         RMSE: [Macro, "\\operatorname*{RMSE}"],  // root mean squared error
-        clip: [Macro, "\\operatorname{clip}"],  // clipping operator
         logit: [Macro, "\\operatorname{logit}"],  // log-odds
         logsumexp: [Macro, "\\operatorname{logsumexp}"],  // logarithm of the sum of exponentials
-        prox: [Macro, "\\operatorname{prox}"],  // proximal operator
         relu: [Macro, "\\operatorname{ReLU}"],  // rectified linear unit
         sigmoid: [Macro, "\\operatorname{sigmoid}"],  // logistic function
         softmax: [Macro, "\\operatorname{softmax}"],  // normalized exponential
