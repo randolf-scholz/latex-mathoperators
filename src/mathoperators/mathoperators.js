@@ -183,6 +183,7 @@
         sinc: [Macro, "\\operatorname{sinc}"],  // sinus cardinalis function
 
         // --- probability and measure ---
+        Corr: [Macro, "\\operatorname{Corr}"],  // correlation
         Cov: [Macro, "\\operatorname{Cov}"],  // covariance
         E: [Macro, "\\operatorname{\\mathbf{E}}"],  // expected value
         IQR: [Macro, "\\operatorname{IQR}"],  // interquartile range
@@ -192,7 +193,6 @@
         MAD: [Macro, "\\operatorname{MAD}"],  // median absolute deviation
         TV: [Macro, "\\operatorname{d_{\\mathrm{TV}}}"],  // total variation distance
         Var: [Macro, "\\operatorname{Var}"],  // variance
-        corr: [Macro, "\\operatorname{corr}"],  // correlation
         essinf: [Macro, "\\operatorname*{ess\\,inf}"],  // essential infimum
         esssup: [Macro, "\\operatorname*{ess\\,sup}"],  // essential supremum
         given: [Macro, "\\mid"],  // conditional probability

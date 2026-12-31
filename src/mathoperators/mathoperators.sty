@@ -64,6 +64,8 @@
 	variance.usage		= load,
 	covariance.store	= \@mathoperators@covariance,
 	covariance.usage	= load,
+	correlation.store	= \@mathoperators@correlation,
+	correlation.usage	= load,
 	eqnotemarker.store	= \@mathoperators@eqnotemarker,
 	eqnotemarker.usage	= load,
 	eqnotecolor.store	= \@mathoperators@eqnotecolor,
@@ -74,6 +76,7 @@
 	expectation={\mathbf{E}},
 	variance={Var},
 	covariance={Cov},
+	correlation={Corr},
 	eqnotemarker={\triangleright},
 	eqnotecolor={gray},
 	physics-compat={false},
@@ -319,23 +322,23 @@
 
 
 % region probability and measure -------------------------------------------------------
+% customizable via package options
+\DeclareMathOperator{\E}    {\@mathoperators@expectation}  % expectation value
+\DeclareMathOperator{\Var}  {\@mathoperators@variance}     % variance
+\DeclareMathOperator{\Cov}  {\@mathoperators@covariance}   % covariance
+\DeclareMathOperator{\Corr} {\@mathoperators@correlation}  % correlation
+% other operators
 \DeclareMathOperator*{\KL}    {D_\textsc{kl}}                % Kullback-Leibler divergence
-\DeclareMathOperator{\Cov}    {\@mathoperators@covariance}   % Covariance (custom)
-\DeclareMathOperator{\E}      {\@mathoperators@expectation}  % expectation value (custom)
 \DeclareMathOperator{\IQR}    {IQR}                          % interquartile range
 \DeclareMathOperator{\JS}     {D_\textsc{js}}                % Jensen–Shannon divergence
 \DeclareMathOperator{\Law}    {Law}                          % Law (distribution)
 \DeclareMathOperator{\MAD}    {MAD}                          % median absolute deviation
 \DeclareMathOperator{\TV}     {d_\textsc{tv}}                % total variation distance
-\DeclareMathOperator{\Var}    {\@mathoperators@variance}     % Variance (custom)
 \DeclareMathOperator{\avg}    {avg}                          % Average
 \DeclareMathOperator{\bias}   {bias}                         % bias
-\DeclareMathOperator{\corr}   {corr}                         % correlation
-\DeclareMathOperator{\cov}    {cov}                          % covariance (lowercase)
 \DeclareMathOperator{\mean}   {mean}                         % Mean
 \DeclareMathOperator{\median} {median}                       % Median
 \DeclareMathOperator{\std}    {std}                          % Standard deviation
-\DeclareMathOperator{\var}    {var}                          % variance (lowercase)
 \DeclareMathOperator*{\esssup}{ess\,sup}                     % essential supremum
 \DeclareMathOperator*{\essinf}{ess\,inf}                     % essential infimum
 

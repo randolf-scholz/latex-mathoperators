@@ -1,7 +1,9 @@
 \documentclass{unittest}
 \usepackage{amsfonts}
-\usepackage[variance={\mathbb{V}}]{mathoperators}
+\usepackage[variance={\mathbb{V}}, correlation={\rho}]{mathoperators}
 
 \begin{document}
 	$\Var[x] = \E[x^2] - \E[x]^2$
+
+	$\Corr(x, y) = \Cov(x, y) / \sqrt{\Var[x] \Var[y]}$
 \end{document}
