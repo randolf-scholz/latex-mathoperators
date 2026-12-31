@@ -59,7 +59,7 @@
 
         // --- constants ---
         EOF: [Macro, "\\mathord{\\mathtt{EOF}}"],  // end of file
-        Eps: [Macro, "\\mathord{\\mathtt{Eps}}"],  // machine epsilon
+        EPS: [Macro, "\\mathord{\\mathtt{Eps}}"],  // machine epsilon
         False: [Macro, "\\mathord{\\mathtt{False}}"],
         Inf: [Macro, "\\mathord{\\mathtt{Inf}}"],  // infinity
         NA: [Macro, "\\mathord{\\mathtt{NA}}"],  // not available
