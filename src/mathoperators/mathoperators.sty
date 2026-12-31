@@ -116,7 +116,6 @@
 \NewDocumentCommand{\iverson}{m}{\left[\mkern-3mu\left[#1\right]\mkern-3mu\right]}  % ⟦x⟧ Iverson bracket
 \NewDocumentCommand{\gen}{m}{\left\langle#1\right\rangle}  % ⟨x⟩ - generated group
 \NewDocumentCommand{\seq}{m}{\left(#1\right)}  % (x) sequence
-\NewCommandCopy{\truth}{\iverson}% alias ⟦x⟧ Iverson bracket
 
 % complex numbers (replaces ℜ and ℑ)
 \RenewDocumentCommand{\Re}{}{\operatorname{Re}}% real part
@@ -154,23 +153,29 @@
 
 
 % region constants ---------------------------------------------------------------------
-\NewDocumentCommand{\const}{}{\mathord{\mathrm{const.}}}% constant
 \NewDocumentCommand{\iid}{}{\mathord{\mathsf{iid}}}% independent and identically distributed
 \NewDocumentCommand{\mathop@autott}{m}{\ifmmode\mathord{\mathtt{#1}}\else\texttt{#1}\fi}
-\NewDocumentCommand{\TRUE}{}{\mathop@autott{TRUE}}
-\NewDocumentCommand{\FALSE}{}{\mathop@autott{FALSE}}
-\NewDocumentCommand{\true}{}{\mathop@autott{true}}
-\NewDocumentCommand{\false}{}{\mathop@autott{false}}
-\NewDocumentCommand{\NA}{}{\mathop@autott{NA}}
-\NewDocumentCommand{\NaN}{}{\mathop@autott{NaN}}
-\NewCommandCopy{\NAN}{\NaN}
-\NewCommandCopy{\nan}{\NaN}
+
+\NewDocumentCommand{\EOF}{}{\mathop@autott{EOF}}% end of file
 \NewDocumentCommand{\OOM}{}{\mathop@autott{OOM}}% out of memory
-\NewDocumentCommand{\POSINF}{}{\mathop@autott{INF}}% infinity
-\NewDocumentCommand{\NEGINF}{}{\mathop@autott{-INF}}% negative infinity
 \NewDocumentCommand{\ULP}{}{\mathop@autott{ULP}}% unit in the last place
-\NewDocumentCommand{\NULL}{}{\mathop@autott{NULL}}% null pointer
-\NewDocumentCommand{\PRNG}{}{\mathop@autott{PRNG}}% pseudorandom number generator
+\NewDocumentCommand{\RNG}{}{\mathop@autott{RNG}}% random number generator
+
+\NewDocumentCommand{\True}{}{\mathop@autott{True}}
+\NewDocumentCommand{\False}{}{\mathop@autott{False}}
+\NewDocumentCommand{\null}{}{\mathop@autott{Null}}% null value / pointer
+\NewDocumentCommand{\NA}{}{\mathop@autott{NA}}% Not Available
+\NewDocumentCommand{\NaN}{}{\mathop@autott{NaN}}% Not a Number
+\NewDocumentCommand{\NaT}{}{\mathop@autott{NaT}}% Not a Time
+\NewDocumentCommand{\Inf}{}{\mathop@autott{Inf}}% Infinity
+\NewDocumentCommand{\Eps}{}{\mathop@autott{Eps}}% Machine Epsilon
+
+\NewCommandCopy{\nan}{\NaN}  % alias
+\NewCommandCopy{\nat}{\NaT}  % alias
+\NewCommandCopy{\false}{\False}  % alias
+\NewCommandCopy{\true}{\True}  % alias
+\NewCommandCopy{\TRUE}{\True}% alias
+\NewCommandCopy{\FALSE}{\False} % alias
 % endregion constants ------------------------------------------------------------------
 
 
