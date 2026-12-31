@@ -74,7 +74,69 @@
 	eqnotemarker={\triangleright},
 	eqnotecolor={gray},
 }
+
+% Macro groups can be selected individually:
+%  - \usepackage{mathoperators}           loads all groups
+%  - \usepackage[ml, prob]{mathoperators} loads only the listed groups
+%  - \usepackage[-ml]{mathoperators}      loads all groups except the listed ones
+% Exclusions always win, regardless of the order of the options.
+% Regions that do not have a key are always loaded.
+\newif\if@mathoperators@selected% whether any group was selected explicitly
+\newcommand*{\@mathoperators@groups}{}% all groups
+\newcommand*{\@mathoperators@excluded}{}% excluded groups
+\NewDocumentCommand{\mathoperators@append}{m m}{% #1: macro storing a list of groups, #2: group
+	\edef#1{\ifx#1\@empty\else#1,\fi#2}%
+}
+\NewDocumentCommand{\mathoperators@setgroups}{m m}{% #1: macro storing a list of groups, #2: true/false
+	\@for\@mathoperators@group:=#1\do{\UseName{@mathoperators@\@mathoperators@group #2}}%
+}
+\NewDocumentCommand{\mathoperators@newgroup}{m}{% declares \if@mathoperators@<group> and the keys <group>, -<group>
+	\expandafter\newif\csname if@mathoperators@#1\endcsname%
+	\mathoperators@append\@mathoperators@groups{#1}%
+	\DeclareKeys[mathoperators]{
+		#1.code			= \@mathoperators@selectedtrue\UseName{@mathoperators@#1true},
+		#1.value_forbidden:n	= true,
+		#1.usage		= load,
+		-#1.code		= \mathoperators@append\@mathoperators@excluded{#1},
+		-#1.value_forbidden:n	= true,
+		-#1.usage		= load,
+	}%
+}
+\mathoperators@newgroup{delim}% delimiters
+\mathoperators@newgroup{ml}% machine learning
+\mathoperators@newgroup{prob}% probability theory
+\mathoperators@newgroup{opt}% optimization
+\mathoperators@newgroup{linalg}% linear algebra
+\mathoperators@newgroup{trig}% trigonometry
+\mathoperators@newgroup{calc}% calculus
+\mathoperators@newgroup{const}% constants
+\mathoperators@newgroup{special}% special functions
+\mathoperators@newgroup{mat}% matrices
+\mathoperators@newgroup{beamer}% beamer-aware macros (no effect outside of the beamer class)
+\DeclareKeys[mathoperators]{
+	all.code		= \@mathoperators@selectedtrue\mathoperators@setgroups{\@mathoperators@groups}{true},
+	all.value_forbidden:n	= true,
+	all.usage		= load,
+}
+
+% NOTE: LaTeX also applies class options to packages. We hide the group names from this mechanism,
+% since otherwise e.g. \documentclass[beamer]{standalone} would select only the beamer group.
+\NewCommandCopy{\@mathoperators@classoptions}{\@raw@classoptionslist}
+\ExplSyntaxOn
+\clist_map_inline:Nn \@mathoperators@groups
+	{
+		\clist_remove_all:Nn \@raw@classoptionslist {#1}
+		\clist_remove_all:Nn \@raw@classoptionslist {-#1}
+	}
+\clist_remove_all:Nn \@raw@classoptionslist {all}
+\ExplSyntaxOff
 \ProcessKeyOptions[mathoperators]
+\let\@raw@classoptionslist\@mathoperators@classoptions
+
+\if@mathoperators@selected\else% default: all groups
+	\mathoperators@setgroups{\@mathoperators@groups}{true}%
+\fi
+\mathoperators@setgroups{\@mathoperators@excluded}{false}%
 % endregion options --------------------------------------------------------------------
 
 % region macros ------------------------------------------------------------------------
@@ -103,7 +165,8 @@
 %  - operators, i.e. anything that expects an argument, should use \DeclareMathOperator (-> \mathop).
 %    They can be used without brackets, in which case they insert extra space.
 
-% region brackets ----------------------------------------------------------------------
+% region delimiters --------------------------------------------------------------------
+\if@mathoperators@delim
 % NOTE: For clarity, we use the long form of delimiters
 % SEE: TexBook chapter 17.
 %  - \lparen, \rparen: ( )
@@ -122,9 +185,7 @@
 \ProvideDocumentCommand{\rAngle}{}{\mathclose{\rangle\mkern-4.5mu\rangle}}% ⟫
 \ProvideDocumentCommand{\lBrack}{}{\mathopen{\lbrack\mkern-3mu\lbrack}}% ⟦
 \ProvideDocumentCommand{\rBrack}{}{\mathclose{\rbrack\mkern-3mu\rbrack}}% ⟧
-% endregion brackets -------------------------------------------------------------------
 
-% region general notation --------------------------------------------------------------
 % NOTE: \DeclarePairedDelimiter only scales the starred form. We swap this, so that:
 %  - \abs{x} scales automatically
 %  - \abs*{x} uses the natural size
@@ -173,7 +234,26 @@
 	{\lBrack#2\rBrack}%
 	{\mathopen{}\mathclose{\left[\mkern-3mu\left[#2\right]\mkern-3mu\right]}}%
 }
+\NewDocumentCommand{\?}{}{\mathrel{\texttt{?}}}% where operator shorthand
+\NewDocumentCommand{\ternary}{s m m m}{% ⟦p ? x : y⟧ - ternary operator
+	\IfBooleanTF{#1}{\iverson*{#2\?#3:#4}}{\iverson{#2\?#3:#4}}%
+}
+\fi% delim
+% endregion delimiters -----------------------------------------------------------------
 
+% region embellishments ----------------------------------------------------------------
+% NOTE: overrides amsmath aliases \Hat -> \hat, etc.
+\RenewCommandCopy{\Hat}{\widehat}%
+\RenewCommandCopy{\Bar}{\overline}%
+\RenewCommandCopy{\Tilde}{\widetilde}%
+\RenewCommandCopy{\Vec}{\overrightarrow}%
+% endregion embellishments -------------------------------------------------------------
+
+% region other operators ---------------------------------------------------------------
+% placeholders, delimiters, and definitions
+\NewDocumentCommand{\argdot}{}{{}\cdot{}}% argument placeholder (eg., f(·))
+\NewDocumentCommand{\Middle}{m}{\mathrel{}\middle#1\mathrel{}}% middle delimiter for relations
+\NewDocumentCommand{\defiff}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{def}}}{\iff}}}% definition iff
 % complex numbers (replaces ℜ and ℑ)
 \RenewDocumentCommand{\Re}{}{\operatorname{Re}}% real part
 \RenewDocumentCommand{\Im}{}{\operatorname{Im}}% imaginary part
@@ -201,19 +281,10 @@
 \fi%
 \fi%
 }
-
-% endregion general notation -----------------------------------------------------------
-
-% region other operators ---------------------------------------------------------------
-% placeholders, delimiters, and definitions
-\NewDocumentCommand{\argdot}{}{{}\cdot{}}% argument placeholder (eg., f(·))
-\NewDocumentCommand{\Middle}{m}{\mathrel{}\middle#1\mathrel{}}% middle delimiter for relations
-\NewDocumentCommand{\defiff}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{def}}}{\iff}}}% definition iff
-\NewDocumentCommand{\?}{}{\mathrel{\texttt{?}}}% where operator shorthand
-\NewDocumentCommand{\ternary}{m m m}{\lBrack#1\?#2:#3\rBrack}% ⟦p ? x : y⟧ - ternary operator
 % endregion other operators ------------------------------------------------------------
 
 % region constants ---------------------------------------------------------------------
+\if@mathoperators@const
 \NewDocumentCommand{\mathop@autott}{m}{\ifmmode\mathord{\mathtt{#1}}\else\texttt{#1}\fi}
 
 \NewDocumentCommand{\EOF}{}{\mathop@autott{EOF}}% end of file
@@ -234,11 +305,13 @@
 \NewCommandCopy{\nat}{\NaT}% alias
 \NewCommandCopy{\false}{\False}% alias
 \NewCommandCopy{\true}{\True}% alias
+\fi% const
 % endregion constants ------------------------------------------------------------------
 
 
 
 % region linear algebra ----------------------------------------------------------------
+\if@mathoperators@linalg
 \DeclareMathOperator{\Span}    {span}     % linear span
 \DeclareMathOperator{\adj}     {adj}      % adjugate matrix
 \DeclareMathOperator{\asym}    {skew}     % skew-symmetric part (\skew is already defined by LaTeX)
@@ -260,6 +333,7 @@
 \DeclareMathOperator{\tril}    {tril}     % lower triangular part of matrix
 \DeclareMathOperator{\triu}    {triu}     % upper triangular part of matrix
 \DeclareMathOperator{\tr}      {tr}       % trace
+\fi% linalg
 % endregion linear algebra -------------------------------------------------------------
 
 
@@ -306,6 +380,7 @@
 
 
 % region optimization ------------------------------------------------------------------
+\if@mathoperators@opt
 \DeclareMathOperator*{\minimize} {minimize}
 \DeclareMathOperator*{\maximize} {maximize}
 \DeclareMathOperator*{\argmin}   {arg\,min}  % argumentum minimi
@@ -317,10 +392,12 @@
 \DeclareMathOperator{\prox} {prox}  % proximal operator
 \DeclareMathOperator{\soft} {soft}  % soft thresholding operator
 \DeclareMathOperator{\hard} {hard}  % hard thresholding operator
+\fi% opt
 % endregion optimization ---------------------------------------------------------------
 
 
 % region trigonometry ------------------------------------------------------------------
+\if@mathoperators@trig
 % NOTE: LaTeX already defines \sin, \cos, \tan, \csc, \sec, \cot,
 %  \sinh, \cosh, \tanh, \coth, \arcsin, \arccos, and \arctan.
 \DeclareMathOperator{\acos}   {acos}
@@ -330,10 +407,12 @@
 \DeclareMathOperator{\atan}   {atan}
 \DeclareMathOperator{\atanh}  {atanh}
 \DeclareMathOperator{\atantwo}{atan2}  % two-argument inverse tangent
+\fi% trig
 % endregion trigonometry ---------------------------------------------------------------
 
 
 % region special functions -------------------------------------------------------------
+\if@mathoperators@special
 \DeclareMathOperator{\erfcx} {erfcx} % scaled complementary error function
 \DeclareMathOperator{\erfc}  {erfc}  % complementary error function
 \DeclareMathOperator{\erfi}  {erfi}  % imaginary error function
@@ -344,10 +423,12 @@
 \DeclareMathOperator{\sign}  {sign}  % signum
 \DeclareMathOperator{\sinc}  {sinc}  % sinus cardinalis function sin(πx)/πx
 \DeclareMathOperator{\trunc} {trunc} % truncation towards zero
+\fi% special
 % endregion special functions ----------------------------------------------------------
 
 
 % region probability theory ------------------------------------------------------------
+\if@mathoperators@prob
 % customizable via package options
 \DeclareMathOperator{\E}    {\@mathoperators@expectation}  % expectation value
 \DeclareMathOperator{\Var}  {\@mathoperators@variance}     % variance
@@ -388,10 +469,12 @@
 \DeclareMathOperator{\Unif}       {Unif}       % Uniform distribution
 \DeclareMathOperator{\Weibull}    {Weibull}    % Weibull distribution
 \DeclareMathOperator{\Wishart}    {Wishart}    % Wishart distribution
+\fi% prob
 % endregion probability theory ---------------------------------------------------------
 
 
 % region machine learning --------------------------------------------------------------
+\if@mathoperators@ml
 % activation functions
 \DeclareMathOperator{\elu}        {ELU}        % exponential linear unit
 \DeclareMathOperator{\gelu}       {GELU}       % Gaussian error linear unit
@@ -453,17 +536,12 @@
 \DeclareMathOperator{\QL}    {QL}    % quantile loss
 \DeclareMathOperator{\RMAE}  {RMAE}  % relative mean absolute error
 \DeclareMathOperator{\RMSE}  {RMSE}  % root mean squared error
+\fi% ml
 % endregion machine learning -----------------------------------------------------------
 
-% region embellishments ----------------------------------------------------------------
-% NOTE: overrides amsmath aliases \Hat -> \hat, etc.
-\RenewCommandCopy{\Hat}{\widehat}%
-\RenewCommandCopy{\Bar}{\overline}%
-\RenewCommandCopy{\Tilde}{\widetilde}%
-\RenewCommandCopy{\Vec}{\overrightarrow}%
-% endregion embellishments -------------------------------------------------------------
 
 % region calculus ----------------------------------------------------------------------
+\if@mathoperators@calc
 % SEE: https://tex.stackexchange.com/a/60546
 \NewDocumentCommand\dd{}{% differential
 	% Usage: \int f(x) \dd{x} provides better spacing and makes the d non-italic.
@@ -499,10 +577,12 @@
 \DeclareMathOperator{\vjp}  {vjp}   % vector-Jacobian product
 \DeclareMathOperator{\jvp}  {jvp}   % Jacobian-vector product
 \DeclareMathOperator{\hvp}  {hvp}   % Hessian-vector product
+\fi% calc
 % endregion calculus -------------------------------------------------------------------
 
 
 % region matrices ----------------------------------------------------------------------
+\if@mathoperators@mat
 % Note: *-variant provides extra argument for alignment
 % angle brakets ⟨A⟩
 \NewDocumentEnvironment{amatrix}{m}
@@ -547,11 +627,13 @@
 \NewDocumentCommand\carr{m m}{\left\{\begin{array}{#1}#2\end{array}\right\}}
 \NewDocumentCommand\narr{m m}{\left\lVert\begin{array}{#1}#2\end{array}\right\rVert}
 \NewDocumentCommand\aarr{m m}{\left\langle\begin{array}{#1}#2\end{array}\right\rangle}
+\fi% mat
 % endregion matrices -------------------------------------------------------------------
 
 
 
 % region over/underbrace ---------------------------------------------------------------
+\if@mathoperators@beamer
 \NewCommandCopy{\old@underbrace}{\underbrace}
 \NewCommandCopy{\old@overbrace}{\overbrace}
 \NewCommandCopy{\old@underbracket}{\underbracket}
@@ -600,5 +682,6 @@
 }{% BEAMER NOT LOADED
 }% ENDIF BEAMER
 % endregion beamer-aware operators -----------------------------------------------------
+\fi% beamer
 % endregion over/underbrace ------------------------------------------------------------
 % endregion macros ---------------------------------------------------------------------

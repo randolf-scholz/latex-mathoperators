@@ -11,6 +11,33 @@ It is designed as a partial replacement for the `physics` package, and provides 
 \usepackage{mathoperators}
 ```
 
+### Selecting macro groups
+
+By default, all macros are loaded. Use package options to load only some groups, or to exclude groups:
+
+```tex
+\usepackage[ml, prob]{mathoperators}  % only machine learning and probability theory
+\usepackage[-ml]{mathoperators}       % everything except machine learning
+```
+
+| Key       | Group               |
+| --------- | ------------------- |
+| `delim`   | delimiters          |
+| `ml`      | machine learning    |
+| `prob`    | probability theory  |
+| `opt`     | optimization        |
+| `linalg`  | linear algebra      |
+| `trig`    | trigonometry        |
+| `calc`    | calculus            |
+| `const`   | constants           |
+| `special` | special functions   |
+| `mat`     | matrices            |
+| `beamer`  | beamer-aware macros |
+| `all`     | all groups          |
+
+Exclusions take precedence over selections, regardless of their order.
+Macros that do not belong to any of these groups (e.g. `\Re`, `\dom` and `\GL`) are always loaded.
+
 ### Features
 
 - Alternatives implementations to some macros from to the `physics` package, and hence is incompatible with it:

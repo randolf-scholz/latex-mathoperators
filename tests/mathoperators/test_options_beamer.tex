@@ -1,0 +1,17 @@
+% Test that the class option "beamer" does not act as a selection of the beamer group.
+\documentclass[beamer]{standalone}
+\usepackage{mathoperators}
+
+\newcommand{\assertdefined}[1]{\ifdefined#1\else\errmessage{\string#1 should be defined}\fi}
+
+\assertdefined{\relu}% ml
+\assertdefined{\bmat}% mat
+\makeatletter
+\assertdefined{\old@underbrace}% beamer
+\makeatother
+
+\begin{document}
+\begin{standaloneframe}
+	$\underbrace<2>{x + y}_{z}$
+\end{standaloneframe}
+\end{document}

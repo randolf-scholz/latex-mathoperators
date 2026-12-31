@@ -1,0 +1,22 @@
+% Test group selection: only the selected groups are loaded.
+\documentclass{unittest}
+\usepackage[ml, prob]{mathoperators}
+
+\newcommand{\assertdefined}[1]{\ifdefined#1\else\errmessage{\string#1 should be defined}\fi}
+\newcommand{\assertundefined}[1]{\ifdefined#1\errmessage{\string#1 should be undefined}\fi}
+
+\assertdefined{\relu}% ml
+\assertdefined{\Var}% prob
+\assertundefined{\argmin}% opt
+\assertundefined{\rank}% linalg
+\assertundefined{\atantwo}% trig
+\assertundefined{\dd}% calc
+\assertundefined{\NaN}% const
+\assertundefined{\erf}% special
+\assertundefined{\bmat}% mat
+\assertundefined{\abs}% delim
+\assertdefined{\GL}% always loaded
+
+\begin{document}
+Success.
+\end{document}

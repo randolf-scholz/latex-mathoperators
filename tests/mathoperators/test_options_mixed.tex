@@ -1,0 +1,22 @@
+% Test group selection: exclusions win regardless of order, and combine with other options.
+\documentclass{unittest}
+\usepackage[-trig, all, -const, variance={V}]{mathoperators}
+
+\newcommand{\assertdefined}[1]{\ifdefined#1\else\errmessage{\string#1 should be defined}\fi}
+\newcommand{\assertundefined}[1]{\ifdefined#1\errmessage{\string#1 should be undefined}\fi}
+
+\assertdefined{\relu}% ml
+\assertdefined{\Var}% prob
+\assertdefined{\argmin}% opt
+\assertdefined{\rank}% linalg
+\assertundefined{\atantwo}% trig
+\assertdefined{\dd}% calc
+\assertundefined{\NaN}% const
+\assertdefined{\erf}% special
+\assertdefined{\bmat}% mat
+\assertdefined{\abs}% delim
+\assertdefined{\GL}% always loaded
+
+\begin{document}
+Success.
+\end{document}
