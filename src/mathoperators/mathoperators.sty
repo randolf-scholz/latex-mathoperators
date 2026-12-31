@@ -80,7 +80,6 @@
 %  - \usepackage[ml, prob]{mathoperators} loads only the listed groups
 %  - \usepackage[-ml]{mathoperators}      loads all groups except the listed ones
 % Exclusions always win, regardless of the order of the options.
-% Regions that do not have a key are always loaded.
 \newif\if@mathoperators@selected% whether any group was selected explicitly
 \newcommand*{\@mathoperators@groups}{}% all groups
 \newcommand*{\@mathoperators@excluded}{}% excluded groups
@@ -112,6 +111,10 @@
 \mathoperators@newgroup{const}% constants
 \mathoperators@newgroup{special}% special functions
 \mathoperators@newgroup{mat}% matrices
+\mathoperators@newgroup{maps}% maps
+\mathoperators@newgroup{spaces}% spaces
+\mathoperators@newgroup{accents}% accents
+\mathoperators@newgroup{misc}% miscellaneous
 \mathoperators@newgroup{beamer}% beamer-aware macros (no effect outside of the beamer class)
 \DeclareKeys[mathoperators]{
 	all.code		= \@mathoperators@selectedtrue\mathoperators@setgroups{\@mathoperators@groups}{true},
@@ -140,7 +143,8 @@
 % endregion options --------------------------------------------------------------------
 
 % region macros ------------------------------------------------------------------------
-% NOTE: The regions follow the groups in mathoperators.js, followed by those that only exist here.
+% NOTE: The regions follow the groups in mathoperators.js.
+%  The over/underbrace region only exists here.
 %
 % NOTE: `\mathcode` class codes
 % Example: \meaning\perp -> \mathchar"323F
@@ -238,31 +242,25 @@
 \NewDocumentCommand{\ternary}{s m m m}{% ⟦p ? x : y⟧ - ternary operator
 	\IfBooleanTF{#1}{\iverson*{#2\?#3:#4}}{\iverson{#2\?#3:#4}}%
 }
+
+\NewDocumentCommand{\Middle}{m}{\mathrel{}\middle#1\mathrel{}}% middle delimiter for relations
+\NewDocumentCommand{\pfrac} {m m}{\left(\frac {#1}{#2}\right)}% parenthesised fractions
+\NewDocumentCommand{\ptfrac}{m m}{\left(\tfrac{#1}{#2}\right)}% parenthesised fractions
 \fi% delim
 % endregion delimiters -----------------------------------------------------------------
 
 % region embellishments ----------------------------------------------------------------
+\if@mathoperators@accents
 % NOTE: overrides amsmath aliases \Hat -> \hat, etc.
 \RenewCommandCopy{\Hat}{\widehat}%
 \RenewCommandCopy{\Bar}{\overline}%
 \RenewCommandCopy{\Tilde}{\widetilde}%
 \RenewCommandCopy{\Vec}{\overrightarrow}%
+\fi% accents
 % endregion embellishments -------------------------------------------------------------
 
-% region other operators ---------------------------------------------------------------
-% placeholders, delimiters, and definitions
-\NewDocumentCommand{\argdot}{}{{}\cdot{}}% argument placeholder (eg., f(·))
-\NewDocumentCommand{\Middle}{m}{\mathrel{}\middle#1\mathrel{}}% middle delimiter for relations
-\NewDocumentCommand{\defiff}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{def}}}{\iff}}}% definition iff
-% complex numbers (replaces ℜ and ℑ)
-\RenewDocumentCommand{\Re}{}{\operatorname{Re}}% real part
-\RenewDocumentCommand{\Im}{}{\operatorname{Im}}% imaginary part
-
-% fractions
-\NewDocumentCommand{\pfrac} {m m}{\left(\frac {#1}{#2}\right)}
-\NewDocumentCommand{\ptfrac}{m m}{\left(\tfrac{#1}{#2}\right)}
-
-% text and annotations
+% region misc operators ----------------------------------------------------------------
+\if@mathoperators@misc
 \NewDocumentCommand{\op}{m}{\operatorname{#1}}% ad-hoc operator name
 \NewDocumentCommand{\qq}{m}{\quad\text{#1}\quad}% text with surrounding space
 \NewDocumentCommand{\by}{m}{%
@@ -281,7 +279,11 @@
 \fi%
 \fi%
 }
-% endregion other operators ------------------------------------------------------------
+\NewDocumentCommand{\argdot}{}{{}\cdot{}}% argument placeholder (eg., f(·))
+\NewDocumentCommand{\defiff}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{def}}}{\iff}}}% definition iff
+\DeclareMathOperator{\where} {where}  % where operator
+\fi% misc
+% endregion misc operators -------------------------------------------------------------
 
 % region constants ---------------------------------------------------------------------
 \if@mathoperators@const
@@ -338,7 +340,8 @@
 
 
 
-% region functions and sets ------------------------------------------------------------
+% region maps --------------------------------------------------------------------------
+\if@mathoperators@maps
 \DeclareMathOperator{\aff}   {aff}    % affine  hull
 \DeclareMathOperator{\card}  {card}   % cardinality
 \DeclareMathOperator{\charK} {char}   % Field characteristic
@@ -347,16 +350,18 @@
 \DeclareMathOperator{\conv}  {conv}   % convex  hull
 \DeclareMathOperator{\dist}  {dist}   % distance metric
 \DeclareMathOperator{\dom}   {dom}    % domain
+\DeclareMathOperator{\id}    {id}     % identity function
 \DeclareMathOperator{\len}   {len}    % length of a sequence
 \DeclareMathOperator{\range} {range}  % range (synonym for image)
-\DeclareMathOperator{\supp}  {supp}   % support ( \dom(f)\f⁻¹({0}) )
+\DeclareMathOperator{\supp}  {supp}   % support {x | f(x) ≠ 0}
 \DeclareMathOperator{\vol}   {vol}    % volume
-\DeclareMathOperator{\where} {where}  % where operator
-% endregion functions and sets ---------------------------------------------------------
+\fi% maps
+% endregion maps -----------------------------------------------------------------------
 
 
 
 % region spaces ------------------------------------------------------------------------
+\if@mathoperators@spaces
 \DeclareMathOperator{\Alt}  {Alt}   % Alternating group
 \DeclareMathOperator{\Aut}  {Aut}   % Automorphism group
 \DeclareMathOperator{\End}  {End}   % endomorphism space
@@ -375,6 +380,7 @@
 \DeclareMathOperator{\Skew} {Skew}  % skew-symmetric matrices
 \DeclareMathOperator{\Sym}  {Sym}   % symmetric matrices
 \DeclareMathOperator{\Unit} {U}     % unitary group
+\fi% spaces
 % endregion spaces ---------------------------------------------------------------------
 
 
@@ -417,12 +423,13 @@
 \DeclareMathOperator{\erfc}  {erfc}  % complementary error function
 \DeclareMathOperator{\erfi}  {erfi}  % imaginary error function
 \DeclareMathOperator{\erf}   {erf}   % error function
-\DeclareMathOperator{\id}    {id}    % identity function
 \DeclareMathOperator{\rect}  {rect}  % rect function (also known as boxcar)
 \DeclareMathOperator{\round} {round} % rounding to nearest integer
 \DeclareMathOperator{\sign}  {sign}  % signum
 \DeclareMathOperator{\sinc}  {sinc}  % sinus cardinalis function sin(πx)/πx
 \DeclareMathOperator{\trunc} {trunc} % truncation towards zero
+\RenewDocumentCommand{\Re}{}{\operatorname{Re}}% real part (replaces ℜ)
+\RenewDocumentCommand{\Im}{}{\operatorname{Im}}% imaginary part (replaces ℑ)
 \fi% special
 % endregion special functions ----------------------------------------------------------
 

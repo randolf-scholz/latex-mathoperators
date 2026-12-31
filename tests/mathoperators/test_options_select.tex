@@ -15,7 +15,10 @@
 \assertundefined{\erf}% special
 \assertundefined{\bmat}% mat
 \assertundefined{\abs}% delim
-\assertdefined{\GL}% always loaded
+\assertundefined{\GL}% spaces
+\expandafter\ifx\csname Hat \expandafter\endcsname\csname widehat \endcsname\errmessage{\string\Hat\space should be unchanged}\fi% accents
+\assertundefined{\by}% misc
+\assertundefined{\dom}% maps
 
 \begin{document}
 Success.

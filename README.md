@@ -20,23 +20,26 @@ By default, all macros are loaded. Use package options to load only some groups,
 \usepackage[-ml]{mathoperators}       % everything except machine learning
 ```
 
-| Key       | Group               |
-| --------- | ------------------- |
-| `delim`   | delimiters          |
-| `ml`      | machine learning    |
-| `prob`    | probability theory  |
-| `opt`     | optimization        |
-| `linalg`  | linear algebra      |
-| `trig`    | trigonometry        |
-| `calc`    | calculus            |
-| `const`   | constants           |
-| `special` | special functions   |
-| `mat`     | matrices            |
-| `beamer`  | beamer-aware macros |
-| `all`     | all groups          |
+| Key       | Group                            |
+| --------- | -------------------------------- |
+| `delim`   | delimiters                       |
+| `ml`      | machine learning                 |
+| `prob`    | probability theory               |
+| `opt`     | optimization                     |
+| `linalg`  | linear algebra                   |
+| `trig`    | trigonometry                     |
+| `calc`    | calculus                         |
+| `const`   | constants                        |
+| `special` | special functions                |
+| `mat`     | matrices                         |
+| `maps`    | basic maps on sets and functions |
+| `spaces`  | spaces                           |
+| `accents` | accents                          |
+| `misc`    | miscellaneous                    |
+| `beamer`  | beamer-aware macros              |
+| `all`     | all groups                       |
 
 Exclusions take precedence over selections, regardless of their order.
-Macros that do not belong to any of these groups (e.g. `\Re`, `\dom` and `\GL`) are always loaded.
 
 ### Features
 
