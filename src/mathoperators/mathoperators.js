@@ -220,6 +220,51 @@
         Wishart: [Macro, "\\operatorname{Wishart}"],  // Wishart distribution
 
         // --- machine learning ---
+        // activation functions
+        elu: [Macro, "\\operatorname{ELU}"],  // exponential linear unit
+        gelu: [Macro, "\\operatorname{GELU}"],  // Gaussian error linear unit
+        hardshrink: [Macro, "\\operatorname{hardshrink}"],  // ⟦|x|>λ ? x : 0⟧
+        hardtanh: [Macro, "\\operatorname{hardtanh}"],  // clip(x, -1, 1)
+        leakyrelu: [Macro, "\\operatorname{LeakyReLU}"],  // leaky rectified linear unit
+        logit: [Macro, "\\operatorname{logit}"],  // log(x/(1-x))
+        logsoftmax: [Macro, "\\operatorname{logsoftmax}"],  // x - logsumexp(x)
+        logsumexp: [Macro, "\\operatorname{logsumexp}"],  // log ∑ᵢexp(xᵢ)
+        mish: [Macro, "\\operatorname{Mish}"],  // x⋅tanh(softplus(x))
+        probit: [Macro, "\\operatorname{probit}"],  // Φ⁻¹(x), inverse of the standard normal CDF
+        relu: [Macro, "\\operatorname{ReLU}"],  // rectified linear unit
+        selu: [Macro, "\\operatorname{SELU}"],  // scaled exponential linear unit
+        sigmoid: [Macro, "\\operatorname{sigmoid}"],  // 1/(1+exp(-x))
+        silu: [Macro, "\\operatorname{SiLU}"],  // sigmoid linear unit, also known as Swish
+        softmax: [Macro, "\\operatorname{softmax}"],  // exp(xᵢ)/∑ⱼexp(xⱼ)
+        softplus: [Macro, "\\operatorname{softplus}"],  // log(1+exp(x))
+        softshrink: [Macro, "\\operatorname{softshrink}"],  // sign(x)⋅max(|x|-λ, 0)
+        softsign: [Macro, "\\operatorname{softsign}"],  // x/(1+|x|)
+        // model types
+        CNN: [Macro, "\\operatorname{CNN}"],  // convolutional neural network
+        FFN: [Macro, "\\operatorname{FFN}"],  // feed forward network
+        GAN: [Macro, "\\operatorname{GAN}"],  // generative adversarial network
+        GAT: [Macro, "\\operatorname{GAT}"],  // graph attention network
+        GCN: [Macro, "\\operatorname{GCN}"],  // graph convolutional network
+        GMM: [Macro, "\\operatorname{GMM}"],  // Gaussian mixture model
+        GNN: [Macro, "\\operatorname{GNN}"],  // graph neural network
+        GPR: [Macro, "\\operatorname{GPR}"],  // Gaussian process regression
+        GRU: [Macro, "\\operatorname{GRU}"],  // gated recurrent unit
+        HMM: [Macro, "\\operatorname{HMM}"],  // hidden Markov model
+        LLM: [Macro, "\\operatorname{LLM}"],  // large language model
+        LSTM: [Macro, "\\operatorname{LSTM}"],  // long short-term memory
+        MLP: [Macro, "\\operatorname{MLP}"],  // multilayer perceptron
+        MoE: [Macro, "\\operatorname{MoE}"],  // mixture of experts
+        NN: [Macro, "\\operatorname{NN}"],  // neural network
+        RNN: [Macro, "\\operatorname{RNN}"],  // recurrent neural network
+        SSM: [Macro, "\\operatorname{SSM}"],  // state-space model
+        SVM: [Macro, "\\operatorname{SVM}"],  // support vector machine
+        VAE: [Macro, "\\operatorname{VAE}"],  // variational autoencoder
+        ViT: [Macro, "\\operatorname{ViT}"],  // vision transformer
+        // cells
+        GRUCell: [Macro, "\\operatorname{GRUCell}"],  // gated recurrent unit cell
+        LSTMCell: [Macro, "\\operatorname{LSTMCell}"],  // long short-term memory cell
+        RNNCell: [Macro, "\\operatorname{RNNCell}"],  // recurrent neural network cell
+        // loss functions
         AUC: [Macro, "\\operatorname*{AUC}"],  // area under curve
         BCE: [Macro, "\\operatorname*{BCE}"],  // binary crossentropy
         BRIER: [Macro, "\\operatorname*{BS}"],  // Brier score
@@ -235,24 +280,6 @@
         QL: [Macro, "\\operatorname*{QL}"],  // quantile loss
         RMAE: [Macro, "\\operatorname*{RMAE}"],  // relative mean absolute error
         RMSE: [Macro, "\\operatorname*{RMSE}"],  // root mean squared error
-        elu: [Macro, "\\operatorname{ELU}"],  // exponential linear unit
-        gelu: [Macro, "\\operatorname{GELU}"],  // Gaussian error linear unit
-        hardshrink: [Macro, "\\operatorname{hardshrink}"],  // hard shrinkage
-        hardtanh: [Macro, "\\operatorname{hardtanh}"],  // piecewise linear approximation of tanh
-        leakyrelu: [Macro, "\\operatorname{LeakyReLU}"],  // leaky rectified linear unit
-        logit: [Macro, "\\operatorname{logit}"],  // log-odds
-        logsoftmax: [Macro, "\\operatorname{logsoftmax}"],  // logarithm of softmax
-        logsumexp: [Macro, "\\operatorname{logsumexp}"],  // logarithm of the sum of exponentials
-        mish: [Macro, "\\operatorname{Mish}"],  // x⋅tanh(softplus(x))
-        probit: [Macro, "\\operatorname{probit}"],  // inverse of the standard normal CDF
-        relu: [Macro, "\\operatorname{ReLU}"],  // rectified linear unit
-        selu: [Macro, "\\operatorname{SELU}"],  // scaled exponential linear unit
-        sigmoid: [Macro, "\\operatorname{sigmoid}"],  // logistic function
-        silu: [Macro, "\\operatorname{SiLU}"],  // sigmoid linear unit, also known as Swish
-        softmax: [Macro, "\\operatorname{softmax}"],  // normalized exponential
-        softplus: [Macro, "\\operatorname{softplus}"],  // smooth approximation of ReLU
-        softshrink: [Macro, "\\operatorname{softshrink}"],  // soft shrinkage
-        softsign: [Macro, "\\operatorname{softsign}"],  // x/(1+|x|)
 
         // --- calculus ---
         D: [Macro, "\\mathord{\\mathbf{D}}"],  // total derivative
