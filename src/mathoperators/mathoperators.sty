@@ -65,7 +65,6 @@
 	eqnotemarker.usage	= load,
 	eqnotecolor.store	= \@mathoperators@eqnotecolor,
 	eqnotecolor.usage	= load,
-	physics-compat.if	= @mathoperators@physicscompat,
 }
 \SetKeys[mathoperators]{
 	expectation={\mathbf{E}},
@@ -74,7 +73,6 @@
 	correlation={Corr},
 	eqnotemarker={\triangleright},
 	eqnotecolor={gray},
-	physics-compat={false},
 }
 \ProcessKeyOptions[mathoperators]
 % endregion options --------------------------------------------------------------------
@@ -131,16 +129,20 @@
 %  - \abs{x} scales automatically
 %  - \abs*{x} uses the natural size
 %  - \abs[\big]{x} uses a fixed size
-\NewDocumentCommand{\mathoperators@delimiter}{m m m}{%
-	\expandafter\DeclarePairedDelimiter\csname mathoperators@\expandafter\@gobble\string#1\endcsname{#2}{#3}%
-	\NewDocumentCommand{#1}{s o m}{%
+\NewDocumentCommand{\mathoperators@autoscale}{m}{%
+	\expandafter\NewCommandCopy\csname mathoperators@\expandafter\@gobble\string#1\endcsname#1%
+	\RenewDocumentCommand{#1}{s o}{% the copy reads the remaining arguments
 		\IfBooleanTF{##1}%
-		{\UseName{mathoperators@\expandafter\@gobble\string#1}{##3}}%
+		{\UseName{mathoperators@\expandafter\@gobble\string#1}}%
 		{\IfValueTF{##2}%
-			{\UseName{mathoperators@\expandafter\@gobble\string#1}[##2]{##3}}%
-			{\UseName{mathoperators@\expandafter\@gobble\string#1}*{##3}}%
+			{\UseName{mathoperators@\expandafter\@gobble\string#1}[##2]}%
+			{\UseName{mathoperators@\expandafter\@gobble\string#1}*}%
 		}%
 	}%
+}
+\NewDocumentCommand{\mathoperators@delimiter}{m m m}{%
+	\DeclarePairedDelimiter{#1}{#2}{#3}%
+	\mathoperators@autoscale{#1}%
 }
 \mathoperators@delimiter{\eval}  {.}       {\rvert}% x| - evaluate at
 \mathoperators@delimiter{\abs}   {\lvert}  {\rvert}% |x| - absolute value
@@ -151,6 +153,19 @@
 \mathoperators@delimiter{\tuple} {\lparen} {\rparen}% (x) - tuple
 \mathoperators@delimiter{\gen}   {\langle} {\rangle}% ⟨x⟩ - generated group
 \mathoperators@delimiter{\seq}   {\lparen} {\rparen}% (x) - sequence
+
+% bra-ket notation, inner and outer products
+\mathoperators@delimiter{\ket}   {\lvert}  {\rangle}% |x⟩ - ket vector
+\mathoperators@delimiter{\bra}   {\langle} {\rvert}% ⟨x| - bra vector
+% NOTE: \mathopen{} ensures that a leading minus is a sign, e.g. \braket{x}{-y}.
+\DeclarePairedDelimiterX{\braket}[2]{\langle}{\rangle}{#1\delimsize\vert\mathopen{}#2}
+\DeclarePairedDelimiterX{\ketbra}[2]{\lvert}{\rvert}{#1\delimsize\rangle\delimsize\langle\mathopen{}#2}
+\mathoperators@autoscale{\braket}% ⟨x|y⟩ - braket
+\mathoperators@autoscale{\ketbra}% |x⟩⟨y| - ketbra
+\NewCommandCopy{\innerp}{\braket}% ⟨x|y⟩ - inner product
+\NewCommandCopy{\outerp}{\ketbra}% |x⟩⟨y| - outer product (\outer is a TeX primitive)
+\NewCommandCopy{\dyad}{\ketbra}% |x⟩⟨y| - dyadic product
+
 % \lBrack is not a delimiter, so \iverson is defined manually (without the fixed size option).
 % \mathopen{}\mathclose{...} removes the extra space that \left...\right puts around itself.
 \NewDocumentCommand{\iverson}{s m}{% ⟦x⟧ - Iverson bracket
@@ -197,16 +212,6 @@
 \NewDocumentCommand{\?}{}{\mathrel{\texttt{?}}}% where operator shorthand
 \NewDocumentCommand{\ternary}{m m m}{\lBrack#1\?#2:#3\rBrack}% ⟦p ? x : y⟧ - ternary operator
 % endregion other operators ------------------------------------------------------------
-
-% region bra-ket notation --------------------------------------------------------------
-\NewDocumentCommand\ket{m}{\left\lvert#1\right\rangle}  % |x⟩ - ket vector
-\NewDocumentCommand\bra{m}{\left\langle#1\right\rvert}  % ⟨x| - bra vector
-\NewDocumentCommand\braket{m m}{\left\langle#1\middle\vert#2\right\rangle}  % ⟨x|y⟩ - braket
-\NewDocumentCommand\ketbra{m m}{\left\lvert#1\middle\rangle\middle\langle#2\right\rvert}  % |x⟩⟨y| - ketbra
-\NewCommandCopy{\iprod}{\braket}% inner product
-\NewCommandCopy{\oprod}{\ketbra}% outer product (\outer not available 😞)
-\NewCommandCopy{\dyad}{\ketbra}% outer product (\outer not available 😞)
-% endregion bra-ket notation -----------------------------------------------------------
 
 % region constants ---------------------------------------------------------------------
 \NewDocumentCommand{\mathop@autott}{m}{\ifmmode\mathord{\mathtt{#1}}\else\texttt{#1}\fi}
@@ -460,54 +465,28 @@
 
 % region calculus ----------------------------------------------------------------------
 % SEE: https://tex.stackexchange.com/a/60546
-\if@mathoperators@physicscompat%
-	% define \pdv, \dv, and \fdv in a way that is backward compatible with the physics package
-	\NewDocumentCommand\dd{o m}{% differential
-		% Usage: \int f(x) \dd{x} provides better spacing and makes the d non-italic.
-		\def\dd@exp{\IfValueT{#1}{^{#1}\!}}%
-		\mathop{}\!\mathrm{d}\dd@exp#2%
-	}
-	\NewDocumentCommand\dv{o m m}{% Derivative
-		% Usage: \dv{}{x} ⇝ d/dx,  \dv{f}{x} ⇝ df/dx,  \dv[n]{f}{x} ⇝ dⁿf/dxⁿ
-		% Use with \dv*{} for inline fractions
-		\def\dv@exp{\IfValueT{#1}{^{#1}\!}}%
-		\frac{\dd\dv@exp#2}{\dd#3\dv@exp}%
-	}
-	\NewDocumentCommand\pdv{o m m}{% Partial derivative
-		% Usage: \pdv{}{x}⇝ ∂/∂x,  \pdv{f}{x} ⇝ ∂f/∂x,  \pdv[n]{f}{x} ⇝ ∂ⁿf/∂xⁿ
-		% Use with \pdv*{} for inline fractions
-		\def\pdv@exp{\IfValueT{#1}{^{#1}\!}}%
-		\frac{\partial\pdv@exp#2}{\partial#3\pdv@exp}%
-	}
-	\NewDocumentCommand\fdv{o m m}{% Functional derivative
-		% Usage: \fdv{}{ρ}⇝ δ/δρ,  \fdv{F}{ρ} ⇝ δF/δρ,  \fdv[n]{F}{ρ} ⇝ δⁿF/δρⁿ
-		\def\fdv@exp{\IfValueT{#1}{^{#1}\!}}%
-		\frac{\delta\fdv@exp#2}{\delta#3\fdv@exp}%
-	}
-\else%
-	\NewDocumentCommand\dd{}{% differential
-		% Usage: \int f(x) \dd{x} provides better spacing and makes the d non-italic.
-		\mathop{}\!\mathrm{d}%
-	}
-	\NewDocumentCommand\dv{e{^} o m}{% Derivative
-		% Usage: \dv{x} ⇝ d/dx,  \dv[f]{x} ⇝ df/dx,  \dv^n[f]{x} ⇝ dⁿf/dxⁿ
-		\def\dv@exp{\IfValueT{#1}{^{#1}\!}}%
-		\def\dv@num{\IfValueT{#2}{#2}}%
-		\frac{\dd\dv@exp\dv@num}{\dd#3\dv@exp}%
-	}
-	\NewDocumentCommand\pdv{e{^} o m}{% Partial derivative
-		% Usage: \pdv{x}⇝ ∂/∂x,  \pdv[f]{x} ⇝ ∂f/∂x,  \pdv^n[f]{x} ⇝ ∂ⁿf/∂xⁿ
-		\def\pdv@exp{\IfValueT{#1}{^{#1}\!}}%
-		\def\pdv@num{\IfValueT{#2}{#2}}%
-		\frac{\partial\pdv@exp\pdv@num}{\partial#3\pdv@exp}%
-	}
-	\NewDocumentCommand\fdv{e{^} o m}{% Functional derivative
-		% Usage: \fdv{ρ}⇝ δ/δρ,  \fdv[F]{ρ} ⇝ δF/δρ,  \fdv^n[F]{ρ} ⇝ δⁿF/δρⁿ
-		\def\fdv@exp{\IfValueT{#1}{^{#1}\!}}%
-		\def\fdv@num{\IfValueT{#2}{#2}}%
-		\frac{\delta\fdv@exp\fdv@num}{\delta#3\fdv@exp}%
-	}
-\fi%
+\NewDocumentCommand\dd{}{% differential
+	% Usage: \int f(x) \dd{x} provides better spacing and makes the d non-italic.
+	\mathop{}\!\mathrm{d}%
+}
+\NewDocumentCommand\dv{e{^} o m}{% Derivative
+	% Usage: \dv{x} ⇝ d/dx,  \dv[f]{x} ⇝ df/dx,  \dv^n[f]{x} ⇝ dⁿf/dxⁿ
+	\def\dv@exp{\IfValueT{#1}{^{#1}\!}}%
+	\def\dv@num{\IfValueT{#2}{#2}}%
+	\frac{\dd\dv@exp\dv@num}{\dd#3\dv@exp}%
+}
+\NewDocumentCommand\pdv{e{^} o m}{% Partial derivative
+	% Usage: \pdv{x}⇝ ∂/∂x,  \pdv[f]{x} ⇝ ∂f/∂x,  \pdv^n[f]{x} ⇝ ∂ⁿf/∂xⁿ
+	\def\pdv@exp{\IfValueT{#1}{^{#1}\!}}%
+	\def\pdv@num{\IfValueT{#2}{#2}}%
+	\frac{\partial\pdv@exp\pdv@num}{\partial#3\pdv@exp}%
+}
+\NewDocumentCommand\fdv{e{^} o m}{% Functional derivative
+	% Usage: \fdv{ρ}⇝ δ/δρ,  \fdv[F]{ρ} ⇝ δF/δρ,  \fdv^n[F]{ρ} ⇝ δⁿF/δρⁿ
+	\def\fdv@exp{\IfValueT{#1}{^{#1}\!}}%
+	\def\fdv@num{\IfValueT{#2}{#2}}%
+	\frac{\delta\fdv@exp\fdv@num}{\delta#3\fdv@exp}%
+}
 
 \NewDocumentCommand{\D}   {}{\mathord{\mathbf{D}}}  % total derivative
 \NewDocumentCommand{\Jac} {}{\mathord{\mathbf{J}}}  % Jacobian

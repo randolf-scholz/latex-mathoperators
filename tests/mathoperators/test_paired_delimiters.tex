@@ -25,6 +25,18 @@
 	\iverson{x} & \iverson{x^2} & \iverson{\sum\limits_{i=1}^n x_i}
 \\\\% iverson (natural size)
 	\iverson*{x} & \iverson*{x^2} & \iverson*{\frac{x}{y}}
+\\\\% ket
+	\ket{x} & \ket*{\frac{x}{y}} & \ket[\Big]{x}
+\\\\% bra
+	\bra{x} & \bra*{\frac{x}{y}} & \bra[\Big]{x}
+\\\\% braket
+	\braket{x}{y} & \braket*{x}{\frac{x}{y}} & \braket[\Big]{x}{y}
+\\\\% ketbra
+	\ketbra{x}{y} & \ketbra*{x}{\frac{x}{y}} & \ketbra[\Big]{x}{y}
+\\\\% leading minus
+	\braket{x}{-y} & \braket*{x}{-y} & \ketbra[\Big]{x}{-y}
+\\\\% inner, outer, and dyadic product
+	\innerp{\frac{x}{y}}{y}_2 & \outerp{\frac{x}{y}}{y} & \dyad{x}{y}
 \\\\
 \end{array}\)
 \end{document}
