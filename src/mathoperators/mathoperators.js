@@ -85,13 +85,20 @@
         // --- linear algebra ---
         Span: [Macro, "\\operatorname{span}"],  // linear span; \\span is a TeX primitive
         adj: [Macro, "\\operatorname{adj}"],  // adjugate matrix
+        asym: [Macro, "\\operatorname{skew}"],  // skew-symmetric part (\\skew is already defined by MathJax)
         chol: [Macro, "\\operatorname{chol}"],  // cholesky decomposition
         diag: [Macro, "\\operatorname{diag}"],  // diagonal of matrix or vector
-        im: [Macro, "\\operatorname{im}"],  // image
-        orth: [Macro, "\\operatorname{orth}"],  // orthogonal projection / QR decom
+        eig: [Macro, "\\operatorname{eig}"],  // eigendecomposition
+        im: [Macro, "\\operatorname{im}"],  // image (not to be confused with \\Im, the imaginary part)
+        // ker: [Macro, "\\operatorname{ker}"],  // kernel (already defined by MathJax)
+        nullity: [Macro, "\\operatorname{nullity}"],  // dimension of the kernel
+        orth: [Macro, "\\operatorname{orth}"],  // orthonormal basis of the column space
         proj: [Macro, "\\operatorname{proj}"],  // projection operator
+        qr: [Macro, "\\operatorname{qr}"],  // QR decomposition
         rank: [Macro, "\\operatorname{rank}"],
+        schur: [Macro, "\\operatorname{schur}"],  // Schur decomposition
         spec: [Macro, "\\operatorname{spec}"],  // spectrum
+        svd: [Macro, "\\operatorname{svd}"],  // singular value decomposition
         sym: [Macro, "\\operatorname{sym}"],  // symmetric part
         tr: [Macro, "\\operatorname{tr}"],  // trace
         trace: [Macro, "\\operatorname{trace}"],  // trace (spelled out)

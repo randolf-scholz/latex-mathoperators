@@ -12,6 +12,7 @@
 % - \Im (imaginary part)
 % - \Re (real part)
 % - \op (operator name)
+% - \qr (QR decomposition)
 % - \id (identity function)
 % - \dd (differential)
 % - \dv (derivative)
@@ -177,21 +178,27 @@
 
 
 % region linear algebra ----------------------------------------------------------------
-\DeclareMathOperator{\diag}  {diag}   % diagonal of matrix or vector
-\DeclareMathOperator{\Span}  {span}   % linear span
-\DeclareMathOperator{\adj}   {adj}    % adjugate matrix
-\DeclareMathOperator{\chol}  {chol}   % Cholesky decomposition
-\DeclareMathOperator{\orth}  {orth}   % orthogonal projection / QR decomposition
-\DeclareMathOperator{\sym}   {sym}    % symmetric part
-\DeclareMathOperator{\Ker}   {Ker}    % kernel of matrix
-\DeclareMathOperator{\im}    {im}     % image
-\DeclareMathOperator{\proj}  {proj}   % projection operator
-\DeclareMathOperator{\rank}  {rank}   % rank
-\DeclareMathOperator{\spec}  {spec}   % spectrum
-\DeclareMathOperator{\tr}    {tr}     % trace
-\DeclareMathOperator{\trace} {trace}  % trace
-\DeclareMathOperator{\tril}  {tril}   % lower triangular part of matrix
-\DeclareMathOperator{\triu}  {triu}   % upper triangular part of matrix
+\DeclareMathOperator{\Span}    {span}     % linear span
+\DeclareMathOperator{\adj}     {adj}      % adjugate matrix
+\DeclareMathOperator{\asym}    {skew}     % skew-symmetric part (\skew is already defined by LaTeX)
+\DeclareMathOperator{\chol}    {chol}     % Cholesky decomposition
+\DeclareMathOperator{\diag}    {diag}     % diagonal of matrix or vector
+\DeclareMathOperator{\eig}     {eig}      % eigendecomposition
+\DeclareMathOperator{\im}      {im}       % image (not to be confused with \Im, the imaginary part)
+%\DeclareMathOperator{\ker}     {ker}      % kernel (already defined by LaTeX)
+\DeclareMathOperator{\nullity} {nullity}  % dimension of the kernel
+\DeclareMathOperator{\orth}    {orth}     % orthonormal basis of the column space
+\DeclareMathOperator{\proj}    {proj}     % projection operator
+\DeclareMathOperator{\qr}      {qr}       % QR decomposition
+\DeclareMathOperator{\rank}    {rank}     % rank
+\DeclareMathOperator{\schur}   {schur}    % Schur decomposition
+\DeclareMathOperator{\spec}    {spec}     % spectrum
+\DeclareMathOperator{\svd}     {svd}      % singular value decomposition
+\DeclareMathOperator{\sym}     {sym}      % symmetric part
+\DeclareMathOperator{\trace}   {trace}    % trace
+\DeclareMathOperator{\tril}    {tril}     % lower triangular part of matrix
+\DeclareMathOperator{\triu}    {triu}     % upper triangular part of matrix
+\DeclareMathOperator{\tr}      {tr}       % trace
 % endregion linear algebra -------------------------------------------------------------
 
 
