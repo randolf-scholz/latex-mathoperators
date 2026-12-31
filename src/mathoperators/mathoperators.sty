@@ -153,7 +153,6 @@
 
 
 % region constants ---------------------------------------------------------------------
-\NewDocumentCommand{\iid}{}{\mathord{\mathsf{iid}}}% independent and identically distributed
 \NewDocumentCommand{\mathop@autott}{m}{\ifmmode\mathord{\mathtt{#1}}\else\texttt{#1}\fi}
 
 \NewDocumentCommand{\EOF}{}{\mathop@autott{EOF}}% end of file
@@ -401,7 +400,8 @@
 
 % relations
 \NewCommandCopy{\given}{\mid}% probability conditional
-\NewDocumentCommand{\iidsim}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{iid}}}{\sim}}}% iid similarity
+\NewDocumentCommand{\iid}{}{\mathord{\mathsf{iid}}}% independent and identically distributed
+\NewDocumentCommand{\iidsim}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\iid}}{\sim}}}% sample iid
 \NewDocumentCommand{\indep}{}{\mathrel{\perp\!\!\!\perp}}% chktex 21
 
 % distributions
