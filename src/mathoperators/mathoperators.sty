@@ -532,45 +532,6 @@
 \NewCommandCopy{\old@underset}{\underset}
 \NewCommandCopy{\old@overset}{\overset}
 
-% region small over/underbrace ---------------------------------------------------------
-\NewDocumentCommand{\smalloverbrace}{d<> m m}{%
-	\IfValueTF{#1}% IF <overlay-specification> given
-	{\old@overbrace{\mathclap{\scriptscriptstyle\mathsf{#2}}\onslide<#1>}{#3}\onslide}%
-	{\old@overbrace{\mathclap{\scriptscriptstyle\mathsf{#2}}}{#3}}%
-}%
-
-\NewDocumentCommand{\smallunderbrace}{d<> m m}{%
-	\IfValueTF{#1}% IF <overlay-specification> given
-	{\old@underbrace{\mathclap{\scriptscriptstyle\mathsf{#2}}\onslide<#1>}{#3}\onslide}%
-	{\old@underbrace{\mathclap{\scriptscriptstyle\mathsf{#2}}}{#3}}%
-}%
-
-\NewDocumentCommand{\smalloverbracket}{d<> m m}{%
-	\IfValueTF{#1}% IF <overlay-specification> given
-	{\old@overbracket{\mathclap{\scriptscriptstyle\mathsf{#2}}\onslide<#1>}{#3}\onslide}%
-	{\old@overbracket{\mathclap{\scriptscriptstyle\mathsf{#2}}}{#3}}%
-}%
-
-\NewDocumentCommand{\smallunderbracket}{d<> m m}{%
-	\IfValueTF{#1}% IF <overlay-specification> given
-	{\old@underbracket{\mathclap{\scriptscriptstyle\mathsf{#2}}\onslide<#1>}{#3}\onslide}%
-	{\old@underbracket{\mathclap{\scriptscriptstyle\mathsf{#2}}}{#3}}%
-}%
-
-\NewDocumentCommand{\smalloverset}{d<> m m}{%
-	\IfValueTF{#1}% IF <overlay-specification> given
-	{\old@overset{\mathclap{\scriptscriptstyle\mathsf{#2}}\onslide<#1>}{#3}\onslide}%
-	{\old@overset{\mathclap{\scriptscriptstyle\mathsf{#2}}}{#3}}%
-}%
-
-\NewDocumentCommand{\smallunderset}{d<> m m}{%
-	\IfValueTF{#1}% IF <overlay-specification> given
-	{\old@underset{\mathclap{\scriptscriptstyle\mathsf{#2}}\onslide<#1>}{#3}\onslide}%
-	{\old@underset{\mathclap{\scriptscriptstyle\mathsf{#2}}}{#3}}%
-}%
-% endregion small over/underbrace ------------------------------------------------------
-
-
 % region beamer-aware operators --------------------------------------------------------
 \@ifclassloaded{beamer}{%
 	% FIXME: https://tex.stackexchange.com/q/565971
