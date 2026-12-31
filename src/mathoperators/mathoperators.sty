@@ -328,19 +328,17 @@
 \DeclareMathOperator{\Cov}  {\@mathoperators@covariance}   % covariance
 \DeclareMathOperator{\Corr} {\@mathoperators@correlation}  % correlation
 % other operators
-\DeclareMathOperator*{\KL}    {D_\textsc{kl}}                % Kullback-Leibler divergence
-\DeclareMathOperator{\IQR}    {IQR}                          % interquartile range
-\DeclareMathOperator{\JS}     {D_\textsc{js}}                % Jensen–Shannon divergence
-\DeclareMathOperator{\Law}    {Law}                          % Law (distribution)
-\DeclareMathOperator{\MAD}    {MAD}                          % median absolute deviation
-\DeclareMathOperator{\TV}     {d_\textsc{tv}}                % total variation distance
-\DeclareMathOperator{\avg}    {avg}                          % Average
-\DeclareMathOperator{\bias}   {bias}                         % bias
-\DeclareMathOperator{\mean}   {mean}                         % Mean
-\DeclareMathOperator{\median} {median}                       % Median
-\DeclareMathOperator{\std}    {std}                          % Standard deviation
-\DeclareMathOperator*{\esssup}{ess\,sup}                     % essential supremum
-\DeclareMathOperator*{\essinf}{ess\,inf}                     % essential infimum
+\DeclareMathOperator*{\IQR}    {IQR}           % interquartile range
+\DeclareMathOperator*{\JS}     {D_\textsc{js}} % Jensen–Shannon divergence
+\DeclareMathOperator*{\KL}    {D_\textsc{kl}}  % Kullback-Leibler divergence
+\DeclareMathOperator*{\Law}    {Law}           % Law (distribution)
+\DeclareMathOperator*{\TV}     {d_\textsc{tv}} % total variation distance
+\DeclareMathOperator*{\avg}    {avg}           % arithmetic sample mean
+\DeclareMathOperator*{\bias}   {bias}          % bias of an estimator
+\DeclareMathOperator*{\essinf}{ess\,inf}       % essential infimum
+\DeclareMathOperator*{\esssup}{ess\,sup}       % essential supremum
+\DeclareMathOperator*{\median} {median}        % median (sample or distribution)
+\DeclareMathOperator*{\std}    {std}           % sample standard deviation
 
 % relations
 \NewCommandCopy{\given}{\mid}% probability conditional
@@ -420,6 +418,7 @@
 \DeclareMathOperator*{\BRIER} {BS}    % Brier score
 \DeclareMathOperator*{\CRPS}  {CRPS}  % continuous ranked probability score
 \DeclareMathOperator*{\ELBO}  {ELBO}  % evidence lower bound
+\DeclareMathOperator*{\MAD}   {MAD}   % median absolute deviation
 \DeclareMathOperator*{\MAE}   {MAE}   % mean absolute error
 \DeclareMathOperator*{\MAPE}  {MAPE}  % mean absolute percentage error
 \DeclareMathOperator*{\MASE}  {MASE}  % mean absolute scaled error

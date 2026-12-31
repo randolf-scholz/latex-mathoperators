@@ -186,20 +186,22 @@
         Corr: [Macro, "\\operatorname{Corr}"],  // correlation
         Cov: [Macro, "\\operatorname{Cov}"],  // covariance
         E: [Macro, "\\operatorname{\\mathbf{E}}"],  // expected value
+        Var: [Macro, "\\operatorname{Var}"],  // variance
+
         IQR: [Macro, "\\operatorname{IQR}"],  // interquartile range
         JS: [Macro, "\\operatorname{D_{\\mathrm{JS}}}"],  // Jensen–Shannon divergence
         KL: [Macro, "\\operatorname*{D_{\\mathrm{KL}}}"],  // kullback-leibler divergence
         Law: [Macro, "\\operatorname{Law}"],  // distribution of a random variable
-        MAD: [Macro, "\\operatorname{MAD}"],  // median absolute deviation
         TV: [Macro, "\\operatorname{d_{\\mathrm{TV}}}"],  // total variation distance
-        Var: [Macro, "\\operatorname{Var}"],  // variance
+        avg: [Macro, "\\operatorname{avg}"],  // arithmetic sample mean
+        bias: [Macro, "\\operatorname{bias}"],  // bias of an estimator
         essinf: [Macro, "\\operatorname*{ess\\,inf}"],  // essential infimum
         esssup: [Macro, "\\operatorname*{ess\\,sup}"],  // essential supremum
         given: [Macro, "\\mid"],  // conditional probability
         iidsim: [Macro, "\\mathrel{\\overset{\\mathclap{\\scriptscriptstyle\\mathsf{iid}}}{\\sim}}"],  // independent and identically distributed
         indep: [Macro, "\\mathrel{\\perp\\!\\!\\!\\perp}"],  // independence
-        median: [Macro, "\\operatorname{median}"],
-        std: [Macro, "\\operatorname{std}"],  // standard deviation
+        median: [Macro, "\\operatorname{median}"],  // median (sample or distribution)
+        std: [Macro, "\\operatorname{std}"],  // sample standard deviation
         // distributions
         Ber: [Macro, "\\operatorname{Ber}"],  // Bernoulli distribution
         BetaDist: [Macro, "\\operatorname{Beta}"],  // beta distribution
@@ -270,6 +272,7 @@
         BRIER: [Macro, "\\operatorname*{BS}"],  // Brier score
         CRPS: [Macro, "\\operatorname*{CRPS}"],  // continuous ranked probability score
         ELBO: [Macro, "\\operatorname*{ELBO}"],  // evidence lower bound
+        MAD: [Macro, "\\operatorname*{MAD}"],  // median absolute deviation
         MAE: [Macro, "\\operatorname*{MAE}"],  // mean absolute error
         MAPE: [Macro, "\\operatorname*{MAPE}"],  // mean absolute percentage error
         MASE: [Macro, "\\operatorname*{MASE}"],  // mean absolute scaled error
