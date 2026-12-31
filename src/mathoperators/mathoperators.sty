@@ -278,6 +278,8 @@
 \DeclareMathOperator*{\maximize} {maximize}
 \DeclareMathOperator*{\argmin}   {arg\,min}  % argumentum minimi
 \DeclareMathOperator*{\argmax}   {arg\,max}  % argumentum maximi
+\DeclareMathOperator*{\essinf}   {ess\,inf}  % essential infimum
+\DeclareMathOperator*{\esssup}   {ess\,sup}  % essential supremum
 % operators
 \DeclareMathOperator{\clip} {clip}  % clipping operator
 \DeclareMathOperator{\prox} {prox}  % proximal operator
@@ -291,21 +293,11 @@
 %  \sinh, \cosh, \tanh, \coth, \arcsin, \arccos, and \arctan.
 \DeclareMathOperator{\acos}   {acos}
 \DeclareMathOperator{\acosh}  {acosh}
-\DeclareMathOperator{\acot}   {acot}
-\DeclareMathOperator{\acsc}   {acsc}
-\DeclareMathOperator{\arccot} {arccot}
-\DeclareMathOperator{\arccsc} {arccsc}
-\DeclareMathOperator{\arcsec} {arcsec}
-\DeclareMathOperator{\asec}   {asec}
 \DeclareMathOperator{\asin}   {asin}
 \DeclareMathOperator{\asinh}  {asinh}
+\DeclareMathOperator{\atan}   {atan}
 \DeclareMathOperator{\atanh}  {atanh}
-\DeclareMathOperator{\csch}   {csch}
-\DeclareMathOperator{\sech}   {sech}
-\DeclareMathOperator{\arsinh} {arsinh}  % inverse hyperbolic trigonometric functions
-\DeclareMathOperator{\arcosh} {arcosh}  % inverse hyperbolic trigonometric functions
-\DeclareMathOperator{\artanh} {artanh}  % inverse hyperbolic trigonometric functions
-\NewDocumentCommand{\atan}{t2}{\operatorname{atan\IfBooleanT{#1}{2}}}% one- or two-argument inverse tangent
+\DeclareMathOperator{\atantwo}{atan2}  % two-argument inverse tangent
 % endregion trigonometry ---------------------------------------------------------------
 
 
@@ -323,24 +315,22 @@
 % endregion special functions ----------------------------------------------------------
 
 
-% region probability and measure -------------------------------------------------------
+% region probability theory ------------------------------------------------------------
 % customizable via package options
 \DeclareMathOperator{\E}    {\@mathoperators@expectation}  % expectation value
 \DeclareMathOperator{\Var}  {\@mathoperators@variance}     % variance
 \DeclareMathOperator{\Cov}  {\@mathoperators@covariance}   % covariance
 \DeclareMathOperator{\Corr} {\@mathoperators@correlation}  % correlation
 % other operators
-\DeclareMathOperator*{\IQR}    {IQR}           % interquartile range
-\DeclareMathOperator*{\JS}     {D_\textsc{js}} % Jensen–Shannon divergence
-\DeclareMathOperator*{\KL}     {D_\textsc{kl}} % Kullback-Leibler divergence
-\DeclareMathOperator*{\Law}    {Law}           % Law (distribution)
-\DeclareMathOperator*{\TV}     {d_\textsc{tv}} % total variation distance
-\DeclareMathOperator*{\avg}    {avg}           % arithmetic sample mean
-\DeclareMathOperator*{\bias}   {bias}          % bias of an estimator
-\DeclareMathOperator*{\essinf} {ess\,inf}      % essential infimum
-\DeclareMathOperator*{\esssup} {ess\,sup}      % essential supremum
-\DeclareMathOperator*{\median} {median}        % median (sample or distribution)
-\DeclareMathOperator*{\std}    {std}           % sample standard deviation
+\DeclareMathOperator{\IQR}     {IQR}           % interquartile range
+\DeclareMathOperator{\JS}      {D_\textsc{js}} % Jensen–Shannon divergence
+\DeclareMathOperator{\KL}      {D_\textsc{kl}} % Kullback-Leibler divergence
+\DeclareMathOperator{\Law}     {Law}           % Law (distribution)
+\DeclareMathOperator{\TV}      {d_\textsc{tv}} % total variation distance
+\DeclareMathOperator{\avg}     {avg}           % arithmetic sample mean
+\DeclareMathOperator{\bias}    {bias}          % bias of an estimator
+\DeclareMathOperator{\median}  {median}        % median (sample or distribution)
+\DeclareMathOperator{\std}     {std}           % sample standard deviation
 
 % relations
 \NewCommandCopy{\given}{\mid}% probability conditional
@@ -366,7 +356,7 @@
 \DeclareMathOperator{\Unif}       {Unif}       % Uniform distribution
 \DeclareMathOperator{\Weibull}    {Weibull}    % Weibull distribution
 \DeclareMathOperator{\Wishart}    {Wishart}    % Wishart distribution
-% endregion probability and measure ----------------------------------------------------
+% endregion probability theory ---------------------------------------------------------
 
 
 % region machine learning --------------------------------------------------------------
@@ -415,22 +405,22 @@
 \DeclareMathOperator{\LSTMCell} {LSTMCell}  % Long short-term memory cell
 \DeclareMathOperator{\RNNCell}  {RNNCell}   % Recurrent neural network cell
 % loss functions
-\DeclareMathOperator*{\AUC}   {AUC}   % area under curve
-\DeclareMathOperator*{\BCE}   {BCE}   % binary crossentropy
-\DeclareMathOperator*{\BRIER} {BS}    % Brier score
-\DeclareMathOperator*{\CRPS}  {CRPS}  % continuous ranked probability score
-\DeclareMathOperator*{\ELBO}  {ELBO}  % evidence lower bound
-\DeclareMathOperator*{\MAD}   {MAD}   % median absolute deviation
-\DeclareMathOperator*{\MAE}   {MAE}   % mean absolute error
-\DeclareMathOperator*{\MAPE}  {MAPE}  % mean absolute percentage error
-\DeclareMathOperator*{\MASE}  {MASE}  % mean absolute scaled error
-\DeclareMathOperator*{\MSE}   {MSE}   % mean squared error
-\DeclareMathOperator*{\ND}    {ND}    % normalized deviation
-\DeclareMathOperator*{\NLL}   {NLL}   % negative log-likelihood
-\DeclareMathOperator*{\NRMSE} {NRMSE} % normalized root mean squared error
-\DeclareMathOperator*{\QL}    {QL}    % quantile loss
-\DeclareMathOperator*{\RMAE}  {RMAE}  % relative mean absolute error
-\DeclareMathOperator*{\RMSE}  {RMSE}  % root mean squared error
+\DeclareMathOperator{\AUC}   {AUC}   % area under curve
+\DeclareMathOperator{\BCE}   {BCE}   % binary crossentropy
+\DeclareMathOperator{\BRIER} {BS}    % Brier score
+\DeclareMathOperator{\CRPS}  {CRPS}  % continuous ranked probability score
+\DeclareMathOperator{\ELBO}  {ELBO}  % evidence lower bound
+\DeclareMathOperator{\MAD}   {MAD}   % median absolute deviation
+\DeclareMathOperator{\MAE}   {MAE}   % mean absolute error
+\DeclareMathOperator{\MAPE}  {MAPE}  % mean absolute percentage error
+\DeclareMathOperator{\MASE}  {MASE}  % mean absolute scaled error
+\DeclareMathOperator{\MSE}   {MSE}   % mean squared error
+\DeclareMathOperator{\ND}    {ND}    % normalized deviation
+\DeclareMathOperator{\NLL}   {NLL}   % negative log-likelihood
+\DeclareMathOperator{\NRMSE} {NRMSE} % normalized root mean squared error
+\DeclareMathOperator{\QL}    {QL}    % quantile loss
+\DeclareMathOperator{\RMAE}  {RMAE}  % relative mean absolute error
+\DeclareMathOperator{\RMSE}  {RMSE}  % root mean squared error
 % endregion machine learning -----------------------------------------------------------
 
 % region embellishments ----------------------------------------------------------------

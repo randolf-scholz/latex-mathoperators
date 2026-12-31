@@ -34,18 +34,6 @@
         parser.i = 0;
     };
 
-    /**
-     * Parse ``\\atan`` and ``\\atan2``. Ports the ``t2`` signature by hand.
-     *
-     * @param {object} parser - MathJax TexParser
-     * @param {string} name - Name of the macro being parsed
-     */
-    const parseArctangent = (parser, name) => {
-        const suffix = parser.GetNext() === "2" ? "2" : "";
-        parser.i += suffix.length;  // skip the 2
-        Macro(parser, name, `\\operatorname{atan${suffix}}`);
-    };
-
     new CommandMap("mathoperators", {
         // --- general notation ---
         Im: [Macro, "\\operatorname{Im}"],  // imaginary part
@@ -149,6 +137,8 @@
         argmax: [Macro, "\\operatorname*{arg\\,max}"],
         argmin: [Macro, "\\operatorname*{arg\\,min}"],
         clip: [Macro, "\\operatorname{clip}"],  // clipping operator
+        essinf: [Macro, "\\operatorname*{ess\\,inf}"],  // essential infimum
+        esssup: [Macro, "\\operatorname*{ess\\,sup}"],  // essential supremum
         maximize: [Macro, "\\operatorname*{maximize}"],
         minimize: [Macro, "\\operatorname*{minimize}"],
         prox: [Macro, "\\operatorname{prox}"],  // proximal operator
@@ -158,21 +148,11 @@
         //  \\sinh, \\cosh, \\tanh, \\coth, \\arcsin, \\arccos, and \\arctan.
         acos: [Macro, "\\operatorname{acos}"],
         acosh: [Macro, "\\operatorname{acosh}"],
-        acot: [Macro, "\\operatorname{acot}"],
-        acsc: [Macro, "\\operatorname{acsc}"],
-        arccot: [Macro, "\\operatorname{arccot}"],
-        arccsc: [Macro, "\\operatorname{arccsc}"],
-        arcosh: [Macro, "\\operatorname{arcosh}"],
-        arcsec: [Macro, "\\operatorname{arcsec}"],
-        arsinh: [Macro, "\\operatorname{arsinh}"],
-        artanh: [Macro, "\\operatorname{artanh}"],
-        asec: [Macro, "\\operatorname{asec}"],
         asin: [Macro, "\\operatorname{asin}"],
         asinh: [Macro, "\\operatorname{asinh}"],
-        atan: [parseArctangent],  // \\atan or \\atan2
+        atan: [Macro, "\\operatorname{atan}"],
         atanh: [Macro, "\\operatorname{atanh}"],
-        csch: [Macro, "\\operatorname{csch}"],
-        sech: [Macro, "\\operatorname{sech}"],
+        atantwo: [Macro, "\\operatorname{atan2}"],  // two-argument inverse tangent
 
         // --- special functions ---
         erf: [Macro, "\\operatorname{erf}"],  // error function
@@ -186,7 +166,7 @@
         sinc: [Macro, "\\operatorname{sinc}"],  // sinus cardinalis function sin(πx)/πx
         trunc: [Macro, "\\operatorname{trunc}"],  // truncation towards zero
 
-        // --- probability and measure ---
+        // --- probability theory ---
         Corr: [Macro, "\\operatorname{Corr}"],  // correlation
         Cov: [Macro, "\\operatorname{Cov}"],  // covariance
         E: [Macro, "\\operatorname{\\mathbf{E}}"],  // expected value
@@ -194,13 +174,11 @@
 
         IQR: [Macro, "\\operatorname{IQR}"],  // interquartile range
         JS: [Macro, "\\operatorname{D_{\\mathrm{JS}}}"],  // Jensen–Shannon divergence
-        KL: [Macro, "\\operatorname*{D_{\\mathrm{KL}}}"],  // kullback-leibler divergence
+        KL: [Macro, "\\operatorname{D_{\\mathrm{KL}}}"],  // kullback-leibler divergence
         Law: [Macro, "\\operatorname{Law}"],  // distribution of a random variable
         TV: [Macro, "\\operatorname{d_{\\mathrm{TV}}}"],  // total variation distance
         avg: [Macro, "\\operatorname{avg}"],  // arithmetic sample mean
         bias: [Macro, "\\operatorname{bias}"],  // bias of an estimator
-        essinf: [Macro, "\\operatorname*{ess\\,inf}"],  // essential infimum
-        esssup: [Macro, "\\operatorname*{ess\\,sup}"],  // essential supremum
         given: [Macro, "\\mid"],  // conditional probability
         iidsim: [Macro, "\\mathrel{\\overset{\\mathclap{\\scriptscriptstyle\\mathsf{iid}}}{\\sim}}"],  // independent and identically distributed
         indep: [Macro, "\\mathrel{\\perp\\!\\!\\!\\perp}"],  // independence
@@ -271,22 +249,22 @@
         LSTMCell: [Macro, "\\operatorname{LSTMCell}"],  // long short-term memory cell
         RNNCell: [Macro, "\\operatorname{RNNCell}"],  // recurrent neural network cell
         // loss functions
-        AUC: [Macro, "\\operatorname*{AUC}"],  // area under curve
-        BCE: [Macro, "\\operatorname*{BCE}"],  // binary crossentropy
-        BRIER: [Macro, "\\operatorname*{BS}"],  // Brier score
-        CRPS: [Macro, "\\operatorname*{CRPS}"],  // continuous ranked probability score
-        ELBO: [Macro, "\\operatorname*{ELBO}"],  // evidence lower bound
-        MAD: [Macro, "\\operatorname*{MAD}"],  // median absolute deviation
-        MAE: [Macro, "\\operatorname*{MAE}"],  // mean absolute error
-        MAPE: [Macro, "\\operatorname*{MAPE}"],  // mean absolute percentage error
-        MASE: [Macro, "\\operatorname*{MASE}"],  // mean absolute scaled error
-        MSE: [Macro, "\\operatorname*{MSE}"],  // mean squared error
-        ND: [Macro, "\\operatorname*{ND}"],  // normalized deviation
-        NLL: [Macro, "\\operatorname*{NLL}"],  // negative log-likelihood
-        NRMSE: [Macro, "\\operatorname*{NRMSE}"],  // normalized root mean squared error
-        QL: [Macro, "\\operatorname*{QL}"],  // quantile loss
-        RMAE: [Macro, "\\operatorname*{RMAE}"],  // relative mean absolute error
-        RMSE: [Macro, "\\operatorname*{RMSE}"],  // root mean squared error
+        AUC: [Macro, "\\operatorname{AUC}"],  // area under curve
+        BCE: [Macro, "\\operatorname{BCE}"],  // binary crossentropy
+        BRIER: [Macro, "\\operatorname{BS}"],  // Brier score
+        CRPS: [Macro, "\\operatorname{CRPS}"],  // continuous ranked probability score
+        ELBO: [Macro, "\\operatorname{ELBO}"],  // evidence lower bound
+        MAD: [Macro, "\\operatorname{MAD}"],  // median absolute deviation
+        MAE: [Macro, "\\operatorname{MAE}"],  // mean absolute error
+        MAPE: [Macro, "\\operatorname{MAPE}"],  // mean absolute percentage error
+        MASE: [Macro, "\\operatorname{MASE}"],  // mean absolute scaled error
+        MSE: [Macro, "\\operatorname{MSE}"],  // mean squared error
+        ND: [Macro, "\\operatorname{ND}"],  // normalized deviation
+        NLL: [Macro, "\\operatorname{NLL}"],  // negative log-likelihood
+        NRMSE: [Macro, "\\operatorname{NRMSE}"],  // normalized root mean squared error
+        QL: [Macro, "\\operatorname{QL}"],  // quantile loss
+        RMAE: [Macro, "\\operatorname{RMAE}"],  // relative mean absolute error
+        RMSE: [Macro, "\\operatorname{RMSE}"],  // root mean squared error
 
         // --- calculus ---
         D: [Macro, "\\mathord{\\mathbf{D}}"],  // total derivative
