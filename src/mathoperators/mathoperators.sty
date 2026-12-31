@@ -73,12 +73,198 @@
 % endregion options --------------------------------------------------------------------
 
 % region macros ------------------------------------------------------------------------
-% region physics package ---------------------------------------------------------------
+% NOTE: The regions follow the groups in mathoperators.js, followed by those that only exist here.
+%
+% NOTE: `\mathcode` class codes
+% Example: \meaning\perp -> \mathchar"323F
+%  - First octdigit (0-7): 3 -> \mathrel
+%  - Second hexdigit (0-F): 2 -> second math alphabet (16 max)
+%  - Last two hexdigits (00-FF): 3F -> slot in the 256 character table.
+% Classes:
+% 	0: \mathord Ordinary (eg., /)
+% 	1: \mathop Large operator (eg., \sum)
+% 	2: \mathbin Binary operation (eg., +)
+% 	3: \mathrel Relation (eg., =)
+% 	4: \mathopen Opening (eg., ()
+% 	5: \mathclose Closing (eg., ))
+% 	6: \mathpunct Punctuation (eg., ,)
+% 	7: \mathinner Variable family (eg., x)
+%
+% Conventions:
+%  - symbols and constants should use \mathord
+%  - binary operators should use \mathbin (slightly less space than \mathrel: https://tex.stackexchange.com/a/38984)
+%  - relations should use \mathrel
+%  - brackets should use \mathopen and \mathclose
+%  - operators, i.e. anything that expects an argument, should use \DeclareMathOperator (-> \mathop).
+%    They can be used without brackets, in which case they insert extra space.
+
+
+% region general notation --------------------------------------------------------------
+% TODO: Use mathtools.DeclarePairedDelimiter?
+\NewDocumentCommand{\eval}{m}{\left.#1\right\rvert}  % x| evaluate at
+\NewDocumentCommand{\abs}{m}{\left\lvert#1\right\rvert}  % |x| - absolute value
+\NewDocumentCommand{\ceil}{m}{\left\lceil#1\right\rceil}  % ⌈x⌉ - ceiling
+\NewDocumentCommand{\floor}{m}{\left\lfloor#1\right\rfloor}  % ⌊x⌋ - floor
+\NewDocumentCommand{\norm}{m}{\left\lVert#1\right\rVert}  % ‖x‖ - norm
+\NewDocumentCommand{\set}{m}{\left\{#1\right\}}  % {x} set
+\NewDocumentCommand{\tuple}{m}{\left(#1\right)}  % (x) tuple
+\NewDocumentCommand{\iverson}{m}{\left[#1\right]}  % [x] Iverson bracket
+\NewDocumentCommand{\gen}{m}{\left\langle#1\right\rangle}  % ⟨x⟩ - generated group
+\NewCommandCopy{\truth}{\iverson}% alias [x] Iverson bracket
+
+% fractions
+\NewDocumentCommand{\pfrac} {m m}{\left(\frac {#1}{#2}\right)}
+\NewDocumentCommand{\ptfrac}{m m}{\left(\tfrac{#1}{#2}\right)}
+
+% text and annotations
+\NewDocumentCommand\qq{s m}{\IfBooleanTF{#1}{}{\quad}\text{#2}\quad}
+\NewDocumentCommand{\by}{m}{%
+% If equation numbering is enabled on this line, \tag* would clash with the number.
+\ifst@rred% starred amsmath environment, so we can use \tag* safely
+	\tag*{\textcolor{\@mathoperators@eqnotecolor}{\(\@mathoperators@eqnotemarker\)~\text{#1}}}%
+\else\if@eqnsw% amsmath equation numbering switch
+	\PackageError{mathoperators}{%
+		\string\by\space used on a numbered equation line%
+	}{%
+		Use \string\by\space only in starred amsmath environments (align*, gather*, flalign*, ...),% chktex 11  % chktex 26
+		or on a line where numbering is disabled with \string\notag\space or \string\nonumber.%
+	}%
+\else%
+	\tag*{\textcolor{\@mathoperators@eqnotecolor}{\(\@mathoperators@eqnotemarker\)~\text{#1}}}%
+\fi%
+\fi%
+}
+
+% placeholders, delimiters, and definitions
+\NewDocumentCommand{\argdot}{}{{}\cdot{}}% argument placeholder (eg., f(·))
+\NewDocumentCommand{\Middle}{m}{\mathrel{}\middle#1\mathrel{}}% middle delimiter for relations
+\NewDocumentCommand{\defiff}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{def}}}{\iff}}}% definition iff
+\NewDocumentCommand{\defeq}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{def}}}{=}}}% definition equal
+% endregion general notation -----------------------------------------------------------
+
+
+% region constants ---------------------------------------------------------------------
+\NewDocumentCommand{\const}{}{\mathord{\mathrm{const.}}}% constant
+\NewDocumentCommand{\iid}{}{\mathord{\mathsf{iid}}}% independent and identically distributed
+\NewDocumentCommand{\mathop@autott}{m}{\ifmmode\mathord{\mathtt{#1}}\else\texttt{#1}\fi}
+\NewDocumentCommand{\TRUE}{}{\mathop@autott{TRUE}}
+\NewDocumentCommand{\FALSE}{}{\mathop@autott{FALSE}}
+\NewDocumentCommand{\true}{}{\mathop@autott{true}}
+\NewDocumentCommand{\false}{}{\mathop@autott{false}}
+\NewDocumentCommand{\NA}{}{\mathop@autott{NA}}
+\NewDocumentCommand{\NaN}{}{\mathop@autott{NaN}}
+\NewCommandCopy{\NAN}{\NaN}
+\NewCommandCopy{\nan}{\NaN}
+\NewDocumentCommand{\OOM}{}{\mathop@autott{OOM}}% out of memory
+\NewDocumentCommand{\POSINF}{}{\mathop@autott{INF}}% infinity
+\NewDocumentCommand{\NEGINF}{}{\mathop@autott{-INF}}% negative infinity
+\NewDocumentCommand{\ULP}{}{\mathop@autott{ULP}}% unit in the last place
+\NewDocumentCommand{\NULL}{}{\mathop@autott{NULL}}% null pointer
+\NewDocumentCommand{\PRNG}{}{\mathop@autott{PRNG}}% pseudorandom number generator
+% endregion constants ------------------------------------------------------------------
+
+
+% region linear algebra ----------------------------------------------------------------
+\NewDocumentCommand{\diag}{s}{\operatorname{diag}\IfBooleanT{#1}{^*\!}}
+% \DeclareMathOperator{\diag}  {diag}  % diagonal of matrix or vector
+% \DeclareMathOperator{\diag}  {diag}  % diagonal of a matrix
+\DeclareMathOperator{\Span}  {span}   % linear span
+\DeclareMathOperator{\Ker}   {Ker}    % kernel of matrix
+\DeclareMathOperator{\Null}  {Null}   % null space (synonym for kernel)
+\DeclareMathOperator{\im}    {im}     % image
+\DeclareMathOperator{\proj}  {proj}   % projection operator
+\DeclareMathOperator{\rank}  {rank}   % rank
+\DeclareMathOperator{\spec}  {spec}   % spectrum
+\DeclareMathOperator{\tr}    {tr}     % trace
+\DeclareMathOperator{\trace} {trace}  % trace
+\DeclareMathOperator{\tril}  {tril}   % lower triangular part of matrix
+
+% tensors
+\NewDocumentCommand{\eye}  {}{\mathord{\mathbb{I}}}% identity tensor
+\NewDocumentCommand{\ones} {}{\mathord{\mathbb{1}}}% all-ones tensor
+\NewDocumentCommand{\zeros}{}{\mathord{\mathbb{0}}}% all-zeros tensor
+% endregion linear algebra -------------------------------------------------------------
+
+
+% region matrices ----------------------------------------------------------------------
+% Note: *-variant provides extra argument for alignment
+% angle brakets ⟨A⟩
+\NewDocumentEnvironment{amatrix}{m}
+	{\left\langle\begin{matrix}#1}
+	{\end{matrix}\right\rangle}
+
+\NewDocumentEnvironment{amatrix*}{O{c} m}
+	{\left\langle\begin{matrix*}[#1]#2}
+	{\end{matrix*}\right\rangle}
+
+\NewDocumentCommand\mat{O{c} m}{\begin{matrix*}[#1]#2\end{matrix*}}% blank matrix
+\NewDocumentCommand\pmat{O{c} m}{\begin{pmatrix*}[#1]#2\end{pmatrix*}}% (A) (parentheses)
+\NewDocumentCommand\bmat{O{c} m}{\begin{bmatrix*}[#1]#2\end{bmatrix*}}% [A] (bracket)
+\NewDocumentCommand\vmat{O{c} m}{\begin{vmatrix*}[#1]#2\end{vmatrix*}}% |A| (vertical)
+\NewDocumentCommand\cmat{O{c} m}{\begin{Bmatrix*}[#1]#2\end{Bmatrix*}}% {A} (curly)
+\NewDocumentCommand\nmat{O{c} m}{\begin{Vmatrix*}[#1]#2\end{Vmatrix*}}% ‖A‖ (norm)
+\NewDocumentCommand\amat{O{c} m}{\begin{amatrix*}[#1]#2\end{amatrix*}}% ⟨A⟩ (angle)
+
+% small variants
+\NewDocumentEnvironment{asmallmatrix}{m}
+	{\left\langle\begin{smallmatrix}#1}
+	{\end{smallmatrix}\right\rangle}
+
+\NewDocumentEnvironment{asmallmatrix*}{O{c} m}
+	{\left\langle\begin{smallmatrix*}[#1]#2}
+	{\end{smallmatrix*}\right\rangle}
+
+\NewDocumentCommand\smat{O{c} m}{\begin{smallmatrix*}[#1]#2\end{smallmatrix*}}
+\NewDocumentCommand\psmat{O{c} m}{\begin{psmallmatrix*}[#1]#2\end{psmallmatrix*}}
+\NewDocumentCommand\bsmat{O{c} m}{\begin{bsmallmatrix*}[#1]#2\end{bsmallmatrix*}}
+\NewDocumentCommand\vsmat{O{c} m}{\begin{vsmallmatrix*}[#1]#2\end{vsmallmatrix*}}
+\NewDocumentCommand\csmat{O{c} m}{\begin{Bsmallmatrix*}[#1]#2\end{Bsmallmatrix*}}
+\NewDocumentCommand\nsmat{O{c} m}{\begin{Vsmallmatrix*}[#1]#2\end{Vsmallmatrix*}}
+\NewDocumentCommand\asmat{O{c} m}{\begin{asmallmatrix*}[#1]#2\end{asmallmatrix*}}
+
+% arrays
+%  NOTE: use \lvert and \rvert instead of | for better spacing
+\NewDocumentCommand\arr{m m}{\begin{array}{#1}#2\end{array}}
+\NewDocumentCommand\parr{m m}{\left(\begin{array}{#1}#2\end{array}\right)}
+\NewDocumentCommand\barr{m m}{\left[\begin{array}{#1}#2\end{array}\right]}
+\NewDocumentCommand\varr{m m}{\left\lvert\begin{array}{#1}#2\end{array}\right\rvert}
+\NewDocumentCommand\carr{m m}{\left\{\begin{array}{#1}#2\end{array}\right\}}
+\NewDocumentCommand\narr{m m}{\left\lVert\begin{array}{#1}#2\end{array}\right\rVert}
+\NewDocumentCommand\aarr{m m}{\left\langle\begin{array}{#1}#2\end{array}\right\rangle}
+% endregion matrices -------------------------------------------------------------------
+
+
+% region functions and sets ------------------------------------------------------------
+\DeclareMathOperator{\aff}   {aff}    % affine  hull
+\DeclareMathOperator{\codom} {codom}  % codomain
+\DeclareMathOperator{\cone}  {cone}   % conical hull
+\DeclareMathOperator{\conv}  {conv}   % convex  hull
+\DeclareMathOperator{\dom}   {dom}    % domain
+\DeclareMathOperator{\range} {range}  % range (synonym for image)
+\DeclareMathOperator{\supp}  {supp}   % support ( \dom(f)\f⁻¹({0}) )
+\DeclareMathOperator{\vol}   {vol}    % volume
+% endregion functions and sets ---------------------------------------------------------
+
+
+% region spaces ------------------------------------------------------------------------
+\DeclareMathOperator{\Fun}  {Fun}   % space of  functions
+\DeclareMathOperator{\GL}   {GL}    % general linear group
+\DeclareMathOperator{\Lin}  {Lin}   % space of linear functions
+\DeclareMathOperator{\Lip}  {Lip}   % Lipschitz functions
+\DeclareMathOperator{\Mat}  {Mat}   % space of matrices
+\DeclareMathOperator{\Orth} {O}     % orthogonal group
+\DeclareMathOperator{\SL}   {SL}    % special linear group
+\DeclareMathOperator{\SO}   {SO}    % special orthogonal group
+\DeclareMathOperator{\Seq}  {Seq}   % sequence space
+\DeclareMathOperator{\Skew} {Skew}  % skew-symmetric matrices
+\DeclareMathOperator{\Sym}  {Sym}   % symmetric matrices
+% endregion spaces ---------------------------------------------------------------------
+
+
+% region calculus ----------------------------------------------------------------------
 % SEE: https://tex.stackexchange.com/a/60546
-
-
 \if@mathoperators@physicscompat%
-	% define \pdv and \dv in a way that is backward compatible with the physics package
+	% define \pdv, \dv, and \fdv in a way that is backward compatible with the physics package
 	\NewDocumentCommand\dd{o m}{% differential
 		% Usage: \int f(x) \dd{x} provides better spacing and makes the d non-italic.
 		\def\dd@exp{\IfValueT{#1}{^{#1}\!}}%
@@ -95,6 +281,11 @@
 		% Use with \pdv*{} for inline fractions
 		\def\pdv@exp{\IfValueT{#1}{^{#1}\!}}%
 		\frac{\partial\pdv@exp#2}{\partial#3\pdv@exp}%
+	}
+	\NewDocumentCommand\fdv{o m m}{% Functional derivative
+		% Usage: \fdv{}{ρ}⇝ δ/δρ,  \fdv{F}{ρ} ⇝ δF/δρ,  \fdv[n]{F}{ρ} ⇝ δⁿF/δρⁿ
+		\def\fdv@exp{\IfValueT{#1}{^{#1}\!}}%
+		\frac{\delta\fdv@exp#2}{\delta#3\fdv@exp}%
 	}
 \else%
 	\NewDocumentCommand\dd{}{% differential
@@ -113,11 +304,199 @@
 		\def\pdv@num{\IfValueT{#2}{#2}}%
 		\frac{\partial\pdv@exp\pdv@num}{\partial#3\pdv@exp}%
 	}
+	\NewDocumentCommand\fdv{e{^} o m}{% Functional derivative
+		% Usage: \fdv{ρ}⇝ δ/δρ,  \fdv[F]{ρ} ⇝ δF/δρ,  \fdv^n[F]{ρ} ⇝ δⁿF/δρⁿ
+		\def\fdv@exp{\IfValueT{#1}{^{#1}\!}}%
+		\def\fdv@num{\IfValueT{#2}{#2}}%
+		\frac{\delta\fdv@exp\fdv@num}{\delta#3\fdv@exp}%
+	}
 \fi%
 
+\NewDocumentCommand{\D}   {}{\mathord{\mathbf{D}}}  % total derivative
+\NewDocumentCommand{\Jac} {}{\mathord{\mathbf{J}}}  % Jacobian
+\NewDocumentCommand{\Hess}{}{\mathord{\mathbf{H}}}  % Hessian
+\NewDocumentCommand{\F}   {}{\mathord{\mathcal{F}}} % Fourier transform
 
-\NewDocumentCommand\qq{s m}{\IfBooleanTF{#1}{}{\quad}\text{#2}\quad}
-% endregion physics package ------------------------------------------------------------
+\DeclareMathOperator{\grad} {grad}  % gradient
+\DeclareMathOperator{\curl} {curl}  % curl
+\DeclareMathOperator{\divg} {div}   % divergence
+\DeclareMathOperator{\vjp}  {vjp}   % vector-Jacobian product
+\DeclareMathOperator{\jvp}  {jvp}   % Jacobian-vector product
+\DeclareMathOperator{\hvp}  {hvp}   % Hessian-vector product
+% endregion calculus -------------------------------------------------------------------
+
+
+% region optimization ------------------------------------------------------------------
+\DeclareMathOperator*{\minimize} {minimize}
+\DeclareMathOperator*{\maximize} {maximize}
+\DeclareMathOperator*{\argmin}   {arg\,min}  % argumentum minimi
+\DeclareMathOperator*{\argmax}   {arg\,max}  % argumentum maximi
+\DeclareMathOperator*{\esssup}   {ess\,sup}  % essential supremum
+\DeclareMathOperator*{\essinf}   {ess\,inf}  % essential infimum
+% endregion optimization ---------------------------------------------------------------
+
+
+% region trigonometry ------------------------------------------------------------------
+\DeclareMathOperator{\arsinh} {arsinh}  % inverse hyperbolic trigonometric functions
+\DeclareMathOperator{\arcosh} {arcosh}  % inverse hyperbolic trigonometric functions
+\DeclareMathOperator{\artanh} {artanh}  % inverse hyperbolic trigonometric functions
+\NewDocumentCommand{\atan}{t2}{\operatorname{atan\IfBooleanT{#1}{2}}}% one- or two-argument inverse tangent
+% endregion trigonometry ---------------------------------------------------------------
+
+
+% region special functions -------------------------------------------------------------
+\DeclareMathOperator{\erf}  {erf}         % error function
+\DeclareMathOperator{\erfc} {erfc}        % complementary error function
+\DeclareMathOperator{\id}   {id}          % identity function
+\DeclareMathOperator{\one}  {\mathds{1}}  % indicator function
+\DeclareMathOperator{\rect} {rect}        % rect function (also known as boxcar)
+\DeclareMathOperator{\sign} {sign}        % signum
+\DeclareMathOperator{\sinc} {sinc}        % sinus cardinalis function
+% endregion special functions ----------------------------------------------------------
+
+
+% region probability theory ------------------------------------------------------------
+\DeclareMathOperator{\E}      {\@mathoperators@expectation}  % expectation value (custom)
+\DeclareMathOperator{\Cov}    {\@mathoperators@covariance}   % Covariance (custom)
+\DeclareMathOperator{\Var}    {\@mathoperators@variance}     % Variance (custom)
+\DeclareMathOperator*{\KL}    {D_\textsc{kl}}                % Kullback-Leibler divergence
+\DeclareMathOperator{\cov}    {cov}                          % covariance (lowercase)
+\DeclareMathOperator{\var}    {var}                          % variance (lowercase)
+\DeclareMathOperator{\corr}   {corr}                         % correlation
+\DeclareMathOperator{\Bias}   {Bias}                         % Bias
+\DeclareMathOperator{\median} {median}                       % Median
+\DeclareMathOperator{\avg}    {avg}                          % Average
+\DeclareMathOperator{\mean}   {mean}                         % Mean
+\DeclareMathOperator{\std}    {std}                          % Standard deviation
+\DeclareMathOperator{\Mode}   {mode}                         % Mode
+\DeclareMathOperator{\Law}    {Law}                          % Law (distribution)
+
+% relations
+\NewCommandCopy{\given}{\mid}% probability conditional
+\NewDocumentCommand{\iidsim}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{iid}}}{\sim}}}% iid similarity
+\NewDocumentCommand{\indep}{}{\mathrel{\perp\!\!\!\perp}}% chktex 21
+
+% distributions
+\DeclareMathOperator{\Ber}  {Ber}            % Bernoulli distribution
+\DeclareMathOperator{\Cat}  {Cat}            % Categorical distribution
+\DeclareMathOperator{\Dir}  {Dir}            % Dirichlet distribution
+\DeclareMathOperator{\Exp}  {Exp}            % Exponential distribution
+\DeclareMathOperator{\Gam}  {\Gamma}         % Gamma distribution
+\DeclareMathOperator{\Lap}  {Lap}            % Laplace distribution
+\DeclareMathOperator{\Mul}  {Mul}            % Multinomial distribution
+\DeclareMathOperator{\Poi}  {Poi}            % Poisson distribution
+\DeclareMathOperator{\Unif} {\mathbf{Unif}}  % Uniform distribution
+% endregion probability theory ---------------------------------------------------------
+
+
+% region machine learning --------------------------------------------------------------
+% operators
+\DeclareMathOperator{\clip} {clip}  % clipping operator
+\DeclareMathOperator{\prox} {prox}  % proximal operator
+\DeclareMathOperator{\soft} {soft}  % soft thresholding operator
+\DeclareMathOperator{\hard} {hard}  % hard thresholding operator
+% activation functions
+\DeclareMathOperator{\relu}      {\textsc{R}e\textsc{lu}}
+\DeclareMathOperator{\leakyrelu} {\textsc{L}eaky\textsc{R}e\textsc{lu}}
+\DeclareMathOperator{\elu}       {\textsc{E}xponential\textsc{L}inear\textsc{U}nit}
+\DeclareMathOperator{\selu}      {\textsc{S}caled\textsc{E}xponential\textsc{L}inear\textsc{U}nit}
+\DeclareMathOperator{\softsign}  {softsign}
+\DeclareMathOperator{\harshrink} {hardshrink}
+\DeclareMathOperator{\sigmoid}   {sigmoid}
+\DeclareMathOperator{\softmax}   {softmax}
+\DeclareMathOperator{\softplus}  {softplus}
+\DeclareMathOperator{\logit}     {logit}
+\DeclareMathOperator{\probit}    {probit}
+% model types
+\DeclareMathOperator{\NN}  {NN}   % Neural network
+\DeclareMathOperator{\CNN} {CNN}  % Convolutional neural network
+\DeclareMathOperator{\FFN} {FFN}  % Feed forward network
+\DeclareMathOperator{\GAT} {GAT}  % Graph attention network
+\DeclareMathOperator{\GCN} {GCN}  % Graph convolutional network
+\DeclareMathOperator{\GNN} {GNN}  % Graph neural network
+\DeclareMathOperator{\MLP} {MLP}  % Multilayer perceptron
+% RNNs
+\DeclareMathOperator{\GRU}      {GRU}       % Gated recurrent unit
+\DeclareMathOperator{\LSTM}     {LSTM}      % Long short-term memory
+\DeclareMathOperator{\RNN}      {RNN}       % Recurrent neural network
+\DeclareMathOperator{\GRUCell}  {GRUCell}   % Gated recurrent unit cell
+\DeclareMathOperator{\LSTMCell} {LSTMCell}  % Long short-term memory cell
+\DeclareMathOperator{\RNNCell}  {RNNCell}   % Recurrent neural network cell
+% loss functions
+\DeclareMathOperator*{\AUC}  {AUC}   % Area under curve
+\DeclareMathOperator*{\CRPS} {CRPS}  % Continuous ranked probability score
+\DeclareMathOperator*{\ELBO} {ELBO}  % Evidence lower bound
+\DeclareMathOperator*{\NLL}  {NLL}   % Negative log-likelihood
+\DeclareMathOperator*{\QL}   {QL}    % Quantile loss
+\DeclareMathOperator*{\MAE}  {MAE}   % Mean absolute error
+\DeclareMathOperator*{\MSE}  {MSE}   % Mean squared error
+\DeclareMathOperator*{\RMAE} {RMAE}  % Relative mean absolute error
+\DeclareMathOperator*{\RMSE} {RMSE}  % Root mean squared error
+% endregion machine learning -----------------------------------------------------------
+
+
+% region other operators ---------------------------------------------------------------
+\DeclareMathOperator{\dist}  {dist}   % distance metric
+\DeclareMathOperator{\len}   {len}    % length of a sequnce
+\DeclareMathOperator{\Sim}   {sim}    % similarity
+\DeclareMathOperator{\where} {where}  % where operator
+
+% NOTE: consider using ⁇ instead of \? for where-operator? (\Question in stix package)
+\NewDocumentCommand{\?}{}{\mathrel{\texttt{?}}}% where operator shorthand
+% endregion other operators ------------------------------------------------------------
+
+
+% region asymptotics -------------------------------------------------------------------
+\NewDocumentCommand{\bigO}{m}{\mathcal{O}\left(#1\right)}% big-O notation
+\NewDocumentCommand{\bigOmega}{m}{\Omega\left(#1\right)}% big-Omega notation
+\NewDocumentCommand{\littleO}{m}{o\left(#1\right)}% little-o notation
+\NewDocumentCommand{\littleOmega}{m}{\omega\left(#1\right)}% little-omega notation
+\NewDocumentCommand{\bigTheta}{m}{\Theta\left(#1\right)}% big-Theta notation
+% endregion asymptotics ----------------------------------------------------------------
+
+
+% region abstract algebra --------------------------------------------------------------
+\DeclareMathOperator{\Hom}   {Hom}   % Homomorphism
+% \DeclareMathOperator{\Sym}   {Sym}   % Symmetry group
+\DeclareMathOperator{\Gal}   {Gal}   % Galois group
+\DeclareMathOperator{\Aut}   {Aut}   % Automorphism group
+\DeclareMathOperator{\Alt}   {Alt}   % Alternating group
+\DeclareMathOperator{\charK} {char}  % Field characteristic
+% endregion abstract algebra -----------------------------------------------------------
+
+
+% region bra-ket notation --------------------------------------------------------------
+\NewDocumentCommand\ket{m}{\left\lvert#1\right\rangle}  % |x⟩ - ket vector
+\NewDocumentCommand\bra{m}{\left\langle#1\right\rvert}  % ⟨x| - bra vector
+\NewDocumentCommand\braket{m m}{\left\langle#1\middle\vert#2\right\rangle}  % ⟨x|y⟩ - braket
+\NewDocumentCommand\ketbra{m m}{\left\lvert#1\middle\rangle\middle\langle#2\right\rvert}  % |x⟩⟨y| - ketbra
+\NewCommandCopy{\iprod}{\braket}% inner product
+\NewCommandCopy{\oprod}{\ketbra}% outer product (\outer not available 😞)
+\NewCommandCopy{\dyad}{\ketbra}% outer product (\outer not available 😞)
+% endregion bra-ket notation -----------------------------------------------------------
+
+
+% region brackets ----------------------------------------------------------------------
+% NOTE: For clarity, we use the long form of delimiters
+% SEE: TexBook chapter 17.
+%  - \lparen, \rparen: ( )
+%  - \lbrack, \rbrack: [ ]
+%  - \lbrace, \rbrace: { }
+%  - \langle, \rangle: ⟨ ⟩
+%  - \lvert, \rvert: | |
+%  - \lVert, \rVert: ‖ ‖
+%  - \lceil, \rceil: ⌈ ⌉
+%  - \lfloor, \rfloor: ⌊ ⌋
+\ProvideDocumentCommand{\lParen}{}{\mathopen{\lparen\mkern-4.5mu\lparen}}
+\ProvideDocumentCommand{\rParen}{}{\mathclose{\rparen\mkern-4.5mu\rparen}}
+\ProvideDocumentCommand{\lBrace}{}{\mathopen{\lbrace\mkern-6mu\lbrace}}
+\ProvideDocumentCommand{\rBrace}{}{\mathclose{\rbrace\mkern-6mu\rbrace}}
+\ProvideDocumentCommand{\lAngle}{}{\mathopen{\langle\mkern-4.5mu\langle}}
+\ProvideDocumentCommand{\rAngle}{}{\mathclose{\rangle\mkern-4.5mu\rangle}}
+\ProvideDocumentCommand{\lBrack}{}{\mathopen{\lbrack\mkern-3mu\lbrack}}
+\ProvideDocumentCommand{\rBrack}{}{\mathclose{\rbrack\mkern-3mu\rbrack}}
+% endregion brackets -------------------------------------------------------------------
+
 
 % region over/underbrace ---------------------------------------------------------------
 \NewCommandCopy{\old@underbrace}{\underbrace}
@@ -210,105 +589,6 @@
 % endregion over/underbrace ------------------------------------------------------------
 
 
-\NewDocumentCommand{\by}{m}{%
-% If equation numbering is enabled on this line, \tag* would clash with the number.
-\ifst@rred% starred amsmath environment, so we can use \tag* safely
-	\tag*{\textcolor{\@mathoperators@eqnotecolor}{\(\@mathoperators@eqnotemarker\)~\text{#1}}}%
-\else\if@eqnsw% amsmath equation numbering switch
-	\PackageError{mathoperators}{%
-		\string\by\space used on a numbered equation line%
-	}{%
-		Use \string\by\space only in starred amsmath environments (align*, gather*, flalign*, ...),% chktex 11  % chktex 26
-		or on a line where numbering is disabled with \string\notag\space or \string\nonumber.%
-	}%
-\else%
-	\tag*{\textcolor{\@mathoperators@eqnotecolor}{\(\@mathoperators@eqnotemarker\)~\text{#1}}}%
-\fi%
-\fi%
-}
-
-
-% TODO: Use mathtools.DeclarePairedDelimiter?
-\NewDocumentCommand{\eval}{m}{\left.#1\right\rvert}  % x| evaluate at
-\NewDocumentCommand{\abs}{m}{\left\lvert#1\right\rvert}  % |x| - absolute value
-\NewDocumentCommand{\ceil}{m}{\left\lceil#1\right\rceil}  % ⌈x⌉ - ceiling
-\NewDocumentCommand{\floor}{m}{\left\lfloor#1\right\rfloor}  % ⌊x⌋ - floor
-\NewDocumentCommand{\norm}{m}{\left\lVert#1\right\rVert}  % ‖x‖ - norm
-\NewDocumentCommand{\set}{m}{\left\{#1\right\}}  % {x} set
-\NewDocumentCommand{\tuple}{m}{\left(#1\right)}  % (x) tuple
-\NewDocumentCommand{\iverson}{m}{\left[#1\right]}  % [x] Iverson bracket
-\NewDocumentCommand{\gen}{m}{\left\langle#1\right\rangle}  % ⟨x⟩ - generated group
-\NewCommandCopy{\truth}{\iverson}% alias [x] Iverson bracket
-
-% bra-ket notation
-\NewDocumentCommand\ket{m}{\left\lvert#1\right\rangle}  % |x⟩ - ket vector
-\NewDocumentCommand\bra{m}{\left\langle#1\right\rvert}  % ⟨x| - bra vector
-\NewDocumentCommand\braket{m m}{\left\langle#1\middle\vert#2\right\rangle}  % ⟨x|y⟩ - braket
-\NewDocumentCommand\ketbra{m m}{\left\lvert#1\middle\rangle\middle\langle#2\right\rvert}  % |x⟩⟨y| - ketbra
-\NewCommandCopy{\iprod}{\braket}% inner product
-\NewCommandCopy{\oprod}{\ketbra}% outer product (\outer not available 😞)
-\NewCommandCopy{\dyad}{\ketbra}% outer product (\outer not available 😞)
-
-% fractions
-\NewDocumentCommand{\pfrac} {m m}{\left(\frac {#1}{#2}\right)}
-\NewDocumentCommand{\ptfrac}{m m}{\left(\tfrac{#1}{#2}\right)}
-
-% asymptotics
-\NewDocumentCommand{\bigO}{m}{\mathcal{O}\left(#1\right)}% big-O notation
-\NewDocumentCommand{\bigOmega}{m}{\Omega\left(#1\right)}% big-Omega notation
-\NewDocumentCommand{\littleO}{m}{o\left(#1\right)}% little-o notation
-\NewDocumentCommand{\littleOmega}{m}{\omega\left(#1\right)}% little-omega notation
-\NewDocumentCommand{\bigTheta}{m}{\Theta\left(#1\right)}% big-Theta notation
-
-% region matrices ----------------------------------------------------------------------
-% Note: *-variant provides extra argument for alignment
-% angle brakets ⟨A⟩
-\NewDocumentEnvironment{amatrix}{m}
-	{\left\langle\begin{matrix}#1}
-	{\end{matrix}\right\rangle}
-
-\NewDocumentEnvironment{amatrix*}{O{c} m}
-	{\left\langle\begin{matrix*}[#1]#2}
-	{\end{matrix*}\right\rangle}
-
-\NewDocumentCommand\mat{O{c} m}{\begin{matrix*}[#1]#2\end{matrix*}}% blank matrix
-\NewDocumentCommand\pmat{O{c} m}{\begin{pmatrix*}[#1]#2\end{pmatrix*}}% (A) (parentheses)
-\NewDocumentCommand\bmat{O{c} m}{\begin{bmatrix*}[#1]#2\end{bmatrix*}}% [A] (bracket)
-\NewDocumentCommand\vmat{O{c} m}{\begin{vmatrix*}[#1]#2\end{vmatrix*}}% |A| (vertical)
-\NewDocumentCommand\cmat{O{c} m}{\begin{Bmatrix*}[#1]#2\end{Bmatrix*}}% {A} (curly)
-\NewDocumentCommand\nmat{O{c} m}{\begin{Vmatrix*}[#1]#2\end{Vmatrix*}}% ‖A‖ (norm)
-\NewDocumentCommand\amat{O{c} m}{\begin{amatrix*}[#1]#2\end{amatrix*}}% ⟨A⟩ (angle)
-% endregion matrices -------------------------------------------------------------------
-
-% region smallmatrix -------------------------------------------------------------------
-\NewDocumentEnvironment{asmallmatrix}{m}
-	{\left\langle\begin{smallmatrix}#1}
-	{\end{smallmatrix}\right\rangle}
-
-\NewDocumentEnvironment{asmallmatrix*}{O{c} m}
-	{\left\langle\begin{smallmatrix*}[#1]#2}
-	{\end{smallmatrix*}\right\rangle}
-
-\NewDocumentCommand\smat{O{c} m}{\begin{smallmatrix*}[#1]#2\end{smallmatrix*}}
-\NewDocumentCommand\psmat{O{c} m}{\begin{psmallmatrix*}[#1]#2\end{psmallmatrix*}}
-\NewDocumentCommand\bsmat{O{c} m}{\begin{bsmallmatrix*}[#1]#2\end{bsmallmatrix*}}
-\NewDocumentCommand\vsmat{O{c} m}{\begin{vsmallmatrix*}[#1]#2\end{vsmallmatrix*}}
-\NewDocumentCommand\csmat{O{c} m}{\begin{Bsmallmatrix*}[#1]#2\end{Bsmallmatrix*}}
-\NewDocumentCommand\nsmat{O{c} m}{\begin{Vsmallmatrix*}[#1]#2\end{Vsmallmatrix*}}
-\NewDocumentCommand\asmat{O{c} m}{\begin{asmallmatrix*}[#1]#2\end{asmallmatrix*}}
-% endregion smallmatrix ----------------------------------------------------------------
-
-% region arrays ------------------------------------------------------------------------
-%  NOTE: use \lvert and \rvert instead of | for better spacing
-\NewDocumentCommand\arr{m m}{\begin{array}{#1}#2\end{array}}
-\NewDocumentCommand\parr{m m}{\left(\begin{array}{#1}#2\end{array}\right)}
-\NewDocumentCommand\barr{m m}{\left[\begin{array}{#1}#2\end{array}\right]}
-\NewDocumentCommand\varr{m m}{\left\lvert\begin{array}{#1}#2\end{array}\right\rvert}
-\NewDocumentCommand\carr{m m}{\left\{\begin{array}{#1}#2\end{array}\right\}}
-\NewDocumentCommand\narr{m m}{\left\lVert\begin{array}{#1}#2\end{array}\right\rVert}
-\NewDocumentCommand\aarr{m m}{\left\langle\begin{array}{#1}#2\end{array}\right\rangle}
-% endregion arrays ---------------------------------------------------------------------
-
 % region embellishments ----------------------------------------------------------------
 % NOTE: overrides amsmath aliases \Hat -> \hat, etc.
 \RenewCommandCopy{\Hat}{\widehat}%
@@ -322,282 +602,3 @@
 \NewDocumentCommand{\overdownarrow}{m m}{\overset{\overset{\mathclap{#2}}{\downarrow}}{#1}}  % a with ↓b above
 % endregion embellishments -------------------------------------------------------------
 % endregion macros ---------------------------------------------------------------------
-
-
-% NOTE: `\mathcode` class codes
-% Example: \meaning\perp -> \mathchar"323F
-%  - First octdigit (0-7): 3 -> \mathrel
-%  - Second hexdigit (0-F): 2 -> second math alphabet (16 max)
-%  - Last two hexdigits (00-FF): 3F -> slot in the 256 character table.
-% Classes:
-% 	0: \mathord Ordinary (eg., /)
-% 	1: \mathop Large operator (eg., \sum)
-% 	2: \mathbin Binary operation (eg., +)
-% 	3: \mathrel Relation (eg., =)
-% 	4: \mathopen Opening (eg., ()
-% 	5: \mathclose Closing (eg., ))
-% 	6: \mathpunct Punctuation (eg., ,)
-% 	7: \mathinner Variable family (eg., x)
-
-
-% region characters --------------------------------------------------------------------
-% NOTE: all commands defined here should use \mathord
-\NewDocumentCommand{\const}{}{\mathord{\mathrm{const.}}}% constant
-\NewDocumentCommand{\iid}{}{\mathord{\mathsf{iid}}}% independent and identically distributed
-% constants
-\NewDocumentCommand{\mathop@autott}{m}{\ifmmode\mathord{\mathtt{#1}}\else\texttt{#1}\fi}
-\NewDocumentCommand{\TRUE}{}{\mathop@autott{TRUE}}
-\NewDocumentCommand{\FALSE}{}{\mathop@autott{FALSE}}
-\NewDocumentCommand{\true}{}{\mathop@autott{true}}
-\NewDocumentCommand{\false}{}{\mathop@autott{false}}
-\NewDocumentCommand{\NA}{}{\mathop@autott{NA}}
-\NewDocumentCommand{\NaN}{}{\mathop@autott{NaN}}
-\NewCommandCopy{\NAN}{\NaN}
-\NewCommandCopy{\nan}{\NaN}
-\NewDocumentCommand{\OOM}{}{\mathop@autott{OOM}}% out of memory
-\NewDocumentCommand{\POSINF}{}{\mathop@autott{INF}}% infinity
-\NewDocumentCommand{\NEGINF}{}{\mathop@autott{-INF}}% negative infinity
-\NewDocumentCommand{\ULP}{}{\mathop@autott{ULP}}% unit in the last place
-\NewDocumentCommand{\NULL}{}{\mathop@autott{NULL}}% null pointer
-\NewDocumentCommand{\PRNG}{}{\mathop@autott{PRNG}}% pseudorandom number generator
-% tensors
-\NewDocumentCommand{\eye}  {}{\mathord{\mathbb{I}}}% identity tensor
-\NewDocumentCommand{\ones} {}{\mathord{\mathbb{1}}}% all-ones tensor
-\NewDocumentCommand{\zeros}{}{\mathord{\mathbb{0}}}% all-zeros tensor
-% region calculus-----------------------------------------------------------------------
-\NewDocumentCommand{\D}   {}{\mathord{\mathbf{D}}}  % total derivative
-\NewDocumentCommand{\Jac} {}{\mathord{\mathbf{J}}}  % Jacobian
-\NewDocumentCommand{\Hess}{}{\mathord{\mathbf{H}}}  % Hessian
-\NewDocumentCommand{\F}   {}{\mathord{\mathcal{F}}} % Fourier transform
-% endregion calculus -------------------------------------------------------------------
-% endregion characters -----------------------------------------------------------------
-
-
-% region binary operators --------------------------------------------------------------
-% NOTE: all commands defined here should use \mathbin
-% NOTE: mathbin is slightly less space than mathrel: https://tex.stackexchange.com/a/38984
-\NewDocumentCommand{\argdot}{}{{}\cdot{}}% argument placeholder (eg., f(·))
-% endregion binary operators -----------------------------------------------------------
-
-
-% region relations ---------------------------------------------------------------------
-% NOTE: all commands defined here should use \mathrel
-% NOTE: consider using ⁇ instead of \? for where-operator? (\Question in stix package)
-\NewDocumentCommand{\?}{}{\mathrel{\texttt{?}}}% where operator shorthand
-\NewDocumentCommand{\defiff}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{def}}}{\iff}}}% definition iff
-\NewDocumentCommand{\defeq}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{def}}}{=}}}% definition equal
-\NewDocumentCommand{\iidsim}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{iid}}}{\sim}}}% iid similarity
-\NewDocumentCommand{\indep}{}{\mathrel{\perp\!\!\!\perp}}% chktex 21
-\NewCommandCopy{\given}{\mid}% probability conditional
-\NewDocumentCommand{\Middle}{m}{\mathrel{}\middle#1\mathrel{}}% middle delimiter for relations
-% endregion relations ------------------------------------------------------------------
-
-
-% region brackets ----------------------------------------------------------------------
-% NOTE: all commands defined here should use \mathopen, \mathclose
-% bracketing
-% NOTE: For clarity, we use the long form of delimiters
-% SEE: TexBook chapter 17.
-%  - \lparen, \rparen: ( )
-%  - \lbrack, \rbrack: [ ]
-%  - \lbrace, \rbrace: { }
-%  - \langle, \rangle: ⟨ ⟩
-%  - \lvert, \rvert: | |
-%  - \lVert, \rVert: ‖ ‖
-%  - \lceil, \rceil: ⌈ ⌉
-%  - \lfloor, \rfloor: ⌊ ⌋
-\ProvideDocumentCommand{\lParen}{}{\mathopen{\lparen\mkern-4.5mu\lparen}}
-\ProvideDocumentCommand{\rParen}{}{\mathclose{\rparen\mkern-4.5mu\rparen}}
-\ProvideDocumentCommand{\lBrace}{}{\mathopen{\lbrace\mkern-6mu\lbrace}}
-\ProvideDocumentCommand{\rBrace}{}{\mathclose{\rbrace\mkern-6mu\rbrace}}
-\ProvideDocumentCommand{\lAngle}{}{\mathopen{\langle\mkern-4.5mu\langle}}
-\ProvideDocumentCommand{\rAngle}{}{\mathclose{\rangle\mkern-4.5mu\rangle}}
-\ProvideDocumentCommand{\lBrack}{}{\mathopen{\lbrack\mkern-3mu\lbrack}}
-\ProvideDocumentCommand{\rBrack}{}{\mathclose{\rbrack\mkern-3mu\rbrack}}
-% endregion brackets -------------------------------------------------------------------
-
-
-% region mathoperators -----------------------------------------------------------------
-% NOTE: all commands defined here should use \DeclareMathOperator (-> \mathop)
-% NOTE: an operator is something that expects an argument.
-% NOTE: Operators can be used without brackets, in which case they insert extra space.
-
-
-
-% region logic -------------------------------------------------------------------------
-\DeclareMathOperator{\where}  {where}  % where operator
-% endregion logic ----------------------------------------------------------------------
-
-% regsion sequences --------------------------------------------------------------------
-\DeclareMathOperator{\len}{len}  % length of a sequnce
-% endregion sequences ------------------------------------------------------------------
-
-% region sets --------------------------------------------------------------------------
-\DeclareMathOperator{\vol}    {vol}     % volume
-\DeclareMathOperator{\Seq}    {Seq}     % sequence space
-% endregion sets -----------------------------------------------------------------------
-
-
-% region functions ---------------------------------------------------------------------
-\DeclareMathOperator{\Fun}    {Fun}   % space of  functions
-\DeclareMathOperator{\Lip}    {Lip}   % Lipschitz functions
-
-\DeclareMathOperator{\dom}    {dom}   % domain
-\DeclareMathOperator{\codom}  {codom} % codomain
-\DeclareMathOperator{\im}     {im}    % image
-\DeclareMathOperator{\range}  {range} % range (synonym for image)
-\DeclareMathOperator{\supp}   {supp}  % support ( \dom(f)\f⁻¹({0}) )
-
-\DeclareMathOperator{\dist}   {dist}  % distance metric
-\DeclareMathOperator{\Sim}    {sim}   % similarity
-% endregion functions ------------------------------------------------------------------
-
-
-% region Linear Algebra ----------------------------------------------------------------
-% spaces
-\DeclareMathOperator{\GL}    {GL}    % general linear group
-\DeclareMathOperator{\SL}    {SL}    % special linear group
-\DeclareMathOperator{\Orth}  {O}     % orthogonal group
-\DeclareMathOperator{\SO}    {SO}    % special orthogonal group
-\DeclareMathOperator{\Lin}   {Lin}   % space of linear functions
-\DeclareMathOperator{\Mat}   {Mat}   % space of matrices
-\DeclareMathOperator{\Ker}   {Ker}   % kernel of matrix
-\DeclareMathOperator{\Null}  {Null}  % null space (synonym for kernel)
-\DeclareMathOperator{\Sym}   {Sym}   % symmetric matrices
-\DeclareMathOperator{\Skew}  {Skew}  % skew-symmetric matrices
-% induced sets
-\DeclareMathOperator{\Span}  {span}  % linear span
-\DeclareMathOperator{\aff}   {aff}   % affine  hull
-\DeclareMathOperator{\conv}  {conv}  % convex  hull
-\DeclareMathOperator{\cone}  {cone}  % conical hull
-\DeclareMathOperator{\proj}  {proj}  % projection operator
-% functions of matrices
-\NewDocumentCommand{\diag}{s}{\operatorname{diag}\IfBooleanT{#1}{^*\!}}
-% \DeclareMathOperator{\diag}  {diag}  % diagonal of matrix or vector
-% \DeclareMathOperator{\diag}  {diag}  % diagonal of a matrix
-\DeclareMathOperator{\spec}  {spec}  % spectrum
-\DeclareMathOperator{\tr}    {tr}    % trace
-\DeclareMathOperator{\trace} {trace} % trace
-\DeclareMathOperator{\rank}  {rank}  % rank
-\DeclareMathOperator{\tril}  {tril}  % lower triangular part of matrix
-% endregion Linear Algebra -------------------------------------------------------------
-
-
-% region abstract algebra --------------------------------------------------------------
-\DeclareMathOperator{\Hom}   {Hom}   % Homomorphism
-% \DeclareMathOperator{\Sym}   {Sym}   % Symmetry group
-\DeclareMathOperator{\Gal}   {Gal}   % Galois group
-\DeclareMathOperator{\Aut}   {Aut}   % Automorphism group
-\DeclareMathOperator{\Alt}   {Alt}   % Alternating group
-\DeclareMathOperator{\charK} {char}  % Field characteristic
-% endregion abstract algebra -----------------------------------------------------------
-
-
-% region calculus ----------------------------------------------------------------------
-\DeclareMathOperator{\grad}  {grad}      % gradient
-\DeclareMathOperator{\curl}  {curl}      % curl
-\DeclareMathOperator{\divg}  {div}       % divergence
-\DeclareMathOperator{\VJP}   {VJP}       % vector-Jacobian product
-\DeclareMathOperator{\JVP}   {JVP}       % Jacobian-vector product
-\DeclareMathOperator{\HVP}   {HVP}       % Hessian-vector product
-% endregion calculus -------------------------------------------------------------------
-
-
-% region optimization ------------------------------------------------------------------
-\DeclareMathOperator*{\minimize} {minimize}
-\DeclareMathOperator*{\maximize} {maximize}
-\DeclareMathOperator*{\argmin}   {arg\,min}% argumentum minimi
-\DeclareMathOperator*{\argmax}   {arg\,max}% argumentum maximi
-\DeclareMathOperator*{\esssup}   {ess\,sup}% essential supremum
-\DeclareMathOperator*{\essinf}   {ess\,inf}% essential infimum
-% endregion optimization ---------------------------------------------------------------
-
-
-% region probability -------------------------------------------------------------------
-\DeclareMathOperator{\E}     {\@mathoperators@expectation}      % expectation value (custom)
-\DeclareMathOperator{\Cov}   {\@mathoperators@covariance}       % Covariance (custom)
-\DeclareMathOperator{\Var}   {\@mathoperators@variance}         % Variance (custom)
-\DeclareMathOperator{\cov}   {cov}                              % covariance (lowercase)
-\DeclareMathOperator{\var}   {var}                              % variance (lowercase)
-\DeclareMathOperator{\corr}  {corr}                             % correlation
-\DeclareMathOperator{\Bias}  {Bias}                             % Bias
-\DeclareMathOperator{\median}{median}                           % Median
-\DeclareMathOperator{\avg}   {avg}                              % Average
-\DeclareMathOperator{\mean}  {mean}                             % Mean
-\DeclareMathOperator{\std}   {std}                              % Standard deviation
-\DeclareMathOperator{\Mode}  {mode}                             % Mode
-\DeclareMathOperator{\Law}   {Law}                              % Law (distribution)
-% distributions
-\DeclareMathOperator{\Ber}   {Ber}           % Bernoulli distribution
-\DeclareMathOperator{\Cat}   {Cat}           % Categorical distribution
-\DeclareMathOperator{\Dir}   {Dir}           % Dirichlet distribution
-\DeclareMathOperator{\Exp}   {Exp}           % Exponential distribution
-\DeclareMathOperator{\Gam}   {\Gamma}        % Gamma distribution
-\DeclareMathOperator{\Lap}   {Lap}           % Laplace distribution
-\DeclareMathOperator{\Mul}   {Mul}           % Multinomial distribution
-\DeclareMathOperator{\Poi}   {Poi}           % Poisson distribution
-\DeclareMathOperator{\Unif}  {\mathbf{Unif}} % Uniform distribution
-% endregion probability ----------------------------------------------------------------
-
-
-% region special functions -------------------------------------------------------------
-\DeclareMathOperator{\one}    {\mathds{1}} % indicator function
-\DeclareMathOperator{\id}     {id}         % identity function
-\DeclareMathOperator{\sign}   {sign}       % signum
-\DeclareMathOperator{\rect}   {rect}       % rect function (also known as boxcar)
-\DeclareMathOperator{\erf}    {erf}        % error function
-\DeclareMathOperator{\erfc}   {erfc}       % complementary error function
-\DeclareMathOperator{\sinc}   {sinc}       % sinus cardinalis function
-\DeclareMathOperator{\arsinh} {arsinh}     % inverse hyperbolic trigonometric functions
-\DeclareMathOperator{\arcosh} {arcosh}     % inverse hyperbolic trigonometric functions
-\DeclareMathOperator{\artanh} {artanh}     % inverse hyperbolic trigonometric functions
-\NewDocumentCommand{\atan}{t2}{\operatorname{atan\IfBooleanT{#1}{2}}}% one- or two-argument inverse tangent
-% endregion special functions ----------------------------------------------------------
-
-
-% region Machine Learning --------------------------------------------------------------
-% operators
-\DeclareMathOperator{\clip} {clip} % clipping operator
-\DeclareMathOperator{\prox} {prox} % proximal operator
-\DeclareMathOperator{\soft} {soft} % soft thresholding operator
-\DeclareMathOperator{\hard} {hard} % hard thresholding operator
-% activation functions
-\DeclareMathOperator{\relu}     {\textsc{R}e\textsc{lu}}
-\DeclareMathOperator{\leakyrelu}{\textsc{L}eaky\textsc{R}e\textsc{lu}}
-\DeclareMathOperator{\elu}      {\textsc{E}xponential\textsc{L}inear\textsc{U}nit}
-\DeclareMathOperator{\selu}     {\textsc{S}caled\textsc{E}xponential\textsc{L}inear\textsc{U}nit}
-\DeclareMathOperator{\softsign} {softsign}
-\DeclareMathOperator{\harshrink}{hardshrink}
-\DeclareMathOperator{\sigmoid}  {sigmoid}
-\DeclareMathOperator{\softmax}  {softmax}
-\DeclareMathOperator{\softplus} {softplus}
-\DeclareMathOperator{\logit}    {logit}
-\DeclareMathOperator{\probit}   {probit}
-% model types
-\DeclareMathOperator{\NN}{NN}    % Neural network
-\DeclareMathOperator{\CNN}{CNN}  % Convolutional neural network
-\DeclareMathOperator{\FFN}{FFN}  % Feed forward network
-\DeclareMathOperator{\GAT}{GAT}  % Graph attention network
-\DeclareMathOperator{\GCN}{GCN}  % Graph convolutional network
-\DeclareMathOperator{\GNN}{GNN}  % Graph neural network
-\DeclareMathOperator{\MLP}{MLP}  % Multilayer perceptron
-% RNNs
-\DeclareMathOperator{\GRU}      {GRU}       % Gated recurrent unit
-\DeclareMathOperator{\LSTM}     {LSTM}      % Long short-term memory
-\DeclareMathOperator{\RNN}      {RNN}       % Recurrent neural network
-\DeclareMathOperator{\GRUCell}  {GRUCell}   % Gated recurrent unit cell
-\DeclareMathOperator{\LSTMCell} {LSTMCell}  % Long short-term memory cell
-\DeclareMathOperator{\RNNCell}  {RNNCell}   % Recurrent neural network cell
-% loss functions
-\DeclareMathOperator*{\AUC}  {AUC}   % Area under curve
-\DeclareMathOperator*{\CRPS} {CRPS}  % Continuous ranked probability score
-\DeclareMathOperator*{\ELBO} {ELBO}  % Evidence lower bound
-\DeclareMathOperator*{\KL}   {D_\textsc{kl}}% Kullback-Leibler divergence
-\DeclareMathOperator*{\NLL}  {NLL}   % Negative log-likelihood
-\DeclareMathOperator*{\QL}   {QL}    % Quantile loss
-\DeclareMathOperator*{\MAE}  {MAE}   % Mean absolute error
-\DeclareMathOperator*{\MSE}  {MSE}   % Mean squared error
-\DeclareMathOperator*{\RMAE} {RMAE}  % Relative mean absolute error
-\DeclareMathOperator*{\RMSE} {RMSE}  % Root mean squared error
-% endregion Machine Learning -----------------------------------------------------------
-% endregion mathoperators --------------------------------------------------------------

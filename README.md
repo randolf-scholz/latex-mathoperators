@@ -17,6 +17,7 @@ It is designed as a partial replacement for the `physics` package, and provides 
   - `\dd{}`: infinitesimal element in integration
   - `\pdv{}`: partial derivatives
   - `\dv{}`: total derivatives
+  - `\fdv{}`: functional derivatives
   - `\eval{}`: function restriction
   - `\qq{text}`: shorthand for `\quad\text{...}\quad`
 - Some beamer-aware redefinitions:
