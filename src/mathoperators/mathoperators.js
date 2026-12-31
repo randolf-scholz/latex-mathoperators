@@ -80,7 +80,7 @@
         Span: [Macro, "\\operatorname{span}"],  // linear span; \\span is a TeX primitive
         adj: [Macro, "\\operatorname{adj}"],  // adjugate matrix
         chol: [Macro, "\\operatorname{chol}"],  // cholesky decomposition
-        diag: [Macro, "\\operatorname{diag}"],
+        diag: [Macro, "\\operatorname{diag}"],  // diagonal of matrix or vector
         im: [Macro, "\\operatorname{im}"],  // image
         orth: [Macro, "\\operatorname{orth}"],  // orthogonal projection / QR decom
         proj: [Macro, "\\operatorname{proj}"],  // projection operator
@@ -187,29 +187,29 @@
         // --- probability theory ---
         Cov: [Macro, "\\operatorname{Cov}"],  // covariance
         E: [Macro, "\\operatorname{\\mathbf{E}}"],  // expected value
-        KL: [Macro, "\\operatorname{KL}"],  // kullback-leibler divergence
+        KL: [Macro, "\\operatorname*{D_{\\mathrm{KL}}}"],  // kullback-leibler divergence
         Law: [Macro, "\\operatorname{Law}"],  // distribution of a random variable
-        Median: [Macro, "\\operatorname{Median}"],
-        Var: [Macro, "\\operatorname{\\mathbf{Var}}"],  // variance
+        Var: [Macro, "\\operatorname{Var}"],  // variance
         corr: [Macro, "\\operatorname{corr}"],  // correlation
         given: [Macro, "\\mid"],  // conditional probability
         iidsim: [Macro, "\\mathrel{\\overset{\\mathclap{\\scriptscriptstyle\\mathsf{iid}}}{\\sim}}"],  // independent and identically distributed
         indep: [Macro, "\\mathrel{\\perp\\!\\!\\!\\perp}"],  // independence
+        median: [Macro, "\\operatorname{median}"],
         std: [Macro, "\\operatorname{std}"],  // standard deviation
 
         // --- machine learning ---
         CRPS: [Macro, "\\operatorname*{CRPS}"],  // continuous ranked probability score
+        MAE: [Macro, "\\operatorname*{MAE}"],  // mean absolute error
+        MSE: [Macro, "\\operatorname*{MSE}"],  // mean squared error
+        ND: [Macro, "\\operatorname*{ND}"],  // normalized deviation
         NLL: [Macro, "\\operatorname*{NLL}"],  // negative log-likelihood
+        NRMSE: [Macro, "\\operatorname*{NRMSE}"],  // normalized root mean squared error
+        RMSE: [Macro, "\\operatorname*{RMSE}"],  // root mean squared error
         clip: [Macro, "\\operatorname{clip}"],  // clipping operator
         logit: [Macro, "\\operatorname{logit}"],  // log-odds
         logsumexp: [Macro, "\\operatorname{logsumexp}"],  // logarithm of the sum of exponentials
-        mae: [Macro, "\\operatorname{\\mathbf{MAE}}"],  // mean absolute error
-        mse: [Macro, "\\operatorname{\\mathbf{MSE}}"],  // mean squared error
-        nd: [Macro, "\\operatorname{\\mathbf{ND}}"],  // normalized deviation
-        nrmse: [Macro, "\\operatorname{\\mathbf{NRMSE}}"],  // normalized root mean squared error
         prox: [Macro, "\\operatorname{prox}"],  // proximal operator
         relu: [Macro, "\\operatorname{ReLU}"],  // rectified linear unit
-        rmse: [Macro, "\\operatorname{\\mathbf{RMSE}}"],  // root mean squared error
         sigmoid: [Macro, "\\operatorname{sigmoid}"],  // logistic function
         softmax: [Macro, "\\operatorname{softmax}"],  // normalized exponential
         softplus: [Macro, "\\operatorname{softplus}"],  // smooth approximation of ReLU
