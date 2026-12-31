@@ -19,6 +19,7 @@
 % - \GL (general linear group)
 % - \SL (special linear group)
 % - \SO (special orthogonal group)
+% - \SU (special unitary group)
 % - \NN (neural network)
 % - \ND (normalized deviation)
 % - \NA (not available / missing value)
@@ -146,12 +147,35 @@
 \fi%
 }
 
+% endregion general notation -----------------------------------------------------------
+
+% region other operators ---------------------------------------------------------------
 % placeholders, delimiters, and definitions
 \NewDocumentCommand{\argdot}{}{{}\cdot{}}% argument placeholder (eg., f(·))
 \NewDocumentCommand{\Middle}{m}{\mathrel{}\middle#1\mathrel{}}% middle delimiter for relations
 \NewDocumentCommand{\defiff}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{def}}}{\iff}}}% definition iff
-% endregion general notation -----------------------------------------------------------
+\NewDocumentCommand{\?}{}{\mathrel{\texttt{?}}}% where operator shorthand
+\NewDocumentCommand{\ternary}{m m m}{\lBrack#1\?#2:#3\rBrack}% ⟦p ? x : y⟧ - ternary operator
+% endregion other operators ------------------------------------------------------------
 
+% region asymptotics -------------------------------------------------------------------
+% DEPRECATED: just use Unicode!
+%\NewDocumentCommand{\bigO}{m}{\mathcal{O}\left(#1\right)}% big-O notation
+%\NewDocumentCommand{\bigOmega}{m}{\Omega\left(#1\right)}% big-Omega notation
+%\NewDocumentCommand{\littleO}{m}{o\left(#1\right)}% little-o notation
+%\NewDocumentCommand{\littleOmega}{m}{\omega\left(#1\right)}% little-omega notation
+%\NewDocumentCommand{\bigTheta}{m}{\Theta\left(#1\right)}% big-Theta notation
+% endregion asymptotics ----------------------------------------------------------------
+
+% region bra-ket notation --------------------------------------------------------------
+\NewDocumentCommand\ket{m}{\left\lvert#1\right\rangle}  % |x⟩ - ket vector
+\NewDocumentCommand\bra{m}{\left\langle#1\right\rvert}  % ⟨x| - bra vector
+\NewDocumentCommand\braket{m m}{\left\langle#1\middle\vert#2\right\rangle}  % ⟨x|y⟩ - braket
+\NewDocumentCommand\ketbra{m m}{\left\lvert#1\middle\rangle\middle\langle#2\right\rvert}  % |x⟩⟨y| - ketbra
+\NewCommandCopy{\iprod}{\braket}% inner product
+\NewCommandCopy{\oprod}{\ketbra}% outer product (\outer not available 😞)
+\NewCommandCopy{\dyad}{\ketbra}% outer product (\outer not available 😞)
+% endregion bra-ket notation -----------------------------------------------------------
 
 % region constants ---------------------------------------------------------------------
 \NewDocumentCommand{\mathop@autott}{m}{\ifmmode\mathord{\mathtt{#1}}\else\texttt{#1}\fi}
@@ -175,6 +199,7 @@
 \NewCommandCopy{\false}{\False}% alias
 \NewCommandCopy{\true}{\True}% alias
 % endregion constants ------------------------------------------------------------------
+
 
 
 % region linear algebra ----------------------------------------------------------------
@@ -202,144 +227,46 @@
 % endregion linear algebra -------------------------------------------------------------
 
 
-% region matrices ----------------------------------------------------------------------
-% Note: *-variant provides extra argument for alignment
-% angle brakets ⟨A⟩
-\NewDocumentEnvironment{amatrix}{m}
-	{\left\langle\begin{matrix}#1}
-	{\end{matrix}\right\rangle}
-
-\NewDocumentEnvironment{amatrix*}{O{c} m}
-	{\left\langle\begin{matrix*}[#1]#2}
-	{\end{matrix*}\right\rangle}
-
-\NewDocumentCommand\mat{O{c} m}{\begin{matrix*}[#1]#2\end{matrix*}}% blank matrix
-\NewDocumentCommand\pmat{O{c} m}{\begin{pmatrix*}[#1]#2\end{pmatrix*}}% (A) (parentheses)
-\NewDocumentCommand\bmat{O{c} m}{\begin{bmatrix*}[#1]#2\end{bmatrix*}}% [A] (bracket)
-\NewDocumentCommand\vmat{O{c} m}{\begin{vmatrix*}[#1]#2\end{vmatrix*}}% |A| (vertical)
-\NewDocumentCommand\cmat{O{c} m}{\begin{Bmatrix*}[#1]#2\end{Bmatrix*}}% {A} (curly)
-\NewDocumentCommand\nmat{O{c} m}{\begin{Vmatrix*}[#1]#2\end{Vmatrix*}}% ‖A‖ (norm)
-\NewDocumentCommand\amat{O{c} m}{\begin{amatrix*}[#1]#2\end{amatrix*}}% ⟨A⟩ (angle)
-
-% small variants
-\NewDocumentEnvironment{asmallmatrix}{m}
-	{\left\langle\begin{smallmatrix}#1}
-	{\end{smallmatrix}\right\rangle}
-
-\NewDocumentEnvironment{asmallmatrix*}{O{c} m}
-	{\left\langle\begin{smallmatrix*}[#1]#2}
-	{\end{smallmatrix*}\right\rangle}
-
-\NewDocumentCommand\smat{O{c} m}{\begin{smallmatrix*}[#1]#2\end{smallmatrix*}}
-\NewDocumentCommand\psmat{O{c} m}{\begin{psmallmatrix*}[#1]#2\end{psmallmatrix*}}
-\NewDocumentCommand\bsmat{O{c} m}{\begin{bsmallmatrix*}[#1]#2\end{bsmallmatrix*}}
-\NewDocumentCommand\vsmat{O{c} m}{\begin{vsmallmatrix*}[#1]#2\end{vsmallmatrix*}}
-\NewDocumentCommand\csmat{O{c} m}{\begin{Bsmallmatrix*}[#1]#2\end{Bsmallmatrix*}}
-\NewDocumentCommand\nsmat{O{c} m}{\begin{Vsmallmatrix*}[#1]#2\end{Vsmallmatrix*}}
-\NewDocumentCommand\asmat{O{c} m}{\begin{asmallmatrix*}[#1]#2\end{asmallmatrix*}}
-
-% arrays
-%  NOTE: use \lvert and \rvert instead of | for better spacing
-\NewDocumentCommand\arr{m m}{\begin{array}{#1}#2\end{array}}
-\NewDocumentCommand\parr{m m}{\left(\begin{array}{#1}#2\end{array}\right)}
-\NewDocumentCommand\barr{m m}{\left[\begin{array}{#1}#2\end{array}\right]}
-\NewDocumentCommand\varr{m m}{\left\lvert\begin{array}{#1}#2\end{array}\right\rvert}
-\NewDocumentCommand\carr{m m}{\left\{\begin{array}{#1}#2\end{array}\right\}}
-\NewDocumentCommand\narr{m m}{\left\lVert\begin{array}{#1}#2\end{array}\right\rVert}
-\NewDocumentCommand\aarr{m m}{\left\langle\begin{array}{#1}#2\end{array}\right\rangle}
-% endregion matrices -------------------------------------------------------------------
-
 
 % region functions and sets ------------------------------------------------------------
 \DeclareMathOperator{\aff}   {aff}    % affine  hull
+\DeclareMathOperator{\card}  {card}   % cardinality
+\DeclareMathOperator{\charK} {char}   % Field characteristic
 \DeclareMathOperator{\codom} {codom}  % codomain
 \DeclareMathOperator{\cone}  {cone}   % conical hull
 \DeclareMathOperator{\conv}  {conv}   % convex  hull
+\DeclareMathOperator{\dist}  {dist}   % distance metric
 \DeclareMathOperator{\dom}   {dom}    % domain
+\DeclareMathOperator{\len}   {len}    % length of a sequence
 \DeclareMathOperator{\range} {range}  % range (synonym for image)
 \DeclareMathOperator{\supp}  {supp}   % support ( \dom(f)\f⁻¹({0}) )
 \DeclareMathOperator{\vol}   {vol}    % volume
+\DeclareMathOperator{\where} {where}  % where operator
 % endregion functions and sets ---------------------------------------------------------
 
 
+
 % region spaces ------------------------------------------------------------------------
+\DeclareMathOperator{\Alt}  {Alt}   % Alternating group
+\DeclareMathOperator{\Aut}  {Aut}   % Automorphism group
+\DeclareMathOperator{\End}  {End}   % endomorphism space
 \DeclareMathOperator{\Fun}  {Fun}   % space of  functions
 \DeclareMathOperator{\GL}   {GL}    % general linear group
+\DeclareMathOperator{\Gal}  {Gal}   % Galois group
+\DeclareMathOperator{\Hom}  {Hom}   % Homomorphism
 \DeclareMathOperator{\Lin}  {Lin}   % space of linear functions
 \DeclareMathOperator{\Lip}  {Lip}   % Lipschitz functions
 \DeclareMathOperator{\Mat}  {Mat}   % space of matrices
 \DeclareMathOperator{\Orth} {O}     % orthogonal group
 \DeclareMathOperator{\SL}   {SL}    % special linear group
 \DeclareMathOperator{\SO}   {SO}    % special orthogonal group
+\DeclareMathOperator{\SU}   {SU}    % special unitary group
 \DeclareMathOperator{\Seq}  {Seq}   % sequence space
 \DeclareMathOperator{\Skew} {Skew}  % skew-symmetric matrices
 \DeclareMathOperator{\Sym}  {Sym}   % symmetric matrices
+\DeclareMathOperator{\Unit} {U}     % unitary group
 % endregion spaces ---------------------------------------------------------------------
 
-
-% region calculus ----------------------------------------------------------------------
-% SEE: https://tex.stackexchange.com/a/60546
-\if@mathoperators@physicscompat%
-	% define \pdv, \dv, and \fdv in a way that is backward compatible with the physics package
-	\NewDocumentCommand\dd{o m}{% differential
-		% Usage: \int f(x) \dd{x} provides better spacing and makes the d non-italic.
-		\def\dd@exp{\IfValueT{#1}{^{#1}\!}}%
-		\mathop{}\!\mathrm{d}\dd@exp#2%
-	}
-	\NewDocumentCommand\dv{o m m}{% Derivative
-		% Usage: \dv{}{x} ⇝ d/dx,  \dv{f}{x} ⇝ df/dx,  \dv[n]{f}{x} ⇝ dⁿf/dxⁿ
-		% Use with \dv*{} for inline fractions
-		\def\dv@exp{\IfValueT{#1}{^{#1}\!}}%
-		\frac{\dd\dv@exp#2}{\dd#3\dv@exp}%
-	}
-	\NewDocumentCommand\pdv{o m m}{% Partial derivative
-		% Usage: \pdv{}{x}⇝ ∂/∂x,  \pdv{f}{x} ⇝ ∂f/∂x,  \pdv[n]{f}{x} ⇝ ∂ⁿf/∂xⁿ
-		% Use with \pdv*{} for inline fractions
-		\def\pdv@exp{\IfValueT{#1}{^{#1}\!}}%
-		\frac{\partial\pdv@exp#2}{\partial#3\pdv@exp}%
-	}
-	\NewDocumentCommand\fdv{o m m}{% Functional derivative
-		% Usage: \fdv{}{ρ}⇝ δ/δρ,  \fdv{F}{ρ} ⇝ δF/δρ,  \fdv[n]{F}{ρ} ⇝ δⁿF/δρⁿ
-		\def\fdv@exp{\IfValueT{#1}{^{#1}\!}}%
-		\frac{\delta\fdv@exp#2}{\delta#3\fdv@exp}%
-	}
-\else%
-	\NewDocumentCommand\dd{}{% differential
-		% Usage: \int f(x) \dd{x} provides better spacing and makes the d non-italic.
-		\mathop{}\!\mathrm{d}%
-	}
-	\NewDocumentCommand\dv{e{^} o m}{% Derivative
-		% Usage: \dv{x} ⇝ d/dx,  \dv[f]{x} ⇝ df/dx,  \dv^n[f]{x} ⇝ dⁿf/dxⁿ
-		\def\dv@exp{\IfValueT{#1}{^{#1}\!}}%
-		\def\dv@num{\IfValueT{#2}{#2}}%
-		\frac{\dd\dv@exp\dv@num}{\dd#3\dv@exp}%
-	}
-	\NewDocumentCommand\pdv{e{^} o m}{% Partial derivative
-		% Usage: \pdv{x}⇝ ∂/∂x,  \pdv[f]{x} ⇝ ∂f/∂x,  \pdv^n[f]{x} ⇝ ∂ⁿf/∂xⁿ
-		\def\pdv@exp{\IfValueT{#1}{^{#1}\!}}%
-		\def\pdv@num{\IfValueT{#2}{#2}}%
-		\frac{\partial\pdv@exp\pdv@num}{\partial#3\pdv@exp}%
-	}
-	\NewDocumentCommand\fdv{e{^} o m}{% Functional derivative
-		% Usage: \fdv{ρ}⇝ δ/δρ,  \fdv[F]{ρ} ⇝ δF/δρ,  \fdv^n[F]{ρ} ⇝ δⁿF/δρⁿ
-		\def\fdv@exp{\IfValueT{#1}{^{#1}\!}}%
-		\def\fdv@num{\IfValueT{#2}{#2}}%
-		\frac{\delta\fdv@exp\fdv@num}{\delta#3\fdv@exp}%
-	}
-\fi%
-
-\NewDocumentCommand{\D}   {}{\mathord{\mathbf{D}}}  % total derivative
-\NewDocumentCommand{\Jac} {}{\mathord{\mathbf{J}}}  % Jacobian
-\NewDocumentCommand{\Hess}{}{\mathord{\mathbf{H}}}  % Hessian
-\NewDocumentCommand{\F}   {}{\mathord{\mathcal{F}}} % Fourier transform
-
-\DeclareMathOperator{\grad} {grad}  % gradient
-\DeclareMathOperator{\curl} {curl}  % curl
-\DeclareMathOperator{\divg} {div}   % divergence
-\DeclareMathOperator{\vjp}  {vjp}   % vector-Jacobian product
-\DeclareMathOperator{\jvp}  {jvp}   % Jacobian-vector product
-\DeclareMathOperator{\hvp}  {hvp}   % Hessian-vector product
-% endregion calculus -------------------------------------------------------------------
 
 
 % region optimization ------------------------------------------------------------------
@@ -469,46 +396,130 @@
 \DeclareMathOperator*{\RMSE} {RMSE}  % Root mean squared error
 % endregion machine learning -----------------------------------------------------------
 
+% region embellishments ----------------------------------------------------------------
+% NOTE: overrides amsmath aliases \Hat -> \hat, etc.
+\RenewCommandCopy{\Hat}{\widehat}%
+\RenewCommandCopy{\Bar}{\overline}%
+\RenewCommandCopy{\Tilde}{\widetilde}%
+\RenewCommandCopy{\Vec}{\overrightarrow}%
 
-% region other operators ---------------------------------------------------------------
-\DeclareMathOperator{\dist}  {dist}   % distance metric
-\DeclareMathOperator{\len}   {len}    % length of a sequnce
-\DeclareMathOperator{\Sim}   {sim}    % similarity
-\DeclareMathOperator{\where} {where}  % where operator
+\NewDocumentCommand{\underuparrow}{m m}{\underset{\overset{\uparrow}{\mathclap{#2}}}{#1}}  % a with ↑b below
+\NewDocumentCommand{\underdownarrow}{m m}{\underset{\overset{\downarrow}{\mathclap{#2}}}{#1}}  % a with ↓b below
+\NewDocumentCommand{\overuparrow}{m m}{\overset{\overset{\mathclap{#2}}{\uparrow}}{#1}}  % a with ↑b above
+\NewDocumentCommand{\overdownarrow}{m m}{\overset{\overset{\mathclap{#2}}{\downarrow}}{#1}}  % a with ↓b above
+% endregion embellishments -------------------------------------------------------------
 
-% NOTE: consider using ⁇ instead of \? for where-operator? (\Question in stix package)
-\NewDocumentCommand{\?}{}{\mathrel{\texttt{?}}}% where operator shorthand
-% endregion other operators ------------------------------------------------------------
+% region calculus ----------------------------------------------------------------------
+% SEE: https://tex.stackexchange.com/a/60546
+\if@mathoperators@physicscompat%
+	% define \pdv, \dv, and \fdv in a way that is backward compatible with the physics package
+	\NewDocumentCommand\dd{o m}{% differential
+		% Usage: \int f(x) \dd{x} provides better spacing and makes the d non-italic.
+		\def\dd@exp{\IfValueT{#1}{^{#1}\!}}%
+		\mathop{}\!\mathrm{d}\dd@exp#2%
+	}
+	\NewDocumentCommand\dv{o m m}{% Derivative
+		% Usage: \dv{}{x} ⇝ d/dx,  \dv{f}{x} ⇝ df/dx,  \dv[n]{f}{x} ⇝ dⁿf/dxⁿ
+		% Use with \dv*{} for inline fractions
+		\def\dv@exp{\IfValueT{#1}{^{#1}\!}}%
+		\frac{\dd\dv@exp#2}{\dd#3\dv@exp}%
+	}
+	\NewDocumentCommand\pdv{o m m}{% Partial derivative
+		% Usage: \pdv{}{x}⇝ ∂/∂x,  \pdv{f}{x} ⇝ ∂f/∂x,  \pdv[n]{f}{x} ⇝ ∂ⁿf/∂xⁿ
+		% Use with \pdv*{} for inline fractions
+		\def\pdv@exp{\IfValueT{#1}{^{#1}\!}}%
+		\frac{\partial\pdv@exp#2}{\partial#3\pdv@exp}%
+	}
+	\NewDocumentCommand\fdv{o m m}{% Functional derivative
+		% Usage: \fdv{}{ρ}⇝ δ/δρ,  \fdv{F}{ρ} ⇝ δF/δρ,  \fdv[n]{F}{ρ} ⇝ δⁿF/δρⁿ
+		\def\fdv@exp{\IfValueT{#1}{^{#1}\!}}%
+		\frac{\delta\fdv@exp#2}{\delta#3\fdv@exp}%
+	}
+\else%
+	\NewDocumentCommand\dd{}{% differential
+		% Usage: \int f(x) \dd{x} provides better spacing and makes the d non-italic.
+		\mathop{}\!\mathrm{d}%
+	}
+	\NewDocumentCommand\dv{e{^} o m}{% Derivative
+		% Usage: \dv{x} ⇝ d/dx,  \dv[f]{x} ⇝ df/dx,  \dv^n[f]{x} ⇝ dⁿf/dxⁿ
+		\def\dv@exp{\IfValueT{#1}{^{#1}\!}}%
+		\def\dv@num{\IfValueT{#2}{#2}}%
+		\frac{\dd\dv@exp\dv@num}{\dd#3\dv@exp}%
+	}
+	\NewDocumentCommand\pdv{e{^} o m}{% Partial derivative
+		% Usage: \pdv{x}⇝ ∂/∂x,  \pdv[f]{x} ⇝ ∂f/∂x,  \pdv^n[f]{x} ⇝ ∂ⁿf/∂xⁿ
+		\def\pdv@exp{\IfValueT{#1}{^{#1}\!}}%
+		\def\pdv@num{\IfValueT{#2}{#2}}%
+		\frac{\partial\pdv@exp\pdv@num}{\partial#3\pdv@exp}%
+	}
+	\NewDocumentCommand\fdv{e{^} o m}{% Functional derivative
+		% Usage: \fdv{ρ}⇝ δ/δρ,  \fdv[F]{ρ} ⇝ δF/δρ,  \fdv^n[F]{ρ} ⇝ δⁿF/δρⁿ
+		\def\fdv@exp{\IfValueT{#1}{^{#1}\!}}%
+		\def\fdv@num{\IfValueT{#2}{#2}}%
+		\frac{\delta\fdv@exp\fdv@num}{\delta#3\fdv@exp}%
+	}
+\fi%
+
+\NewDocumentCommand{\D}   {}{\mathord{\mathbf{D}}}  % total derivative
+\NewDocumentCommand{\Jac} {}{\mathord{\mathbf{J}}}  % Jacobian
+\NewDocumentCommand{\Hess}{}{\mathord{\mathbf{H}}}  % Hessian
+\NewDocumentCommand{\F}   {}{\mathord{\mathcal{F}}} % Fourier transform
+
+\DeclareMathOperator{\grad} {grad}  % gradient
+\DeclareMathOperator{\curl} {curl}  % curl
+\DeclareMathOperator{\divg} {div}   % divergence
+\DeclareMathOperator{\vjp}  {vjp}   % vector-Jacobian product
+\DeclareMathOperator{\jvp}  {jvp}   % Jacobian-vector product
+\DeclareMathOperator{\hvp}  {hvp}   % Hessian-vector product
+% endregion calculus -------------------------------------------------------------------
 
 
-% region asymptotics -------------------------------------------------------------------
-\NewDocumentCommand{\bigO}{m}{\mathcal{O}\left(#1\right)}% big-O notation
-\NewDocumentCommand{\bigOmega}{m}{\Omega\left(#1\right)}% big-Omega notation
-\NewDocumentCommand{\littleO}{m}{o\left(#1\right)}% little-o notation
-\NewDocumentCommand{\littleOmega}{m}{\omega\left(#1\right)}% little-omega notation
-\NewDocumentCommand{\bigTheta}{m}{\Theta\left(#1\right)}% big-Theta notation
-% endregion asymptotics ----------------------------------------------------------------
+% region matrices ----------------------------------------------------------------------
+% Note: *-variant provides extra argument for alignment
+% angle brakets ⟨A⟩
+\NewDocumentEnvironment{amatrix}{m}
+	{\left\langle\begin{matrix}#1}
+	{\end{matrix}\right\rangle}
 
+\NewDocumentEnvironment{amatrix*}{O{c} m}
+	{\left\langle\begin{matrix*}[#1]#2}
+	{\end{matrix*}\right\rangle}
 
-% region abstract algebra --------------------------------------------------------------
-\DeclareMathOperator{\Hom}   {Hom}   % Homomorphism
-% \DeclareMathOperator{\Sym}   {Sym}   % Symmetry group
-\DeclareMathOperator{\Gal}   {Gal}   % Galois group
-\DeclareMathOperator{\Aut}   {Aut}   % Automorphism group
-\DeclareMathOperator{\Alt}   {Alt}   % Alternating group
-\DeclareMathOperator{\charK} {char}  % Field characteristic
-% endregion abstract algebra -----------------------------------------------------------
+\NewDocumentCommand\mat{O{c} m}{\begin{matrix*}[#1]#2\end{matrix*}}% blank matrix
+\NewDocumentCommand\pmat{O{c} m}{\begin{pmatrix*}[#1]#2\end{pmatrix*}}% (A) (parentheses)
+\NewDocumentCommand\bmat{O{c} m}{\begin{bmatrix*}[#1]#2\end{bmatrix*}}% [A] (bracket)
+\NewDocumentCommand\vmat{O{c} m}{\begin{vmatrix*}[#1]#2\end{vmatrix*}}% |A| (vertical)
+\NewDocumentCommand\cmat{O{c} m}{\begin{Bmatrix*}[#1]#2\end{Bmatrix*}}% {A} (curly)
+\NewDocumentCommand\nmat{O{c} m}{\begin{Vmatrix*}[#1]#2\end{Vmatrix*}}% ‖A‖ (norm)
+\NewDocumentCommand\amat{O{c} m}{\begin{amatrix*}[#1]#2\end{amatrix*}}% ⟨A⟩ (angle)
 
+% small variants
+\NewDocumentEnvironment{asmallmatrix}{m}
+	{\left\langle\begin{smallmatrix}#1}
+	{\end{smallmatrix}\right\rangle}
 
-% region bra-ket notation --------------------------------------------------------------
-\NewDocumentCommand\ket{m}{\left\lvert#1\right\rangle}  % |x⟩ - ket vector
-\NewDocumentCommand\bra{m}{\left\langle#1\right\rvert}  % ⟨x| - bra vector
-\NewDocumentCommand\braket{m m}{\left\langle#1\middle\vert#2\right\rangle}  % ⟨x|y⟩ - braket
-\NewDocumentCommand\ketbra{m m}{\left\lvert#1\middle\rangle\middle\langle#2\right\rvert}  % |x⟩⟨y| - ketbra
-\NewCommandCopy{\iprod}{\braket}% inner product
-\NewCommandCopy{\oprod}{\ketbra}% outer product (\outer not available 😞)
-\NewCommandCopy{\dyad}{\ketbra}% outer product (\outer not available 😞)
-% endregion bra-ket notation -----------------------------------------------------------
+\NewDocumentEnvironment{asmallmatrix*}{O{c} m}
+	{\left\langle\begin{smallmatrix*}[#1]#2}
+	{\end{smallmatrix*}\right\rangle}
+
+\NewDocumentCommand\smat{O{c} m}{\begin{smallmatrix*}[#1]#2\end{smallmatrix*}}
+\NewDocumentCommand\psmat{O{c} m}{\begin{psmallmatrix*}[#1]#2\end{psmallmatrix*}}
+\NewDocumentCommand\bsmat{O{c} m}{\begin{bsmallmatrix*}[#1]#2\end{bsmallmatrix*}}
+\NewDocumentCommand\vsmat{O{c} m}{\begin{vsmallmatrix*}[#1]#2\end{vsmallmatrix*}}
+\NewDocumentCommand\csmat{O{c} m}{\begin{Bsmallmatrix*}[#1]#2\end{Bsmallmatrix*}}
+\NewDocumentCommand\nsmat{O{c} m}{\begin{Vsmallmatrix*}[#1]#2\end{Vsmallmatrix*}}
+\NewDocumentCommand\asmat{O{c} m}{\begin{asmallmatrix*}[#1]#2\end{asmallmatrix*}}
+
+% arrays
+%  NOTE: use \lvert and \rvert instead of | for better spacing
+\NewDocumentCommand\arr{m m}{\begin{array}{#1}#2\end{array}}
+\NewDocumentCommand\parr{m m}{\left(\begin{array}{#1}#2\end{array}\right)}
+\NewDocumentCommand\barr{m m}{\left[\begin{array}{#1}#2\end{array}\right]}
+\NewDocumentCommand\varr{m m}{\left\lvert\begin{array}{#1}#2\end{array}\right\rvert}
+\NewDocumentCommand\carr{m m}{\left\{\begin{array}{#1}#2\end{array}\right\}}
+\NewDocumentCommand\narr{m m}{\left\lVert\begin{array}{#1}#2\end{array}\right\rVert}
+\NewDocumentCommand\aarr{m m}{\left\langle\begin{array}{#1}#2\end{array}\right\rangle}
+% endregion matrices -------------------------------------------------------------------
 
 
 % region brackets ----------------------------------------------------------------------
@@ -522,14 +533,14 @@
 %  - \lVert, \rVert: ‖ ‖
 %  - \lceil, \rceil: ⌈ ⌉
 %  - \lfloor, \rfloor: ⌊ ⌋
-\ProvideDocumentCommand{\lParen}{}{\mathopen{\lparen\mkern-4.5mu\lparen}}
-\ProvideDocumentCommand{\rParen}{}{\mathclose{\rparen\mkern-4.5mu\rparen}}
-\ProvideDocumentCommand{\lBrace}{}{\mathopen{\lbrace\mkern-6mu\lbrace}}
-\ProvideDocumentCommand{\rBrace}{}{\mathclose{\rbrace\mkern-6mu\rbrace}}
-\ProvideDocumentCommand{\lAngle}{}{\mathopen{\langle\mkern-4.5mu\langle}}
-\ProvideDocumentCommand{\rAngle}{}{\mathclose{\rangle\mkern-4.5mu\rangle}}
-\ProvideDocumentCommand{\lBrack}{}{\mathopen{\lbrack\mkern-3mu\lbrack}}
-\ProvideDocumentCommand{\rBrack}{}{\mathclose{\rbrack\mkern-3mu\rbrack}}
+\ProvideDocumentCommand{\lParen}{}{\mathopen{\lparen\mkern-4.5mu\lparen}}% ⸨
+\ProvideDocumentCommand{\rParen}{}{\mathclose{\rparen\mkern-4.5mu\rparen}}% ⸩
+\ProvideDocumentCommand{\lBrace}{}{\mathopen{\lbrace\mkern-6mu\lbrace}}% ⦃
+\ProvideDocumentCommand{\rBrace}{}{\mathclose{\rbrace\mkern-6mu\rbrace}}% ⦄
+\ProvideDocumentCommand{\lAngle}{}{\mathopen{\langle\mkern-4.5mu\langle}}% ⟪
+\ProvideDocumentCommand{\rAngle}{}{\mathclose{\rangle\mkern-4.5mu\rangle}}% ⟫
+\ProvideDocumentCommand{\lBrack}{}{\mathopen{\lbrack\mkern-3mu\lbrack}}% ⟦
+\ProvideDocumentCommand{\rBrack}{}{\mathclose{\rbrack\mkern-3mu\rbrack}}% ⟧
 % endregion brackets -------------------------------------------------------------------
 
 
@@ -583,18 +594,4 @@
 }% ENDIF BEAMER
 % endregion beamer-aware operators -----------------------------------------------------
 % endregion over/underbrace ------------------------------------------------------------
-
-
-% region embellishments ----------------------------------------------------------------
-% NOTE: overrides amsmath aliases \Hat -> \hat, etc.
-\RenewCommandCopy{\Hat}{\widehat}%
-\RenewCommandCopy{\Bar}{\overline}%
-\RenewCommandCopy{\Tilde}{\widetilde}%
-\RenewCommandCopy{\Vec}{\overrightarrow}%
-
-\NewDocumentCommand{\underuparrow}{m m}{\underset{\overset{\uparrow}{\mathclap{#2}}}{#1}}  % a with ↑b below
-\NewDocumentCommand{\underdownarrow}{m m}{\underset{\overset{\downarrow}{\mathclap{#2}}}{#1}}  % a with ↓b below
-\NewDocumentCommand{\overuparrow}{m m}{\overset{\overset{\mathclap{#2}}{\uparrow}}{#1}}  % a with ↑b above
-\NewDocumentCommand{\overdownarrow}{m m}{\overset{\overset{\mathclap{#2}}{\downarrow}}{#1}}  % a with ↓b above
-% endregion embellishments -------------------------------------------------------------
 % endregion macros ---------------------------------------------------------------------
