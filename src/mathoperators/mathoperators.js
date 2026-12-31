@@ -220,19 +220,39 @@
         Wishart: [Macro, "\\operatorname{Wishart}"],  // Wishart distribution
 
         // --- machine learning ---
+        AUC: [Macro, "\\operatorname*{AUC}"],  // area under curve
+        BCE: [Macro, "\\operatorname*{BCE}"],  // binary crossentropy
+        BRIER: [Macro, "\\operatorname*{BS}"],  // Brier score
         CRPS: [Macro, "\\operatorname*{CRPS}"],  // continuous ranked probability score
+        ELBO: [Macro, "\\operatorname*{ELBO}"],  // evidence lower bound
         MAE: [Macro, "\\operatorname*{MAE}"],  // mean absolute error
+        MAPE: [Macro, "\\operatorname*{MAPE}"],  // mean absolute percentage error
+        MASE: [Macro, "\\operatorname*{MASE}"],  // mean absolute scaled error
         MSE: [Macro, "\\operatorname*{MSE}"],  // mean squared error
         ND: [Macro, "\\operatorname*{ND}"],  // normalized deviation
         NLL: [Macro, "\\operatorname*{NLL}"],  // negative log-likelihood
         NRMSE: [Macro, "\\operatorname*{NRMSE}"],  // normalized root mean squared error
+        QL: [Macro, "\\operatorname*{QL}"],  // quantile loss
+        RMAE: [Macro, "\\operatorname*{RMAE}"],  // relative mean absolute error
         RMSE: [Macro, "\\operatorname*{RMSE}"],  // root mean squared error
+        elu: [Macro, "\\operatorname{ELU}"],  // exponential linear unit
+        gelu: [Macro, "\\operatorname{GELU}"],  // Gaussian error linear unit
+        hardshrink: [Macro, "\\operatorname{hardshrink}"],  // hard shrinkage
+        hardtanh: [Macro, "\\operatorname{hardtanh}"],  // piecewise linear approximation of tanh
+        leakyrelu: [Macro, "\\operatorname{LeakyReLU}"],  // leaky rectified linear unit
         logit: [Macro, "\\operatorname{logit}"],  // log-odds
+        logsoftmax: [Macro, "\\operatorname{logsoftmax}"],  // logarithm of softmax
         logsumexp: [Macro, "\\operatorname{logsumexp}"],  // logarithm of the sum of exponentials
+        mish: [Macro, "\\operatorname{Mish}"],  // x⋅tanh(softplus(x))
+        probit: [Macro, "\\operatorname{probit}"],  // inverse of the standard normal CDF
         relu: [Macro, "\\operatorname{ReLU}"],  // rectified linear unit
+        selu: [Macro, "\\operatorname{SELU}"],  // scaled exponential linear unit
         sigmoid: [Macro, "\\operatorname{sigmoid}"],  // logistic function
+        silu: [Macro, "\\operatorname{SiLU}"],  // sigmoid linear unit, also known as Swish
         softmax: [Macro, "\\operatorname{softmax}"],  // normalized exponential
         softplus: [Macro, "\\operatorname{softplus}"],  // smooth approximation of ReLU
+        softshrink: [Macro, "\\operatorname{softshrink}"],  // soft shrinkage
+        softsign: [Macro, "\\operatorname{softsign}"],  // x/(1+|x|)
 
         // --- calculus ---
         D: [Macro, "\\mathord{\\mathbf{D}}"],  // total derivative

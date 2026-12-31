@@ -368,18 +368,24 @@
 
 % region machine learning --------------------------------------------------------------
 % activation functions
-\DeclareMathOperator{\relu}      {ReLU}
-\DeclareMathOperator{\leakyrelu} {\textsc{L}eaky\textsc{R}e\textsc{lu}}
-\DeclareMathOperator{\elu}       {\textsc{E}xponential\textsc{L}inear\textsc{U}nit}
-\DeclareMathOperator{\selu}      {\textsc{S}caled\textsc{E}xponential\textsc{L}inear\textsc{U}nit}
-\DeclareMathOperator{\softsign}  {softsign}
-\DeclareMathOperator{\hardshrink}{hardshrink}
-\DeclareMathOperator{\sigmoid}   {sigmoid}
-\DeclareMathOperator{\softmax}   {softmax}
-\DeclareMathOperator{\softplus}  {softplus}
-\DeclareMathOperator{\logsumexp} {logsumexp}
-\DeclareMathOperator{\logit}     {logit}
-\DeclareMathOperator{\probit}    {probit}
+\DeclareMathOperator{\elu}        {ELU}
+\DeclareMathOperator{\gelu}       {GELU}
+\DeclareMathOperator{\hardshrink} {hardshrink}
+\DeclareMathOperator{\hardtanh}   {hardtanh}
+\DeclareMathOperator{\leakyrelu}  {LeakyReLU}
+\DeclareMathOperator{\logit}      {logit}
+\DeclareMathOperator{\logsoftmax} {logsoftmax}
+\DeclareMathOperator{\logsumexp}  {logsumexp}
+\DeclareMathOperator{\mish}       {Mish}
+\DeclareMathOperator{\probit}     {probit}
+\DeclareMathOperator{\relu}       {ReLU}
+\DeclareMathOperator{\selu}       {SELU}
+\DeclareMathOperator{\sigmoid}    {sigmoid}
+\DeclareMathOperator{\silu}       {SiLU}       % also known as Swish
+\DeclareMathOperator{\softmax}    {softmax}
+\DeclareMathOperator{\softplus}   {softplus}
+\DeclareMathOperator{\softshrink} {softshrink}
+\DeclareMathOperator{\softsign}   {softsign}
 % model types
 \DeclareMathOperator{\NN}  {NN}   % Neural network
 \DeclareMathOperator{\CNN} {CNN}  % Convolutional neural network
@@ -396,17 +402,21 @@
 \DeclareMathOperator{\LSTMCell} {LSTMCell}  % Long short-term memory cell
 \DeclareMathOperator{\RNNCell}  {RNNCell}   % Recurrent neural network cell
 % loss functions
-\DeclareMathOperator*{\AUC}  {AUC}   % Area under curve
-\DeclareMathOperator*{\CRPS} {CRPS}  % Continuous ranked probability score
-\DeclareMathOperator*{\ELBO} {ELBO}  % Evidence lower bound
-\DeclareMathOperator*{\NLL}  {NLL}   % Negative log-likelihood
-\DeclareMathOperator*{\QL}   {QL}    % Quantile loss
-\DeclareMathOperator*{\MAE}  {MAE}   % Mean absolute error
-\DeclareMathOperator*{\MSE}  {MSE}   % Mean squared error
-\DeclareMathOperator*{\ND}   {ND}    % Normalized deviation
-\DeclareMathOperator*{\NRMSE}{NRMSE} % Normalized root mean squared error
-\DeclareMathOperator*{\RMAE} {RMAE}  % Relative mean absolute error
-\DeclareMathOperator*{\RMSE} {RMSE}  % Root mean squared error
+\DeclareMathOperator*{\AUC}   {AUC}   % area under curve
+\DeclareMathOperator*{\BCE}   {BCE}   % binary crossentropy
+\DeclareMathOperator*{\BRIER} {BS}    % Brier score
+\DeclareMathOperator*{\CRPS}  {CRPS}  % continuous ranked probability score
+\DeclareMathOperator*{\ELBO}  {ELBO}  % evidence lower bound
+\DeclareMathOperator*{\MAE}   {MAE}   % mean absolute error
+\DeclareMathOperator*{\MAPE}  {MAPE}  % mean absolute percentage error
+\DeclareMathOperator*{\MASE}  {MASE}  % mean absolute scaled error
+\DeclareMathOperator*{\MSE}   {MSE}   % mean squared error
+\DeclareMathOperator*{\ND}    {ND}    % normalized deviation
+\DeclareMathOperator*{\NLL}   {NLL}   % negative log-likelihood
+\DeclareMathOperator*{\NRMSE} {NRMSE} % normalized root mean squared error
+\DeclareMathOperator*{\QL}    {QL}    % quantile loss
+\DeclareMathOperator*{\RMAE}  {RMAE}  % relative mean absolute error
+\DeclareMathOperator*{\RMSE}  {RMSE}  % root mean squared error
 % endregion machine learning -----------------------------------------------------------
 
 % region embellishments ----------------------------------------------------------------
