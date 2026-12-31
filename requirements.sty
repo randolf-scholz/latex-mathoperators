@@ -2,19 +2,17 @@
 \RequirePackage{mathtools}
 
 % Check for the physics package
-\@ifpackageloaded{physics}{% incompatible with physics package
-\PackageError{mathoperators}{%
-	The physics package is incompatible with the mathoperators package.
-	Consider using physics2 instead.
+\IfPackageLoadedTF{physics}{% incompatible with physics package
+	\PackageError{mathoperators}{%
+		The physics package is incompatible with the mathoperators package.
+	}{}
 }{}
-}
 
 % Check for the physics package again at the end of the preamble
 \AddToHook{begindocument}{%
-	\@ifpackageloaded{physics}{% incompatible with physics package
+	\IfPackageLoadedTF{physics}{% incompatible with physics package
 		\PackageError{mathoperators}{%
 			The physics package is incompatible with the mathoperators package.
-			Consider using physics2 instead.
 		}{}
-	}
+	}{}
 }

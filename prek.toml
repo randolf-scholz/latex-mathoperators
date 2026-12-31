@@ -1,0 +1,60 @@
+# Configuration file for `prek`, a git hook framework written in Rust.
+# See https://prek.j178.dev for more information.
+#:schema https://www.schemastore.org/prek.json
+
+minimum_prek_version = "0.6.2"
+default_language_version = { python = "3.15", node = "lts" }
+
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "check-added-large-files" },
+    { id = "check-case-conflict" },
+    { id = "check-illegal-windows-names" },
+    { id = "check-json" },
+    { id = "check-executables-have-shebangs" },
+    { id = "check-shebang-scripts-are-executable" },
+    { id = "check-symlinks" },
+    { id = "check-toml" },
+    { id = "check-xml" },
+    { id = "check-yaml" },
+    { id = "end-of-file-fixer" },
+    { id = "trailing-whitespace", exclude_types = ["tsv"] },
+]
+
+[[repos]]
+repo = "https://github.com/igorshubovych/markdownlint-cli"
+rev = "v0.50.1"
+hooks = [
+    {
+        id = "markdownlint",
+        args = ["--disable", "MD013", "MD033", "MD010", "--"],
+    },
+]
+
+[[repos]]
+repo = "https://github.com/koalaman/shellcheck-precommit"
+rev = "v0.12.0"
+hooks = [
+    {
+        id = "shellcheck",
+        args = ["-x", "--shell=bash", "--color=always", "--format=gcc", "--"],
+    },
+]
+
+[[repos]]
+repo = "https://github.com/randolf-scholz/latex-hooks.git"
+rev = "v0.2.1"
+hooks = [
+    { id = "check-separator-length-88" },
+    { id = "latex-avoid-legacy-packages" },
+    { id = "latex-avoid-legacy-options" },
+    { id = "latex-avoid-legacy-commands" },
+    { id = "latex-avoid-legacy-environments" },
+    { id = "latex-avoid-def" },
+    { id = "latex-avoid-let" },
+    { id = "latex-avoid-newcommand" },
+    { id = "latex-avoid-legacy-hooks" },
+    { id = "latex-avoid-double-dollar" },
+    { id = "chktex" },
+]
