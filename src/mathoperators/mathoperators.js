@@ -203,10 +203,11 @@
         Var: [Macro, "\\operatorname{Var}"],  // variance
 
         IQR: [Macro, "\\operatorname{IQR}"],  // interquartile range
-        JS: [Macro, "\\operatorname{D_{\\mathrm{JS}}}"],  // Jensen–Shannon divergence
-        KL: [Macro, "\\operatorname{D_{\\mathrm{KL}}}"],  // kullback-leibler divergence
+        JS: [Macro, "\\operatorname{D_{\\scriptscriptstyle\\mathsf{JS}}}"],  // Jensen–Shannon divergence
+        KL: [Macro, "\\operatorname{D_{\\scriptscriptstyle\\mathsf{KL}}}"],  // kullback-leibler divergence
         Law: [Macro, "\\operatorname{Law}"],  // distribution of a random variable
-        TV: [Macro, "\\operatorname{d_{\\mathrm{TV}}}"],  // total variation distance
+        // Pr: [Macro, "\\operatorname*{Pr}"],  // probability (already defined by MathJax)
+        TV: [Macro, "\\operatorname{d_{\\scriptscriptstyle\\mathsf{TV}}}"],  // total variation distance
         avg: [Macro, "\\operatorname{avg}"],  // arithmetic sample mean
         bias: [Macro, "\\operatorname{bias}"],  // bias of an estimator
         given: [Macro, "\\mid"],  // conditional probability

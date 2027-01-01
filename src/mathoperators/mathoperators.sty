@@ -291,6 +291,7 @@
 \if@mathoperators@const
 \NewDocumentCommand{\mathop@autott}{m}{\ifmmode\mathord{\mathtt{#1}}\else\texttt{#1}\fi}
 
+\NewDocumentCommand{\EPS}{}{\mathop@autott{Eps}}% Machine Epsilon
 \NewDocumentCommand{\EOF}{}{\mathop@autott{EOF}}% end of file
 \NewDocumentCommand{\OOM}{}{\mathop@autott{OOM}}% out of memory
 \NewDocumentCommand{\ULP}{}{\mathop@autott{ULP}}% unit in the last place
@@ -303,7 +304,6 @@
 \NewDocumentCommand{\NaN}{}{\mathop@autott{NaN}}% Not a Number
 \NewDocumentCommand{\NaT}{}{\mathop@autott{NaT}}% Not a Time
 \NewDocumentCommand{\Inf}{}{\mathop@autott{Inf}}% Infinity
-\NewDocumentCommand{\EPS}{}{\mathop@autott{Eps}}% Machine Epsilon
 
 \NewCommandCopy{\nan}{\NaN}% alias
 \NewCommandCopy{\nat}{\NaT}% alias
@@ -459,21 +459,24 @@
 
 % region probability theory ------------------------------------------------------------
 \if@mathoperators@prob
+\NewDocumentCommand{\@op@sf}{m}{{\scriptscriptstyle\mathsf{#1}}}% small sans-serif subscript label
+
 % customizable via package options
 \DeclareMathOperator{\E}    {\@mathoperators@expectation}  % expectation value
 \DeclareMathOperator{\Var}  {\@mathoperators@variance}     % variance
 \DeclareMathOperator{\Cov}  {\@mathoperators@covariance}   % covariance
 \DeclareMathOperator{\Corr} {\@mathoperators@correlation}  % correlation
 % other operators
-\DeclareMathOperator{\IQR}     {IQR}           % interquartile range
-\DeclareMathOperator{\JS}      {D_\textsc{js}} % Jensen–Shannon divergence
-\DeclareMathOperator{\KL}      {D_\textsc{kl}} % Kullback-Leibler divergence
-\DeclareMathOperator{\Law}     {Law}           % Law (distribution)
-\DeclareMathOperator{\TV}      {d_\textsc{tv}} % total variation distance
-\DeclareMathOperator{\avg}     {avg}           % arithmetic sample mean
-\DeclareMathOperator{\bias}    {bias}          % bias of an estimator
-\DeclareMathOperator{\median}  {median}        % median (sample or distribution)
-\DeclareMathOperator{\std}     {std}           % sample standard deviation
+\DeclareMathOperator{\IQR}    {IQR}           % interquartile range
+\DeclareMathOperator{\JS}     {D_\@op@sf{JS}} % Jensen–Shannon divergence
+\DeclareMathOperator{\KL}     {D_\@op@sf{KL}} % Kullback-Leibler divergence
+\DeclareMathOperator{\Law}    {Law}           % Law (distribution)
+%\DeclareMathOperator*{\Pr}   {Pr}            % probability (already defined by LaTeX)
+\DeclareMathOperator{\TV}     {d_\@op@sf{TV}} % total variation distance
+\DeclareMathOperator{\avg}    {avg}           % arithmetic sample mean
+\DeclareMathOperator{\bias}   {bias}          % bias of an estimator
+\DeclareMathOperator{\median} {median}        % median (sample or distribution)
+\DeclareMathOperator{\std}    {std}           % sample standard deviation
 
 % relations
 \NewCommandCopy{\given}{\mid}% probability conditional
