@@ -2,8 +2,8 @@
 \documentclass{unittest}
 \usepackage[-ml]{mathoperators}
 
-\newcommand{\assertdefined}[1]{\ifdefined#1\else\errmessage{\string#1 should be defined}\fi}
-\newcommand{\assertundefined}[1]{\ifdefined#1\errmessage{\string#1 should be undefined}\fi}
+\NewDocumentCommand{\assertdefined}{m}{\ifdefined#1\else\errmessage{\string#1 should be defined}\fi}
+\NewDocumentCommand{\assertundefined}{m}{\ifdefined#1\errmessage{\string#1 should be undefined}\fi}
 
 \assertundefined{\relu}% ml
 \assertdefined{\Var}% prob
@@ -18,7 +18,13 @@
 \assertdefined{\abs}% delim
 \assertdefined{\GL}% spaces
 \assertdefined{\coker}% cat
-\expandafter\ifx\csname Hat \expandafter\endcsname\csname widehat \endcsname\else\errmessage{\string\Hat\space should be redefined}\fi% accents
+% accents
+\expandafter\ifx% chktex 41
+	\csname Hat \expandafter\endcsname% chktex 41
+	\csname widehat \endcsname% chktex 41
+\else%
+	\errmessage{\string\Hat\space should be redefined}%
+\fi%
 \assertdefined{\by}% misc
 \assertdefined{\dom}% maps
 

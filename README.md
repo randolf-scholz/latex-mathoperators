@@ -74,6 +74,7 @@ Exclusions take precedence over selections, regardless of their order.
 ## Requirements
 
 - `mathtools` package
+- `graphicx` package
 - incompatible with `physics` package
 
 ## Installation

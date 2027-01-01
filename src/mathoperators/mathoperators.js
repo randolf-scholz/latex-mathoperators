@@ -66,7 +66,8 @@
         Vec: [Macro, "\\overrightarrow{#1}", 1],
 
         // --- misc operators ---
-        argdot: [Macro, "{}\\cdot{}"],  // argument placeholder, e.g. f(⋅)
+        // NOTE: MathJax has no \\scalebox, so the bullet is shrunk with \\scriptscriptstyle instead.
+        argdot: [Macro, "{\\mkern4mu\\vcenter{\\scriptscriptstyle\\bullet}\\mkern4mu}"],  // argument placeholder, e.g. f(∙)
         by: [Macro, "\\tag*{$\\triangleright$ #1}", 1],  // annotate an equation line, e.g. \\by{Fubini}
         defiff: [Macro, "\\mathrel{\\overset{\\mathclap{\\scriptscriptstyle\\mathsf{def}}}{\\iff}}"],  // definition iff
         opn: [Macro, "\\operatorname{#1}", 1],  // ad-hoc operator name

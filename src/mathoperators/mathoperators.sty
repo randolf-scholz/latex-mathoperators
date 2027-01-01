@@ -30,6 +30,7 @@
 % - \QL (quantile loss)
 
 % region requirements ------------------------------------------------------------------
+\RequirePackage{graphicx}% provides \scalebox
 \RequirePackage{mathtools}
 \RequirePackage{xcolor}
 
@@ -82,8 +83,9 @@
 %  - \usepackage[-ml]{mathoperators}      loads all groups except the listed ones
 % Exclusions always win, regardless of the order of the options.
 \newif\if@mathoperators@selected% whether any group was selected explicitly
-\newcommand*{\@mathoperators@groups}{}% all groups
-\newcommand*{\@mathoperators@excluded}{}% excluded groups
+% NOTE: not \NewDocumentCommand, since the lists are expanded with \edef and compared to \@empty.
+\NewCommandCopy{\@mathoperators@groups}{\@empty}% all groups
+\NewCommandCopy{\@mathoperators@excluded}{\@empty}% excluded groups
 \NewDocumentCommand{\mathoperators@append}{m m}{% #1: macro storing a list of groups, #2: group
 	\edef#1{\ifx#1\@empty\else#1,\fi#2}%
 }
@@ -241,7 +243,8 @@
 	{\lBrack#2\rBrack}%
 	{\mathopen{}\mathclose{\left[\mkern-3mu\left[#2\right]\mkern-3mu\right]}}%
 }
-\NewDocumentCommand{\?}{}{\mathrel{\texttt{?}}}% where operator shorthand
+% NOTE: \textnormal keeps the question mark upright in italic text, e.g. in theorems.
+\NewDocumentCommand{\?}{}{\TextOrMath{\texttt{?}}{\mathrel{\textnormal{\texttt{?}}}}}% where operator shorthand
 \NewDocumentCommand{\ternary}{s m m m}{% ⟦p ? x : y⟧ - ternary operator
 	\IfBooleanTF{#1}{\iverson*{#2\?#3:#4}}{\iverson{#2\?#3:#4}}%
 }
@@ -282,7 +285,14 @@
 \fi%
 \fi%
 }
-\NewDocumentCommand{\argdot}{}{{}\cdot{}}% argument placeholder (eg., f(·))
+\NewDocumentCommand{\argdot}{}{{\mkern4mu\mathpalette\mathoperators@scaledbullet\relax\mkern4mu}}% argument placeholder (eg., f(∙))
+\NewDocumentCommand{\mathoperators@scaledbullet}{mm}{%
+	\ifdefined\vysmblkcircle% use the font's own ∙ (U+2219) if available, e.g. stix
+		{#1\vysmblkcircle}%
+	\else%
+		\vcenter{\hbox{\scalebox{.6}{$\m@th#1\bullet$}}}%  tex: ignore
+	\fi%
+}
 \NewDocumentCommand{\defiff}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{def}}}{\iff}}}% definition iff
 \fi% misc
 % endregion misc operators -------------------------------------------------------------

@@ -2,7 +2,7 @@
 \documentclass[beamer]{standalone}
 \usepackage{mathoperators}
 
-\newcommand{\assertdefined}[1]{\ifdefined#1\else\errmessage{\string#1 should be defined}\fi}
+\NewDocumentCommand{\assertdefined}{m}{\ifdefined#1\else\errmessage{\string#1 should be defined}\fi}
 
 \assertdefined{\relu}% ml
 \assertdefined{\bmat}% mat

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- `\argdot` prints a small bullet instead of `\cdot`, so the placeholder in `f(∙)` is easier to see and no longer looks like a multiplication dot.
+  Its spacing is now fixed, so it is kept in subscripts and superscripts, and `x^\argdot` works without braces.
+  If the font provides its own `∙` (`\vysmblkcircle`, e.g. `stix2`), that glyph is used.
+  The MathJax version has the same look.
+- `\?` stays upright in italic text, such as theorem statements, and can be used in text mode (LaTeX only). This also applies to the `?` in `\ternary`.
+- The package now loads `graphicx` explicitly. Previously it was loaded indirectly by `mathtools`.
+
 ## v0.1.1
 
 ### Added
@@ -74,29 +85,29 @@ These macros keep their name, but look or behave differently:
 
 ### Upgrading from v0.0.7
 
-**Renamed**
+#### Renamed
 
-| Old                                | New                          |
-| ---------------------------------- | ---------------------------- |
-| `\arcosh`, `\arsinh`, `\artanh`    | `\acosh`, `\asinh`, `\atanh` |
-| `\atan2`                           | `\atantwo`                   |
-| `\Bias`                            | `\bias`                      |
-| `\corr`, `\cov`, `\var`            | `\Corr`, `\Cov`, `\Var`      |
-| `\harshrink`                       | `\hardshrink`                |
-| `\HVP`, `\JVP`, `\VJP`             | `\hvp`, `\jvp`, `\vjp`       |
-| `\iprod`, `\oprod`                 | `\innerp`, `\outerp`         |
-| `\Ker`                             | `\ker`                       |
-| `\mean`                            | `\avg`                       |
-| `\Mul`, `\Poi`                     | `\Mult`, `\Pois`             |
-| `\NAN`                             | `\NaN`                       |
-| `\POSINF`, `\NEGINF`               | `\Inf`, `-\Inf`              |
-| `\PRNG`                            | `\RNG`                       |
-| `\TRUE`, `\FALSE`, `\NULL`         | `\True`, `\False`, `\Null`   |
-| `\truth`                           | `\iverson`                   |
+| Old                             | New                          |
+|---------------------------------|------------------------------|
+| `\arcosh`, `\arsinh`, `\artanh` | `\acosh`, `\asinh`, `\atanh` |
+| `\atan2`                        | `\atantwo`                   |
+| `\Bias`                         | `\bias`                      |
+| `\corr`, `\cov`, `\var`         | `\Corr`, `\Cov`, `\Var`      |
+| `\harshrink`                    | `\hardshrink`                |
+| `\HVP`, `\JVP`, `\VJP`          | `\hvp`, `\jvp`, `\vjp`       |
+| `\iprod`, `\oprod`              | `\innerp`, `\outerp`         |
+| `\Ker`                          | `\ker`                       |
+| `\mean`                         | `\avg`                       |
+| `\Mul`, `\Poi`                  | `\Mult`, `\Pois`             |
+| `\NAN`                          | `\NaN`                       |
+| `\POSINF`, `\NEGINF`            | `\Inf`, `-\Inf`              |
+| `\PRNG`                         | `\RNG`                       |
+| `\TRUE`, `\FALSE`, `\NULL`      | `\True`, `\False`, `\Null`   |
+| `\truth`                        | `\iverson`                   |
 
 **Watch out for `\atan2`:** it still compiles, but now prints "atan 2" instead of "atan2".
 
-**Removed without replacement**
+#### Removed without replacement
 
 - Asymptotic notation: `\bigO`, `\bigOmega`, `\bigTheta`, `\littleO`, `\littleOmega`
 - Constants: `\const`, `\eye`, `\one`, `\ones`, `\zeros`
