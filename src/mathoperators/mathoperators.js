@@ -97,6 +97,7 @@
         adj: [Macro, "\\operatorname{adj}"],  // adjugate matrix
         asym: [Macro, "\\operatorname{skew}"],  // skew-symmetric part (\\skew is already defined by MathJax)
         chol: [Macro, "\\operatorname{chol}"],  // cholesky decomposition
+        concat: [Macro, "\\operatorname{concat}"],  // concatenation of vectors or matrices
         diag: [Macro, "\\operatorname{diag}"],  // diagonal of matrix or vector
         eig: [Macro, "\\operatorname{eig}"],  // eigendecomposition
         im: [Macro, "\\operatorname{im}"],  // image (not to be confused with \\Im, the imaginary part)
@@ -246,6 +247,7 @@
         logsoftmax: [Macro, "\\operatorname{logsoftmax}"],  // x - logsumexp(x)
         logsumexp: [Macro, "\\operatorname{logsumexp}"],  // log ∑ᵢexp(xᵢ)
         mish: [Macro, "\\operatorname{Mish}"],  // x⋅tanh(softplus(x))
+        onehot: [Macro, "\\operatorname{onehot}"],  // one-hot encoding, onehot(k)ᵢ = ⟦i=k⟧
         probit: [Macro, "\\operatorname{probit}"],  // Φ⁻¹(x), inverse of the standard normal CDF
         relu: [Macro, "\\operatorname{ReLU}"],  // rectified linear unit
         selu: [Macro, "\\operatorname{SELU}"],  // scaled exponential linear unit

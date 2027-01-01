@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Linear algebra:** `\concat`.
+- **Machine learning:** `\onehot`.
+
 ## v0.1.0
 
 This release lets you choose which macros to load, adds a MathJax version of the package, and makes macro names more consistent.
