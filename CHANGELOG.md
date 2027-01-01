@@ -1,11 +1,18 @@
 # Changelog
 
-## Unreleased
+## v0.1.1
 
 ### Added
 
-- **Linear algebra:** `\concat`.
-- **Machine learning:** `\onehot`.
+- **Array operations:** new group `array` with `\argsort`, `\concat`, `\cumsum`, `\diff`, `\flatten`, `\onehot`, `\pad`, `\sort`, `\stack`, and `\unique`.
+- **Machine learning:** `\Attention`, `\Attn`, `\BatchNorm`, `\Dropout`, and `\LayerNorm`.
+- **Probability theory:** `\sample`.
+- **Special functions:** `\lcm`.
+
+### Changed
+
+- `\len` (from `maps`) and `\where` (from `misc`) moved to the group `array`.
+  Documents that load only specific groups and use them now need to add `array`.
 
 ## v0.1.0
 

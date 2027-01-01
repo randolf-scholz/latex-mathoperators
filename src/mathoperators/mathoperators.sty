@@ -107,6 +107,7 @@
 \mathoperators@newgroup{prob}% probability theory
 \mathoperators@newgroup{opt}% optimization
 \mathoperators@newgroup{linalg}% linear algebra
+\mathoperators@newgroup{array}% arrays
 \mathoperators@newgroup{trig}% trigonometry
 \mathoperators@newgroup{calc}% calculus
 \mathoperators@newgroup{const}% constants
@@ -283,7 +284,6 @@
 }
 \NewDocumentCommand{\argdot}{}{{}\cdot{}}% argument placeholder (eg., f(·))
 \NewDocumentCommand{\defiff}{}{\mathrel{\overset{\mathclap{\scriptscriptstyle\mathsf{def}}}{\iff}}}% definition iff
-\DeclareMathOperator{\where} {where}  % where operator
 \fi% misc
 % endregion misc operators -------------------------------------------------------------
 
@@ -320,7 +320,6 @@
 \DeclareMathOperator{\adj}     {adj}      % adjugate matrix
 \DeclareMathOperator{\asym}    {skew}     % skew-symmetric part (\skew is already defined by LaTeX)
 \DeclareMathOperator{\chol}    {chol}     % Cholesky decomposition
-\DeclareMathOperator{\concat}  {concat}   % concatenation of vectors or matrices
 \DeclareMathOperator{\diag}    {diag}     % diagonal of matrix or vector
 \DeclareMathOperator{\eig}     {eig}      % eigendecomposition
 \DeclareMathOperator{\im}      {im}       % image (not to be confused with \Im, the imaginary part)
@@ -343,6 +342,25 @@
 
 
 
+% region arrays ------------------------------------------------------------------------
+\if@mathoperators@array
+\DeclareMathOperator{\argsort}{argsort}  % indices that sort an array
+\DeclareMathOperator{\concat} {concat}   % concatenation of arrays
+\DeclareMathOperator{\cumsum} {cumsum}   % cumulative sum
+\DeclareMathOperator{\diff}   {diff}     % differences of consecutive elements
+\DeclareMathOperator{\flatten}{flatten}  % flatten to a one-dimensional array
+\DeclareMathOperator{\len}    {len}      % length of a sequence
+\DeclareMathOperator{\onehot} {onehot}   % one-hot encoding, onehot(k)ᵢ = ⟦i=k⟧
+\DeclareMathOperator{\pad}    {pad}      % padding
+\DeclareMathOperator{\sort}   {sort}     % sorted array
+\DeclareMathOperator{\stack}  {stack}    % join arrays along a new axis
+\DeclareMathOperator{\unique} {unique}   % unique elements
+\DeclareMathOperator{\where}  {where}    % elementwise selection, where(p, x, y)ᵢ = ⟦pᵢ ? xᵢ : yᵢ⟧
+\fi% array
+% endregion arrays ---------------------------------------------------------------------
+
+
+
 % region maps --------------------------------------------------------------------------
 \if@mathoperators@maps
 \DeclareMathOperator{\aff}   {aff}    % affine  hull
@@ -354,7 +372,6 @@
 \DeclareMathOperator{\dist}  {dist}   % distance metric
 \DeclareMathOperator{\dom}   {dom}    % domain
 \DeclareMathOperator{\id}    {id}     % identity function
-\DeclareMathOperator{\len}   {len}    % length of a sequence
 \DeclareMathOperator{\range} {range}  % range (synonym for image)
 \DeclareMathOperator{\supp}  {supp}   % support {x | f(x) ≠ 0}
 \DeclareMathOperator{\vol}   {vol}    % volume
@@ -447,6 +464,7 @@
 \DeclareMathOperator{\erfc}  {erfc}  % complementary error function
 \DeclareMathOperator{\erfi}  {erfi}  % imaginary error function
 \DeclareMathOperator{\erf}   {erf}   % error function
+\DeclareMathOperator{\lcm}   {lcm}   % least common multiple (\gcd is already defined by LaTeX)
 \DeclareMathOperator{\rect}  {rect}  % rect function (also known as boxcar)
 \DeclareMathOperator{\round} {round} % rounding to nearest integer
 \DeclareMathOperator{\sign}  {sign}  % signum
@@ -477,6 +495,7 @@
 \DeclareMathOperator{\avg}    {avg}           % arithmetic sample mean
 \DeclareMathOperator{\bias}   {bias}          % bias of an estimator
 \DeclareMathOperator{\median} {median}        % median (sample or distribution)
+\DeclareMathOperator{\sample} {sample}        % draw a sample, e.g. x ← sample(p)
 \DeclareMathOperator{\std}    {std}           % sample standard deviation
 
 % relations
@@ -519,7 +538,6 @@
 \DeclareMathOperator{\logsoftmax} {logsoftmax} % x - logsumexp(x)
 \DeclareMathOperator{\logsumexp}  {logsumexp}  % log ∑ᵢexp(xᵢ)
 \DeclareMathOperator{\mish}       {Mish}       % x⋅tanh(softplus(x))
-\DeclareMathOperator{\onehot}     {onehot}     % one-hot encoding, onehot(k)ᵢ = ⟦i=k⟧
 \DeclareMathOperator{\probit}     {probit}     % Φ⁻¹(x), inverse of the standard normal CDF
 \DeclareMathOperator{\relu}       {ReLU}       % rectified linear unit
 \DeclareMathOperator{\selu}       {SELU}       % scaled exponential linear unit
@@ -554,6 +572,12 @@
 \DeclareMathOperator{\GRUCell}  {GRUCell}   % Gated recurrent unit cell
 \DeclareMathOperator{\LSTMCell} {LSTMCell}  % Long short-term memory cell
 \DeclareMathOperator{\RNNCell}  {RNNCell}   % Recurrent neural network cell
+% layers
+\DeclareMathOperator{\Attention} {Attention} % attention mechanism
+\DeclareMathOperator{\Attn}      {Attn}      % attention mechanism (short form)
+\DeclareMathOperator{\BatchNorm} {BatchNorm} % batch normalization
+\DeclareMathOperator{\Dropout}   {Dropout}   % dropout
+\DeclareMathOperator{\LayerNorm} {LayerNorm} % layer normalization
 % loss functions
 \DeclareMathOperator{\AUC}   {AUC}   % area under curve
 \DeclareMathOperator{\BCE}   {BCE}   % binary crossentropy

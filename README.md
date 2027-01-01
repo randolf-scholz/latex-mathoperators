@@ -27,6 +27,7 @@ By default, all macros are loaded. Use package options to load only some groups,
 | `prob`    | probability theory               |
 | `opt`     | optimization                     |
 | `linalg`  | linear algebra                   |
+| `array`   | array operations                 |
 | `trig`    | trigonometry                     |
 | `calc`    | calculus                         |
 | `const`   | constants                        |
