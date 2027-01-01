@@ -11,11 +11,12 @@
 % - \im (image)
 % - \Im (imaginary part)
 % - \Re (real part)
-% - \op (operator name)
+% - \op (opposite category)
 % - \qr (QR decomposition)
 % - \id (identity function)
 % - \dd (differential)
 % - \dv (derivative)
+% - \Ob (objects of a category)
 % - \GL (general linear group)
 % - \SL (special linear group)
 % - \SO (special orthogonal group)
@@ -113,6 +114,7 @@
 \mathoperators@newgroup{mat}% matrices
 \mathoperators@newgroup{maps}% maps
 \mathoperators@newgroup{spaces}% spaces
+\mathoperators@newgroup{cat}% category theory
 \mathoperators@newgroup{accents}% accents
 \mathoperators@newgroup{misc}% miscellaneous
 \mathoperators@newgroup{beamer}% beamer-aware macros (no effect outside of the beamer class)
@@ -261,7 +263,7 @@
 
 % region misc operators ----------------------------------------------------------------
 \if@mathoperators@misc
-\NewDocumentCommand{\op}{m}{\operatorname{#1}}% ad-hoc operator name
+\NewDocumentCommand{\opn}{s m}{\IfBooleanTF{#1}{\operatorname*{#2}}{\operatorname{#2}}}% ad-hoc operator name (*: with limits)
 \NewDocumentCommand{\qq}{m}{\quad\text{#1}\quad}% text with surrounding space
 \NewDocumentCommand{\by}{m}{%
 % If equation numbering is enabled on this line, \tag* would clash with the number.
@@ -382,6 +384,27 @@
 \DeclareMathOperator{\Unit} {U}     % unitary group
 \fi% spaces
 % endregion spaces ---------------------------------------------------------------------
+
+
+
+% region category theory ---------------------------------------------------------------
+\if@mathoperators@cat
+% NOTE: See also \Hom, \End, \Aut (spaces), \id, \dom, \codom (maps), and \im (linear algebra).
+% Fallback for \mathbfsf (bold sans-serif), which is not part of LaTeX.
+% It is provided after all packages are loaded, so that it never interferes with their definition.
+\AddToHook{begindocument/end}{%
+	\ProvideDocumentCommand{\mathbfsf}{m}{\boldsymbol{\mathsf{#1}}}%
+}
+\NewDocumentCommand{\cat}{m}{\mathord{\mathbfsf{#1}}}% named category, e.g. \cat{Set}
+\NewDocumentCommand{\op}{}{{\mathsf{op}}}% opposite category, e.g. C^\op
+\DeclareMathOperator{\Mor}    {Mor}    % morphisms
+\DeclareMathOperator{\Nat}    {Nat}    % natural transformations
+\DeclareMathOperator{\Ob}     {Ob}     % objects
+\DeclareMathOperator{\coim}   {coim}   % coimage
+\DeclareMathOperator{\coker}  {coker}  % cokernel
+\DeclareMathOperator*{\colim} {colim}  % colimit
+\fi% cat
+% endregion category theory ------------------------------------------------------------
 
 
 

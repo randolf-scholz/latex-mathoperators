@@ -34,6 +34,7 @@ By default, all macros are loaded. Use package options to load only some groups,
 | `mat`     | matrices                         |
 | `maps`    | basic maps on sets and functions |
 | `spaces`  | spaces                           |
+| `cat`     | category theory                  |
 | `accents` | accents                          |
 | `misc`    | miscellaneous                    |
 | `beamer`  | beamer-aware macros              |

@@ -69,7 +69,7 @@
         argdot: [Macro, "{}\\cdot{}"],  // argument placeholder, e.g. f(⋅)
         by: [Macro, "\\tag*{$\\triangleright$ #1}", 1],  // annotate an equation line, e.g. \\by{Fubini}
         defiff: [Macro, "\\mathrel{\\overset{\\mathclap{\\scriptscriptstyle\\mathsf{def}}}{\\iff}}"],  // definition iff
-        op: [Macro, "\\operatorname{#1}", 1],  // ad-hoc operator name
+        opn: [Macro, "\\operatorname{#1}", 1],  // ad-hoc operator name
         qq: [Macro, "\\quad\\text{#1}\\quad", 1],  // text with surrounding space
         where: [Macro, "\\operatorname{where}"],  // where operator
 
@@ -149,6 +149,16 @@
         Skew: [Macro, "\\operatorname{Skew}"],  // space of skew-symmetric matrices
         Sym: [Macro, "\\operatorname{Sym}"],  // space of symmetric matrices
         Unit: [Macro, "\\operatorname{U}"],  // unitary group
+
+        // --- category theory ---
+        Mor: [Macro, "\\operatorname{Mor}"],  // morphisms
+        Nat: [Macro, "\\operatorname{Nat}"],  // natural transformations
+        Ob: [Macro, "\\operatorname{Ob}"],  // objects
+        cat: [Macro, "\\mathord{\\mathbfsf{#1}}", 1],  // named category, e.g. \\cat{Set}
+        coim: [Macro, "\\operatorname{coim}"],  // coimage
+        coker: [Macro, "\\operatorname{coker}"],  // cokernel
+        colim: [Macro, "\\operatorname*{colim}"],  // colimit
+        op: [Macro, "{\\mathsf{op}}"],  // opposite category, e.g. C^\\op
 
         // --- optimization ---
         argmax: [Macro, "\\operatorname*{arg\\,max}"],
@@ -320,6 +330,8 @@
         psmat: [Macro, "\\begin{psmallmatrix*}[#1] #2 \\end{psmallmatrix*}", 2, "c"],  // (A) (parentheses)
         smat: [Macro, "\\begin{smallmatrix*}[#1] #2 \\end{smallmatrix*}", 2, "c"],  // A (blank)
         vsmat: [Macro, "\\begin{vsmallmatrix*}[#1] #2 \\end{vsmallmatrix*}", 2, "c"],  // |A| (vertical)
+
+        // NOTE: The beamer-aware macros (\\underbrace<overlay>{…}, …) of the LaTeX package are not included.
     });
 
     // Let \\left and \\right accept these characters, which MathJax does not support by default.
